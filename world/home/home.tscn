@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b1bu2x7y4mw53"]
 
 [ext_resource type="PackedScene" uid="uid://c3ryt4wfx3mtt" path="res://entities/player/player.tscn" id="1_d1oiv"]
+[ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera/camera.tscn" id="2_nssi5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -44,3 +45,5 @@ shape = SubResource("BoxShape3D_e8545")
 
 [node name="Player" parent="." unique_id=1848509812 instance=ExtResource("1_d1oiv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Camera" parent="." unique_id=1545358077 instance=ExtResource("2_nssi5")]
