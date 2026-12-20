@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bi21rrcj058g3"]
+
+[ext_resource type="Script" uid="uid://xk0npc577i0s" path="res://entities/enemy/enemy.gd" id="1_ksmh7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_niml6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_niml6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_niml6"]
+radius = 15.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=930515151]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_ksmh7")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2130051277]
+mesh = SubResource("BoxMesh_niml6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=176085986]
+shape = SubResource("BoxShape3D_niml6")
+
+[node name="Area" type="Area3D" parent="." unique_id=1356587312 groups=["enemy"]]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="Area" unique_id=1810716239]
+shape = SubResource("SphereShape3D_niml6")
+
+[connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
+[connection signal="body_exited" from="Area" to="." method="_on_area_body_exited"]

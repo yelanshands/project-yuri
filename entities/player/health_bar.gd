@@ -11,7 +11,10 @@ var healing: bool = false
 var damaging: bool = false
 
 func _ready() -> void:
-	health_target = globals.player.health
+	max_value = owner.MAX_HEALTH
+	damage_bar.max_value = owner.MAX_HEALTH
+	
+	health_target = owner.health
 	damage_bar.value = value
 
 func update_health(health: int) -> void:

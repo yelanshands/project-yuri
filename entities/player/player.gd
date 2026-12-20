@@ -7,19 +7,23 @@ extends CharacterBody3D
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
 
 @onready var health_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/HealthUI/HealthBar
+@onready var stamina_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/StaminaBar
+@onready var regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
-const SPEED: float = 8.0
+var SPEED: float = 8.0
 const FRICTION: float = 8.0
 
 const TURN_SPEED: float = 7.0
 
-const JUMP_VELOCITY: float = 5.0
+var JUMP_VELOCITY: float = 5.0
 const VELOCITY_CHANGE: float = 5.0
 
-const SPRINT_VELOCITY: float = 4.0
+var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
+var SPRINT_COST: float = 15.0
+var STAMINA_REGEN: float = 3.0
 
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
@@ -27,9 +31,12 @@ var last_direction: Vector3 = Vector3.ZERO
 
 var inventory_dict: Dictionary[String, int] = {}
 
-var max_health: int = 100
-var health: int = max_health
+var MAX_HEALTH: int = 100
+var health: int = MAX_HEALTH
 var dead: bool = false
+
+var MAX_STAMINA: float = 100.0
+var stamina: float = MAX_STAMINA
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -42,7 +49,7 @@ func _ready() -> void:
 	refresh_inventory()
 
 func update_health(amount: int, setting: bool = false):
-	health = clamp(amount if setting else (health + amount), 0, max_health)
+	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)
 	
 	health_bar.update_health(health)
 	
@@ -51,7 +58,7 @@ func update_health(amount: int, setting: bool = false):
 	
 func die() -> void:
 	dead = true
-	print("Player dead.")
+	print(name + " dead.")
 	
 func refresh_inventory() -> void:
 	var inventory_list_items = inventory_list.get_children()
@@ -86,6 +93,11 @@ func update_inventory(item_name: String, amount: int, setting: bool = false) -> 
 	
 	return true
 	
+func _on_regen_timer() -> void:
+	if stamina < MAX_STAMINA:
+		stamina = clamp(stamina + STAMINA_REGEN, 0.0, MAX_STAMINA)
+		stamina_bar.update_stamina(stamina)
+
 func _process(_delta: float) -> void:
 	if not dead:
 		if Input.is_action_just_pressed("inventory"):
@@ -110,8 +122,13 @@ func _physics_process(delta: float) -> void:
 				velocity.z = globals.lerpcap(velocity.z, 0.0, VELOCITY_CHANGE * delta)
 				
 			if Vector2(velocity.x, velocity.z).length() > 0.0 and Input.is_action_just_pressed("sprint"):
-				sprinting = true
-				sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
+				if stamina >= SPRINT_COST:
+					sprinting = true
+					stamina -= SPRINT_COST
+					stamina_bar.update_stamina(stamina)
+					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
+				else:
+					stamina_bar.invalidate()
 		
 		if sprinting:
 			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)

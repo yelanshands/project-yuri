@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c3ryt4wfx3mtt" path="res://entities/player/player.tscn" id="1_d1oiv"]
 [ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera/camera.tscn" id="2_nssi5"]
 [ext_resource type="PackedScene" uid="uid://cva6dgoy85uuf" path="res://objects/consumable/consumable.tscn" id="3_jgdge"]
+[ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -53,3 +54,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Consumable2" parent="." unique_id=2017211789 instance=ExtResource("3_jgdge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Enemy" parent="." unique_id=1057693475 instance=ExtResource("4_2qdiu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
