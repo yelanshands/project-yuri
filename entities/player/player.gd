@@ -22,7 +22,11 @@ var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 
-var inventory_dict: Dictionary[String, int] = {"Consumable" : 2}
+var inventory_dict: Dictionary[String, int] = {}
+
+var max_health: int = 100
+var health: int = 20
+var dead: bool = false
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -34,6 +38,15 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	refresh_inventory()
 
+func update_health(amount: int, setting: bool = false):
+	health = clamp(amount if setting else (health + amount), 0, max_health)
+	if health <= 0:
+		die()
+	
+func die() -> void:
+	dead = true
+	print("Player dead.")
+	
 func refresh_inventory() -> void:
 	var inventory_list_items = inventory_list.get_children()
 	
@@ -68,45 +81,47 @@ func update_inventory(item_name: String, amount: int, setting: bool = false) -> 
 	return true
 	
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("inventory"):
-		inventory.visible = not inventory.visible
+	if not dead:
+		if Input.is_action_just_pressed("inventory"):
+			inventory.visible = not inventory.visible
 	
 func _physics_process(delta: float) -> void:
-	var input_dir := Input.get_vector("left", "right", "forward", "backward")
-	var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	var target_rot := atan2(-direction.x, -direction.z)
-	
-	if direction.length() > 0.0:
-		mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
-		last_direction = direction
-	
-	if not sprinting:
+	if not dead:
+		var input_dir := Input.get_vector("left", "right", "forward", "backward")
+		var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var target_rot := atan2(-direction.x, -direction.z)
+		
 		if direction.length() > 0.0:
-			velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
-			velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
-		elif is_on_floor():
-			velocity.x = globals.lerpcap(velocity.x, 0.0, VELOCITY_CHANGE * delta)
-			velocity.z = globals.lerpcap(velocity.z, 0.0, VELOCITY_CHANGE * delta)
+			mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
+			last_direction = direction
+		
+		if not sprinting:
+			if direction.length() > 0.0:
+				velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
+				velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
+			elif is_on_floor():
+				velocity.x = globals.lerpcap(velocity.x, 0.0, VELOCITY_CHANGE * delta)
+				velocity.z = globals.lerpcap(velocity.z, 0.0, VELOCITY_CHANGE * delta)
+				
+			if Vector2(velocity.x, velocity.z).length() > 0.0 and Input.is_action_just_pressed("sprint"):
+				sprinting = true
+				sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
+		
+		if sprinting:
+			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
+			velocity += sprint_boost
 			
-		if Vector2(velocity.x, velocity.z).length() > 0.0 and Input.is_action_just_pressed("sprint"):
-			sprinting = true
-			sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
-	
-	if sprinting:
-		sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
-		velocity += sprint_boost
+			if sprint_boost.is_zero_approx():
+				sprinting = false
+				sprint_boost = Vector3.ZERO
 		
-		if sprint_boost.is_zero_approx():
-			sprinting = false
-			sprint_boost = Vector3.ZERO
-	
-	if is_on_floor():
-		if Input.is_action_just_pressed("jump"):
-			velocity.y = JUMP_VELOCITY
-	else:
-		velocity += get_gravity() * delta
-		
-	if velocity.is_zero_approx():
-		velocity = Vector3.ZERO
-		
-	move_and_slide()
+		if is_on_floor():
+			if Input.is_action_just_pressed("jump"):
+				velocity.y = JUMP_VELOCITY
+		else:
+			velocity += get_gravity() * delta
+			
+		if velocity.is_zero_approx():
+			velocity = Vector3.ZERO
+			
+		move_and_slide()

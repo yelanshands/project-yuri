@@ -5,9 +5,17 @@ var player: CharacterBody3D = null
 const MIN_LERP: float = 0.001
 const MAX_LERP: float = 0.999
 
-const items: Dictionary = {
-	"Consumable" : [preload("res://icon.svg"), "This is a consumable.", "\"Yada Yada...\""]
+var items: Dictionary = {
+	"Consumable" : [preload("res://icon.svg"), "This is a consumable.", "\"Yada Yada...\"", consume.bind(-50)]
 }
+
+func use_item(item: String, target: Node) -> void:
+	items[item][-1].call(target)
+
+func consume(target: Node, amount: int) -> void:
+	if target.has_method("update_health"):
+		target.update_health(amount)
+		print(target.health)
 
 func lerpcap(from, to, weight, angle: bool = false):
 	if from is float and to is float:

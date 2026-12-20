@@ -15,11 +15,20 @@ texture = ExtResource("1_s8qxr")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Name" type="RichTextLabel" parent="Text" unique_id=1984726218]
+[node name="Additional" type="HBoxContainer" parent="Text" unique_id=760219452]
 layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Name" type="RichTextLabel" parent="Text/Additional" unique_id=1984726218]
+layout_mode = 2
+size_flags_horizontal = 3
 bbcode_enabled = true
 text = "Item Name (x1)"
 fit_content = true
+
+[node name="Button" type="Button" parent="Text/Additional" unique_id=643064575]
+layout_mode = 2
+text = "Use"
 
 [node name="Description" type="RichTextLabel" parent="Text" unique_id=43851928]
 layout_mode = 2
@@ -34,3 +43,5 @@ size_flags_horizontal = 3
 bbcode_enabled = true
 text = "This is an item."
 fit_content = true
+
+[connection signal="pressed" from="Text/Additional/Button" to="." method="_on_item_used"]

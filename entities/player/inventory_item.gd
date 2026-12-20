@@ -1,9 +1,10 @@
 extends HBoxContainer
 
 @onready var icon_rect: TextureRect = $Icon
-@onready var item_label: RichTextLabel = $Text/Name
+@onready var item_label: RichTextLabel = $Text/Additional/Name
 @onready var desc_label: RichTextLabel = $Text/Description
 @onready var flavor_label: RichTextLabel = $Text/FlavorText
+@onready var use_button: Button = $Text/Additional/Button
 
 var quantity: int = 0
 
@@ -11,6 +12,7 @@ func setup(item: String, info: Array, qty: int) -> bool:
 	var icon: Texture2D = info[0]
 	var desc: String = info[1]
 	var flavor: String = info[2]
+	var usable: bool = info[-1] is Callable
 	
 	if qty <= 0:
 		queue_free()
@@ -18,6 +20,7 @@ func setup(item: String, info: Array, qty: int) -> bool:
 		
 	quantity = qty
 	
+	use_button.visible = usable
 	name = item
 	icon_rect.texture = icon
 	item_label.text = item + ((" x" + str(qty)) if qty > 1 else "")
@@ -34,3 +37,7 @@ func update_quantity(qty: int) -> bool:
 	
 	item_label.text = name + ((" x" + str(qty)) if qty > 1 else "")
 	return true
+
+func _on_item_used() -> void:
+	globals.use_item(name, globals.player)
+	globals.player.update_inventory(name, -1)

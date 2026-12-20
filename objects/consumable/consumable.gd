@@ -8,12 +8,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func use(interacter: Node) -> void:
-	print("da doy")
-
-func interact(interacter: Node) -> void:
-	if interacter.has_method("update_inventory"):
-		interacter.update_inventory(item_name, -1)
+func interact(target: Node) -> void:
+	if target.has_method("update_inventory"):
+		target.update_inventory(item_name, 1)
 	else:
-		use(interacter)
+		globals.use_item(item_name, target)
 	queue_free()
