@@ -1,7 +1,8 @@
 extends Camera3D
 
 @onready var player: CharacterBody3D = globals.player
-@onready var tracker: Node3D = player.get_node("SpringArm/Tracker")
+@onready var spring_arm: Node3D = player.get_node("SpringArm")
+@onready var tracker: Node3D = spring_arm.get_node("Tracker")
 
 const SPRINT_FOV: float = 85.0
 const DEFAULT_FOV: float = 75.0
@@ -11,12 +12,15 @@ const TRACKING_SPEED: float = 8.0
 
 const RANGE: float = 16.7
 
+const MIN_ZOOM: float = 2.0
+const MAX_ZOOM: float = 10.0
+const ZOOM_INCREMENTS: float = 0.25
+
 func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
 	var mouse_pos := get_viewport().get_mouse_position()
-	var coords := project_ray_origin(mouse_pos)
 	var from := project_ray_origin(mouse_pos)
 	var to := from + project_ray_normal(mouse_pos) * RANGE
 
@@ -39,3 +43,10 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	global_position = globals.lerpcap(global_position, tracker.global_position, TRACKING_SPEED * delta)
 	global_rotation = globals.lerpcap(global_rotation, tracker.global_rotation, TRACKING_SPEED * delta, true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("zoom_in"):
+		spring_arm.spring_length = clamp(spring_arm.spring_length - ZOOM_INCREMENTS, MIN_ZOOM, MAX_ZOOM)
+	if event.is_action_pressed("zoom_out"):
+		spring_arm.spring_length = clamp(spring_arm.spring_length + ZOOM_INCREMENTS, MIN_ZOOM, MAX_ZOOM)
+	

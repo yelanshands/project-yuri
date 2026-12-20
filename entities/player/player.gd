@@ -2,6 +2,9 @@ extends CharacterBody3D
 
 @onready var spring_arm: SpringArm3D = $SpringArm
 @onready var mesh: MeshInstance3D = $Mesh
+@onready var inventory: VBoxContainer = $CanvasLayer/Inventory/Margins/Scroll/List
+
+const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
 const SPEED: float = 8.0
 const FRICTION: float = 8.0
@@ -18,7 +21,7 @@ var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 
-var inventory: Dictionary[String, int] = {}
+var inventory_dict: Dictionary[String, int] = {}
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -30,6 +33,18 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	pass
 
+func update_inventory(item: Node, item_name: String, amount: int, setting: bool = false) -> void:
+	if setting:
+		inventory_dict[item_name] = amount
+	else:
+		inventory_dict[item_name] = inventory_dict.get(item_name, 0) + amount
+	
+	var new_item = ITEM_SCENE.instantiate()
+	inventory.add_child(new_item)
+	new_item.setup(item_name, item.icon, item.desc, item.flavor, inventory_dict[item_name])
+	
+	print(inventory_dict)
+	
 func _process(_delta: float) -> void:
 	pass
 	

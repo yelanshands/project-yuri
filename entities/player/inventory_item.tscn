@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b43l75dsi5kk0"]
+
+[ext_resource type="Script" uid="uid://cbovemiduiiyq" path="res://entities/player/inventory_item.gd" id="1_7pn58"]
+[ext_resource type="Texture2D" uid="uid://bdemaiwg0qia4" path="res://icon.svg" id="1_s8qxr"]
+
+[node name="Item" type="HBoxContainer" unique_id=1905099108]
+size_flags_vertical = 3
+script = ExtResource("1_7pn58")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=187103772]
+layout_mode = 2
+texture = ExtResource("1_s8qxr")
+
+[node name="Text" type="VBoxContainer" parent="." unique_id=1682859577]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="RichTextLabel" parent="Text" unique_id=1984726218]
+layout_mode = 2
+bbcode_enabled = true
+text = "Item Name (x1)"
+fit_content = true
+
+[node name="Description" type="RichTextLabel" parent="Text" unique_id=43851928]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "\"Awesome.\""
+fit_content = true
+
+[node name="FlavorText" type="RichTextLabel" parent="Text" unique_id=679421646]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "This is an item."
+fit_content = true
