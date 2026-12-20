@@ -2,8 +2,11 @@ extends CharacterBody3D
 
 @onready var spring_arm: SpringArm3D = $SpringArm
 @onready var mesh: MeshInstance3D = $Mesh
+
 @onready var inventory: PanelContainer = $CanvasLayer/Inventory
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
+
+@onready var health_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/HealthUI/HealthBar
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -25,7 +28,7 @@ var last_direction: Vector3 = Vector3.ZERO
 var inventory_dict: Dictionary[String, int] = {}
 
 var max_health: int = 100
-var health: int = 20
+var health: int = max_health
 var dead: bool = false
 
 func _enter_tree() -> void:
@@ -40,6 +43,9 @@ func _ready() -> void:
 
 func update_health(amount: int, setting: bool = false):
 	health = clamp(amount if setting else (health + amount), 0, max_health)
+	
+	health_bar.update_health(health)
+	
 	if health <= 0:
 		die()
 	

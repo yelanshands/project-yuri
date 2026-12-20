@@ -15,7 +15,6 @@ func use_item(item: String, target: Node) -> void:
 func consume(target: Node, amount: int) -> void:
 	if target.has_method("update_health"):
 		target.update_health(amount)
-		print(target.health)
 
 func lerpcap(from, to, weight, angle: bool = false):
 	if from is float and to is float:
@@ -27,3 +26,6 @@ func lerpcap(from, to, weight, angle: bool = false):
 	if angle:
 		return lerp_angle(from, to, clamp(weight, MIN_LERP, MAX_LERP))
 	return lerp(from, to, clamp(weight, MIN_LERP, MAX_LERP))
+
+func is_equal_threshold(a: float, b: float, threshold: float) -> bool:
+	return abs(a - b) <= threshold
