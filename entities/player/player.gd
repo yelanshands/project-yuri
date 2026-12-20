@@ -2,7 +2,8 @@ extends CharacterBody3D
 
 @onready var spring_arm: SpringArm3D = $SpringArm
 @onready var mesh: MeshInstance3D = $Mesh
-@onready var inventory: VBoxContainer = $CanvasLayer/Inventory/Margins/Scroll/List
+@onready var inventory: PanelContainer = $CanvasLayer/Inventory
+@onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -21,7 +22,7 @@ var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 
-var inventory_dict: Dictionary[String, int] = {}
+var inventory_dict: Dictionary[String, int] = {"Consumable" : 2}
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -31,22 +32,44 @@ func _exit_tree() -> void:
 		globals.player = null
 
 func _ready() -> void:
-	pass
+	refresh_inventory()
 
-func update_inventory(item: Node, item_name: String, amount: int, setting: bool = false) -> void:
-	if setting:
-		inventory_dict[item_name] = amount
+func refresh_inventory() -> void:
+	var inventory_list_items = inventory_list.get_children()
+	
+	for item in inventory_dict:
+		var index = inventory_list_items.map(func(item_node): return item_node.name).find(item)
+		if index == -1:
+			var new_item = ITEM_SCENE.instantiate()
+			inventory_list.add_child(new_item)
+			new_item.setup(item, globals.items[item], inventory_dict[item])
+		else:
+			inventory_list_items[index].update_quantity(inventory_dict[item])
+
+func update_inventory(item_name: String, amount: int, setting: bool = false) -> bool:
+	var new_quantity = amount if setting else (inventory_dict.get(item_name, 0) + amount) 
+	if new_quantity < 0:
+		return false
+	
+	if inventory_dict.has(item_name):
+		inventory_dict[item_name] = new_quantity
+		
+		for child in inventory_list.get_children():
+			if child.name == item_name:
+				child.update_quantity(new_quantity)
+				return true
 	else:
-		inventory_dict[item_name] = inventory_dict.get(item_name, 0) + amount
-	
+		inventory_dict[item_name] = new_quantity
+		
 	var new_item = ITEM_SCENE.instantiate()
-	inventory.add_child(new_item)
-	new_item.setup(item_name, item.icon, item.desc, item.flavor, inventory_dict[item_name])
+	inventory_list.add_child(new_item)
+	new_item.setup(item_name, globals.items[item_name], new_quantity)
 	
-	print(inventory_dict)
+	return true
 	
 func _process(_delta: float) -> void:
-	pass
+	if Input.is_action_just_pressed("inventory"):
+		inventory.visible = not inventory.visible
 	
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")

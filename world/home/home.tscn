@@ -50,3 +50,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="Camera" parent="." unique_id=1545358077 instance=ExtResource("2_nssi5")]
 
 [node name="Consumable" parent="." unique_id=27053001 instance=ExtResource("3_jgdge")]
+
+[node name="Consumable2" parent="." unique_id=2017211789 instance=ExtResource("3_jgdge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
