@@ -16,8 +16,9 @@ const SPRINT_ACCEL: float = 17.0
 
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
-
 var last_direction: Vector3 = Vector3.ZERO
+
+var inventory: Dictionary[String, int] = {}
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -31,7 +32,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	pass
-
+	
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -69,7 +70,5 @@ func _physics_process(delta: float) -> void:
 		
 	if velocity.is_zero_approx():
 		velocity = Vector3.ZERO
-	
-	print(velocity)
 		
 	move_and_slide()
