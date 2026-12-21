@@ -200,10 +200,10 @@ func _on_idle_timer() -> void:
 	idle_timer.wait_time = randf_range(MIN_IDLE_INTERVAL, MAX_IDLE_INTERVAL)
 	
 	var current_pos := Vector2(global_position.x, global_position.z)
+	
 	if not (player_seen or player_targeted) and current_pos.distance_to(home_pos) >= MAX_HOME_DISTANCE:
-		var dir := home_pos - current_pos
-		var angle := atan2(-dir.x, -dir.y)
-		print(current_pos.distance_to(home_pos), angle)
+		var direction := home_pos - current_pos
+		var angle := atan2(-direction.x, -direction.y)
 		target_idle_rot = randf_range(angle - MAX_HOME_ANGLE, angle + MAX_HOME_ANGLE)
 	else:
 		target_idle_rot = randf_range(0, 2*PI)
