@@ -22,12 +22,7 @@ const VELOCITY_CHANGE: float = 5.0
 
 var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
-
 var SPRINT_DAMAGE: float = 30.0
-
-var SPRINT_COST: float = 15.0
-var STAMINA_REGEN: float = 3.0
-var STAMINA_REGEN_INTERVAL: float = 0.5
 
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
@@ -42,6 +37,11 @@ var dead: bool = false
 
 var MAX_STAMINA: float = 100.0
 var stamina: float = MAX_STAMINA
+var STAMINA_REGEN: float = 3.0
+var STAMINA_REGEN_INTERVAL: float = 0.5
+
+var SPRINT_COST: float = 15.0
+
 
 func _enter_tree() -> void:
 	globals.player = self
@@ -117,7 +117,6 @@ func _physics_process(delta: float) -> void:
 					if not sprint_hit:
 						sprint_hit = true
 						if diff > 0.0:
-							print(roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))
 							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))))
 					break
 
@@ -127,11 +126,11 @@ func update_health(amount: int, setting: bool = false):
 	health_bar.update_health(health)
 	
 	if health <= 0:
-		die()
+		dead = true
 	
 func die() -> void:
-	dead = true
 	print(name + " dead.")
+	queue_free()
 	
 func refresh_inventory() -> void:
 	var inventory_list_items = inventory_list.get_children()

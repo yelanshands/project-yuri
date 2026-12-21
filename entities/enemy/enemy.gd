@@ -11,7 +11,7 @@ extends CharacterBody3D
 var detection_distance: float = 10.0
 var tracking_distance: float = 20.0
 
-var SPEED: float = 3.0
+var SPEED: float = 4.0
 const FRICTION: float = 8.0
 
 const TURN_SPEED: float = 7.0
@@ -19,14 +19,15 @@ const TURN_SPEED: float = 7.0
 var JUMP_VELOCITY: float = 5.0
 const VELOCITY_CHANGE: float = 5.0
 
-var SPRINT_VELOCITY: float = 3.5
+var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
-var SPRINT_THRESHOLD: float = 5.0
-var SPRINT_COST: float = 15.0
+var SPRINT_THRESHOLD: float = 3.0
+var SPRINT_DAMAGE: float = 30.0
 
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
+var sprint_hit: bool = false
 
 var inventory_dict: Dictionary[String, int] = {}
 
@@ -39,6 +40,8 @@ var stamina: float = MAX_STAMINA
 var STAMINA_REGEN: float = 3.0
 var STAMINA_REGEN_INTERVAL: float = 0.5
 
+var SPRINT_COST: float = 15.0
+
 var entities_nearby: Array[Node3D] = []
 var last_player_position: Vector3
 var player_seen: bool = false
@@ -50,7 +53,7 @@ func _ready() -> void:
 	player_ray_cast.target_position.z = -tracking_distance
 	player_detection.shape.radius = detection_distance
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player in entities_nearby or player_targeted:
 		player_seen = false
 		var direction := player.global_position - player_ray_cast.global_position
@@ -97,7 +100,21 @@ func _physics_process(delta: float) -> void:
 		if velocity.is_zero_approx():
 			velocity = Vector3.ZERO
 			
+		var speed := velocity.length()
+		var pre_position := global_position
+		
 		move_and_slide()
+		
+		if sprinting:
+			for index in get_slide_collision_count():
+				var collider = get_slide_collision(index).get_collider()
+				if collider.is_in_group("player"):
+					var diff: float = speed - collider.velocity.length()
+					if not sprint_hit:
+						sprint_hit = true
+						if diff > 0.0:
+							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))))
+					break
 		
 func jump() -> bool:
 	if not is_on_floor():
@@ -115,6 +132,7 @@ func sprint() -> bool:
 	if Vector2(velocity.x, velocity.z).length() > 0.0:
 		stamina -= SPRINT_COST
 		sprinting = true
+		sprint_hit = false
 		sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
 	
 	return true 
@@ -125,11 +143,11 @@ func update_health(amount: int, setting: bool = false):
 	health_bar.update_health(health)
 	
 	if health <= 0:
-		die()
+		dead = true
 	
 func die() -> void:
-	dead = true
 	print(name + " dead.")
+	queue_free()
 	
 func _on_area_body_entered(body: Node3D) -> void:
 	if body != self and body.is_in_group("targetable"):

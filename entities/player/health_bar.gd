@@ -35,3 +35,5 @@ func _process(delta: float) -> void:
 		if globals.is_equal_threshold(damage_bar.value, health_target, THRESHOLD):
 			damage_bar.value = health_target
 			damaging = false
+			if health_target <= 0.0:
+				owner.die()
