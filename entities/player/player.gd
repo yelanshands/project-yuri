@@ -23,6 +23,8 @@ const VELOCITY_CHANGE: float = 5.0
 var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
 
+var SPRINT_DAMAGE: float = 30.0
+
 var SPRINT_COST: float = 15.0
 var STAMINA_REGEN: float = 3.0
 var STAMINA_REGEN_INTERVAL: float = 0.5
@@ -30,6 +32,7 @@ var STAMINA_REGEN_INTERVAL: float = 0.5
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
+var sprint_hit: bool = false
 
 var inventory_dict: Dictionary[String, int] = {}
 
@@ -78,6 +81,7 @@ func _physics_process(delta: float) -> void:
 				if stamina >= SPRINT_COST:
 					stamina -= SPRINT_COST
 					sprinting = true
+					sprint_hit = false
 					stamina_bar.update_stamina(stamina)
 					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
 				else:
@@ -99,8 +103,23 @@ func _physics_process(delta: float) -> void:
 			
 		if velocity.is_zero_approx():
 			velocity = Vector3.ZERO
-			
+		
+		var speed := velocity.length()
+		var pre_position := global_position
+		
 		move_and_slide()
+		
+		if sprinting:
+			for index in get_slide_collision_count():
+				var collider = get_slide_collision(index).get_collider()
+				if collider.is_in_group("enemy"):
+					var diff: float = speed - collider.velocity.length()
+					if not sprint_hit:
+						sprint_hit = true
+						if diff > 0.0:
+							print(roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))
+							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))))
+					break
 
 func update_health(amount: int, setting: bool = false):
 	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)

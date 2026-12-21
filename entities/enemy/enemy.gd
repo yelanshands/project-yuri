@@ -21,7 +21,7 @@ const VELOCITY_CHANGE: float = 5.0
 
 var SPRINT_VELOCITY: float = 3.5
 const SPRINT_ACCEL: float = 17.0
-var SPRINT_THRESHOLD: float = 10.0
+var SPRINT_THRESHOLD: float = 5.0
 var SPRINT_COST: float = 15.0
 
 var sprinting: bool = false
@@ -47,7 +47,7 @@ var player_targeted: bool = false
 func _ready() -> void:
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	last_player_position = global_position
-	player_ray_cast.target_position.x = tracking_distance
+	player_ray_cast.target_position.z = -tracking_distance
 	player_detection.shape.radius = detection_distance
 
 func _process(delta: float) -> void:
@@ -114,7 +114,6 @@ func sprint() -> bool:
 
 	if Vector2(velocity.x, velocity.z).length() > 0.0:
 		stamina -= SPRINT_COST
-		print(global_position.distance_to(player.global_position), stamina)
 		sprinting = true
 		sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
 	
