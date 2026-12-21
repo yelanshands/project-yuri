@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bi21rrcj058g3"]
 
 [ext_resource type="Script" uid="uid://xk0npc577i0s" path="res://entities/enemy/enemy.gd" id="1_ksmh7"]
+[ext_resource type="Script" uid="uid://b0aer25lb30on" path="res://entities/enemy/info_display.gd" id="2_im2q6"]
+[ext_resource type="PackedScene" uid="uid://uox1mmlk1qca" path="res://entities/general/health_bar.tscn" id="3_3fvr7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_niml6"]
 
@@ -9,10 +11,24 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_niml6"]
 radius = 15.0
 
-[node name="Enemy" type="CharacterBody3D" unique_id=930515151]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3fvr7"]
+viewport_path = NodePath("InfoDisplay/SubViewport")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dt443"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4wwj3"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[node name="Enemy" type="CharacterBody3D" unique_id=930515151 groups=["enemy", "targetable"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_ksmh7")
+
+[node name="PlayerRayCast" type="RayCast3D" parent="." unique_id=569579776]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
+target_position = Vector3(30, 0, 0)
+collision_mask = 3
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2130051277]
 mesh = SubResource("BoxMesh_niml6")
@@ -20,7 +36,7 @@ mesh = SubResource("BoxMesh_niml6")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=176085986]
 shape = SubResource("BoxShape3D_niml6")
 
-[node name="Area" type="Area3D" parent="." unique_id=1356587312 groups=["enemy"]]
+[node name="Area" type="Area3D" parent="." unique_id=1356587312]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -31,6 +47,40 @@ shape = SubResource("SphereShape3D_niml6")
 [node name="StaminaRegen" type="Timer" parent="." unique_id=1022705945]
 wait_time = 0.5
 autostart = true
+
+[node name="InfoDisplay" type="Sprite3D" parent="." unique_id=800187737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+texture = SubResource("ViewportTexture_3fvr7")
+script = ExtResource("2_im2q6")
+
+[node name="SubViewport" type="SubViewport" parent="InfoDisplay" unique_id=1623366215]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Center" type="CenterContainer" parent="InfoDisplay/SubViewport" unique_id=1880889980]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthUI" type="MarginContainer" parent="InfoDisplay/SubViewport/Center" unique_id=191678300]
+layout_mode = 2
+
+[node name="DamageBar" type="TextureProgressBar" parent="InfoDisplay/SubViewport/Center/HealthUI" unique_id=577114547]
+layout_mode = 2
+step = 0.0
+value = 100.0
+texture_under = SubResource("CompressedTexture2D_dt443")
+texture_progress = SubResource("CompressedTexture2D_4wwj3")
+tint_under = Color(0.13319641, 0.13319641, 0.13319638, 1)
+tint_progress = Color(0.62522924, 0.31453264, 0.29854682, 1)
+
+[node name="HealthBar" parent="InfoDisplay/SubViewport/Center/HealthUI" unique_id=1659149109 instance=ExtResource("3_3fvr7")]
+layout_mode = 2
 
 [connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
 [connection signal="body_exited" from="Area" to="." method="_on_area_body_exited"]

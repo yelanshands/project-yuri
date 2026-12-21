@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bg70lgvti2rfj" path="res://entities/player/player.gd" id="1_symyc"]
 [ext_resource type="Texture2D" uid="uid://bdemaiwg0qia4" path="res://icon.svg" id="2_abrql"]
-[ext_resource type="Script" uid="uid://dnl5lv4bnftew" path="res://entities/player/health_bar.gd" id="3_sglur"]
+[ext_resource type="PackedScene" uid="uid://uox1mmlk1qca" path="res://entities/general/health_bar.tscn" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://bgnvch16m37x3" path="res://entities/player/stamina_bar.gd" id="4_bls4j"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_niml6"]
@@ -18,7 +18,7 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fkugw"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
-[node name="Player" type="CharacterBody3D" unique_id=1848509812 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1848509812 groups=["player", "targetable"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_symyc")
@@ -96,19 +96,8 @@ texture_progress = SubResource("CompressedTexture2D_bls4j")
 tint_under = Color(0.13319641, 0.13319641, 0.13319638, 1)
 tint_progress = Color(0.62522924, 0.31453264, 0.29854682, 1)
 
-[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer/HUD/VBox/HealthUI" unique_id=830770164]
+[node name="HealthBar" parent="CanvasLayer/HUD/VBox/HealthUI" unique_id=1659149109 instance=ExtResource("2_bls4j")]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -128.0
-offset_right = 128.0
-grow_vertical = 0
-step = 0.0
-value = 100.0
-texture_progress = ExtResource("2_abrql")
-tint_progress = Color(0.6848126, 0.9792866, 0.60635626, 1)
-script = ExtResource("3_sglur")
 
 [node name="StaminaBar" type="TextureProgressBar" parent="CanvasLayer/HUD/VBox" unique_id=1170858863]
 layout_mode = 2
