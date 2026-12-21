@@ -8,7 +8,7 @@ extends CharacterBody3D
 
 @onready var health_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/HealthUI/HealthBar
 @onready var stamina_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/StaminaBar
-@onready var regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
+@onready var stamina_regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -22,8 +22,10 @@ const VELOCITY_CHANGE: float = 5.0
 
 var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
+
 var SPRINT_COST: float = 15.0
 var STAMINA_REGEN: float = 3.0
+var STAMINA_REGEN_INTERVAL: float = 0.5
 
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
@@ -46,7 +48,59 @@ func _exit_tree() -> void:
 		globals.player = null
 
 func _ready() -> void:
+	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	refresh_inventory()
+
+func _process(_delta: float) -> void:
+	if not dead:
+		if Input.is_action_just_pressed("inventory"):
+			inventory.visible = not inventory.visible
+	
+func _physics_process(delta: float) -> void:
+	if not dead:
+		var input_dir := Input.get_vector("left", "right", "forward", "backward")
+		var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+		var target_rot := atan2(-direction.x, -direction.z)
+		
+		if direction.length() > 0.0:
+			mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
+			last_direction = direction
+		
+		if not sprinting:
+			if direction.length() > 0.0:
+				velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
+				velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
+			elif is_on_floor():
+				velocity.x = globals.lerpcap(velocity.x, 0.0, VELOCITY_CHANGE * delta)
+				velocity.z = globals.lerpcap(velocity.z, 0.0, VELOCITY_CHANGE * delta)
+				
+			if Vector2(velocity.x, velocity.z).length() > 0.0 and Input.is_action_just_pressed("sprint"):
+				if stamina >= SPRINT_COST:
+					stamina -= SPRINT_COST
+					sprinting = true
+					stamina_bar.update_stamina(stamina)
+					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
+				else:
+					stamina_bar.invalidate()
+		
+		if sprinting:
+			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
+			velocity += sprint_boost
+			
+			if sprint_boost.is_zero_approx():
+				sprinting = false
+				sprint_boost = Vector3.ZERO
+		
+		if is_on_floor():
+			if Input.is_action_just_pressed("jump"):
+				velocity.y = JUMP_VELOCITY
+		else:
+			velocity += get_gravity() * delta
+			
+		if velocity.is_zero_approx():
+			velocity = Vector3.ZERO
+			
+		move_and_slide()
 
 func update_health(amount: int, setting: bool = false):
 	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)
@@ -92,59 +146,8 @@ func update_inventory(item_name: String, amount: int, setting: bool = false) -> 
 	new_item.setup(item_name, globals.items[item_name], new_quantity)
 	
 	return true
-	
-func _on_regen_timer() -> void:
+
+func _on_stamina_regen_timer() -> void:
 	if stamina < MAX_STAMINA:
 		stamina = clamp(stamina + STAMINA_REGEN, 0.0, MAX_STAMINA)
 		stamina_bar.update_stamina(stamina)
-
-func _process(_delta: float) -> void:
-	if not dead:
-		if Input.is_action_just_pressed("inventory"):
-			inventory.visible = not inventory.visible
-	
-func _physics_process(delta: float) -> void:
-	if not dead:
-		var input_dir := Input.get_vector("left", "right", "forward", "backward")
-		var direction := (spring_arm.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-		var target_rot := atan2(-direction.x, -direction.z)
-		
-		if direction.length() > 0.0:
-			mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
-			last_direction = direction
-		
-		if not sprinting:
-			if direction.length() > 0.0:
-				velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
-				velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
-			elif is_on_floor():
-				velocity.x = globals.lerpcap(velocity.x, 0.0, VELOCITY_CHANGE * delta)
-				velocity.z = globals.lerpcap(velocity.z, 0.0, VELOCITY_CHANGE * delta)
-				
-			if Vector2(velocity.x, velocity.z).length() > 0.0 and Input.is_action_just_pressed("sprint"):
-				if stamina >= SPRINT_COST:
-					sprinting = true
-					stamina -= SPRINT_COST
-					stamina_bar.update_stamina(stamina)
-					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
-				else:
-					stamina_bar.invalidate()
-		
-		if sprinting:
-			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
-			velocity += sprint_boost
-			
-			if sprint_boost.is_zero_approx():
-				sprinting = false
-				sprint_boost = Vector3.ZERO
-		
-		if is_on_floor():
-			if Input.is_action_just_pressed("jump"):
-				velocity.y = JUMP_VELOCITY
-		else:
-			velocity += get_gravity() * delta
-			
-		if velocity.is_zero_approx():
-			velocity = Vector3.ZERO
-			
-		move_and_slide()

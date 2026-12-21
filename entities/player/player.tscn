@@ -124,4 +124,4 @@ script = ExtResource("4_bls4j")
 wait_time = 0.5
 autostart = true
 
-[connection signal="timeout" from="CanvasLayer/HUD/VBox/StaminaBar/Regen" to="." method="_on_regen_timer"]
+[connection signal="timeout" from="CanvasLayer/HUD/VBox/StaminaBar/Regen" to="." method="_on_stamina_regen_timer"]

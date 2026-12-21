@@ -28,5 +28,10 @@ monitorable = false
 [node name="Collision" type="CollisionShape3D" parent="Area" unique_id=1810716239]
 shape = SubResource("SphereShape3D_niml6")
 
+[node name="StaminaRegen" type="Timer" parent="." unique_id=1022705945]
+wait_time = 0.5
+autostart = true
+
 [connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
 [connection signal="body_exited" from="Area" to="." method="_on_area_body_exited"]
+[connection signal="timeout" from="StaminaRegen" to="." method="_on_stamina_regen_timer"]
