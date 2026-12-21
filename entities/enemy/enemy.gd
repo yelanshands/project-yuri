@@ -12,6 +12,7 @@ extends CharacterBody3D
 const MIN_IDLE_INTERVAL: float = 3.0
 const MAX_IDLE_INTERVAL: float = 5.0
 const MAX_HOME_DISTANCE: float = 15.0
+const MAX_HOME_ANGLE: float = PI/6
 var target_idle_rot: float = 0.0
 var still_idling: bool = false
 var home_pos: Vector2 = Vector2.ZERO
@@ -60,7 +61,7 @@ func _ready() -> void:
 	last_player_position = player.global_position
 	player_ray_cast.target_position.z = -tracking_distance
 	player_detection.shape.radius = detection_distance
-	home_pos = global_position
+	home_pos = Vector2(global_position.x, global_position.z)
 
 func _process(_delta: float) -> void:
 	pass
@@ -79,7 +80,6 @@ func _physics_process(delta: float) -> void:
 			if still_idling:
 				direction = Vector3.ZERO
 			else:
-				print(direction)
 				direction = Vector3(-sin(target_idle_rot), 0.0, -cos(target_idle_rot))
 			target_rot = target_idle_rot
 		
@@ -177,7 +177,8 @@ func update_line_of_sight() -> void:
 	else:
 		player_seen = false
 		player_targeted = false
-		home_pos = global_position
+		home_pos = Vector2(global_position.x, global_position.z)
+		print(home_pos)
 	
 func _on_area_body_entered(body: Node3D) -> void:
 	if body != self and body.is_in_group("targetable"):
@@ -196,7 +197,14 @@ func _on_stamina_regen_timer() -> void:
 
 func _on_idle_timer() -> void:
 	still_idling = not still_idling
-	if not (player_seen or player_targeted):
-		if 
 	idle_timer.wait_time = randf_range(MIN_IDLE_INTERVAL, MAX_IDLE_INTERVAL)
-	target_idle_rot = randf_range(0, 2*PI)
+	
+	var current_pos := Vector2(global_position.x, global_position.z)
+	if not (player_seen or player_targeted) and current_pos.distance_to(home_pos) >= MAX_HOME_DISTANCE:
+		var dir := home_pos - current_pos
+		var angle := atan2(-dir.x, -dir.y)
+		print(current_pos.distance_to(home_pos), angle)
+		target_idle_rot = randf_range(angle - MAX_HOME_ANGLE, angle + MAX_HOME_ANGLE)
+	else:
+		target_idle_rot = randf_range(0, 2*PI)
+	
