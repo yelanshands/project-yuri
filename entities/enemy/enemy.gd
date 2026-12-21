@@ -5,8 +5,16 @@ extends CharacterBody3D
 @onready var player_ray_cast: RayCast3D = $PlayerRayCast
 @onready var player_detection: CollisionShape3D = $Area/Collision
 
+@onready var idle_timer: Timer = $IdleTimer
 @onready var stamina_regen_timer: Timer = $StaminaRegen
 @onready var health_bar: TextureProgressBar = $InfoDisplay/SubViewport/Center/HealthUI/HealthBar
+
+const MIN_IDLE_INTERVAL: float = 3.0
+const MAX_IDLE_INTERVAL: float = 5.0
+const MAX_HOME_DISTANCE: float = 15.0
+var target_idle_rot: float = 0.0
+var still_idling: bool = false
+var home_pos: Vector2 = Vector2.ZERO
 
 var detection_distance: float = 10.0
 var tracking_distance: float = 20.0
@@ -29,8 +37,6 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var inventory_dict: Dictionary[String, int] = {}
-
 var MAX_HEALTH: int = 100
 var health: int = MAX_HEALTH
 var dead: bool = false
@@ -47,28 +53,35 @@ var last_player_position: Vector3
 var player_seen: bool = false
 var player_targeted: bool = false
 
+var inventory_dict: Dictionary[String, int] = {}
+
 func _ready() -> void:
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
-	last_player_position = global_position
+	last_player_position = player.global_position
 	player_ray_cast.target_position.z = -tracking_distance
 	player_detection.shape.radius = detection_distance
+	home_pos = global_position
 
 func _process(_delta: float) -> void:
-	if player in entities_nearby or player_targeted:
-		player_seen = false
-		var direction := player.global_position - player_ray_cast.global_position
-		player_ray_cast.global_rotation.y = atan2(-direction.x, -direction.z)
-		player_ray_cast.force_raycast_update()
-		if player_ray_cast.is_colliding() and player_ray_cast.get_collider() == player:
-			last_player_position = player.global_position
-			player_seen = true
-		else:
-			player_targeted = false
+	pass
 	
 func _physics_process(delta: float) -> void:
 	if not dead:
-		var direction := global_position.direction_to(last_player_position).normalized()
-		var target_rot := atan2(-direction.x, -direction.z)
+		update_line_of_sight()
+		
+		var direction: Vector3
+		var target_rot: float
+		
+		if player_seen or player_targeted:
+			direction = global_position.direction_to(last_player_position).normalized()
+			target_rot = atan2(-direction.x, -direction.z)
+		else:
+			if still_idling:
+				direction = Vector3.ZERO
+			else:
+				print(direction)
+				direction = Vector3(-sin(target_idle_rot), 0.0, -cos(target_idle_rot))
+			target_rot = target_idle_rot
 		
 		if direction.length() > 0.0 or player_seen:
 			mesh.rotation.y = globals.lerpcap(mesh.rotation.y, target_rot, TURN_SPEED * delta, true)
@@ -79,7 +92,7 @@ func _physics_process(delta: float) -> void:
 				sprint()
 		
 		if not sprinting:
-			if direction.length() > 0.0 and player_seen:
+			if direction.length() > 0.0:
 				velocity.x = globals.lerpcap(velocity.x, direction.x * SPEED, VELOCITY_CHANGE * delta)
 				velocity.z = globals.lerpcap(velocity.z, direction.z * SPEED, VELOCITY_CHANGE * delta)
 			elif is_on_floor():
@@ -149,6 +162,23 @@ func die() -> void:
 	print(name + " dead.")
 	queue_free()
 	
+func update_line_of_sight() -> void:
+	if dead or not (player in entities_nearby or player_targeted):
+		player_seen = false
+		return
+
+	var direction := player.global_position - player_ray_cast.global_position
+	player_ray_cast.global_rotation.y = atan2(-direction.x, -direction.z)
+	player_ray_cast.force_raycast_update()
+	
+	if player_ray_cast.is_colliding() and player_ray_cast.get_collider() == player:
+		last_player_position = player.global_position
+		player_seen = true
+	else:
+		player_seen = false
+		player_targeted = false
+		home_pos = global_position
+	
 func _on_area_body_entered(body: Node3D) -> void:
 	if body != self and body.is_in_group("targetable"):
 		entities_nearby.append(body)
@@ -163,3 +193,10 @@ func _on_area_body_exited(body: Node3D) -> void:
 func _on_stamina_regen_timer() -> void:
 	if stamina < MAX_STAMINA:
 		stamina = clamp(stamina + STAMINA_REGEN, 0.0, MAX_STAMINA)
+
+func _on_idle_timer() -> void:
+	still_idling = not still_idling
+	if not (player_seen or player_targeted):
+		if 
+	idle_timer.wait_time = randf_range(MIN_IDLE_INTERVAL, MAX_IDLE_INTERVAL)
+	target_idle_rot = randf_range(0, 2*PI)

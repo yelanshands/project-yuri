@@ -81,6 +81,10 @@ tint_progress = Color(0.62522924, 0.31453264, 0.29854682, 1)
 [node name="HealthBar" parent="InfoDisplay/SubViewport/Center/HealthUI" unique_id=1659149109 instance=ExtResource("3_3fvr7")]
 layout_mode = 2
 
+[node name="IdleTimer" type="Timer" parent="." unique_id=261773457]
+autostart = true
+
 [connection signal="body_entered" from="Area" to="." method="_on_area_body_entered"]
 [connection signal="body_exited" from="Area" to="." method="_on_area_body_exited"]
 [connection signal="timeout" from="StaminaRegen" to="." method="_on_stamina_regen_timer"]
+[connection signal="timeout" from="IdleTimer" to="." method="_on_idle_timer"]

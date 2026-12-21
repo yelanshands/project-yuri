@@ -130,7 +130,6 @@ func update_health(amount: int, setting: bool = false):
 	
 func die() -> void:
 	print(name + " dead.")
-	queue_free()
 	
 func refresh_inventory() -> void:
 	var inventory_list_items = inventory_list.get_children()
