@@ -8,7 +8,6 @@ extends HBoxContainer
 
 var quantity: int = 0
 var equippable: bool
-var equipped: bool = false
 
 func setup(item: String, info: Array, qty: int) -> bool:
 	var icon: Texture2D = info[0]
@@ -44,7 +43,11 @@ func update_quantity(qty: int) -> bool:
 
 func _on_item_used() -> void:
 	if equippable:
-		use_button.text = "Unequip" if globals.use_item(name, globals.player) else "Equip"
+		update_equip_button(globals.use_item(name, globals.player, self))
 	else:
 		globals.use_item(name, globals.player)
 		globals.player.update_inventory(name, -1)
+
+func update_equip_button(equipped: bool) -> void:
+	use_button.text = "Unequip" if equipped else "Equip"
+	

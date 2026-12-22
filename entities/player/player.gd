@@ -29,8 +29,6 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var inventory_dict: Dictionary = {}
-
 var MAX_HEALTH: int = 100
 var health: int = MAX_HEALTH
 var dead: bool = false
@@ -42,6 +40,11 @@ var STAMINA_REGEN_INTERVAL: float = 0.5
 
 var SPRINT_COST: float = 15.0
 
+var inventory_dict: Dictionary = {}
+
+var equipped_weapon: String = ""
+var equipped_armor: String = ""
+var equipped_other: String = ""
 
 func _enter_tree() -> void:
 	globals.player = self

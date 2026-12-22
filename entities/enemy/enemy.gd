@@ -54,7 +54,7 @@ var last_player_position: Vector3
 var player_seen: bool = false
 var player_targeted: bool = false
 
-var inventory_dict: Dictionary[String, int] = {}
+var inventory_dict: Dictionary = {}
 
 func _ready() -> void:
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL

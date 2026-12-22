@@ -76,3 +76,6 @@ shape = SubResource("BoxShape3D_2qdiu")
 
 [node name="Weapon" parent="." unique_id=1161701261 instance=ExtResource("5_mwfe2")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 1, 0)
+
+[node name="MiscWeapon" parent="." unique_id=1380602313 instance=ExtResource("5_mwfe2")]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -6.0782356, 1, 0)
