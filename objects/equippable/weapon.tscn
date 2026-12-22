@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://ner0urano6xx"]
 
+[ext_resource type="Script" uid="uid://445qoge0h3u8" path="res://objects/equippable/weapon.gd" id="1_f6far"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_ikmfe"]
+inner_radius = 0.1
+outer_radius = 0.15
+
+[sub_resource type="TorusMesh" id="TorusMesh_ep1h3"]
+inner_radius = 0.05
+outer_radius = 0.1
+
 [sub_resource type="BoxMesh" id="BoxMesh_niml6"]
 size = Vector3(0.02, 1, 0.025)
 
 [sub_resource type="PrismMesh" id="PrismMesh_niml6"]
 size = Vector3(0.02, 0.025, 1)
-
-[sub_resource type="PrismMesh" id="PrismMesh_ikmfe"]
-size = Vector3(0.025, 0.1, 0.02)
 
 [sub_resource type="PrismMesh" id="PrismMesh_kxa2d"]
 size = Vector3(0.025, 0.1, 0.02)
@@ -19,53 +26,77 @@ size = Vector3(0.038, 0.1, 0.02)
 [sub_resource type="PrismMesh" id="PrismMesh_f6far"]
 size = Vector3(0.02, 0.025, 1.1)
 
-[node name="Weapon" type="Node3D" unique_id=1161701261]
+[sub_resource type="BoxMesh" id="BoxMesh_ikmfe"]
+size = Vector3(0.1, 0.1, 0.1)
 
-[node name="Center" type="MeshInstance3D" parent="." unique_id=450315525]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_niml6"]
+height = 1.1
+radius = 0.035
+
+[node name="Weapon" type="RigidBody3D" unique_id=1380602313]
+collision_layer = 3
+script = ExtResource("1_f6far")
+
+[node name="Node" type="Node3D" parent="." unique_id=1914028263]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -0.5, 0)
+
+[node name="Guard" type="MeshInstance3D" parent="Node" unique_id=685027317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("TorusMesh_ikmfe")
+
+[node name="Guard2" type="MeshInstance3D" parent="Node" unique_id=2027603649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("TorusMesh_ep1h3")
+
+[node name="Center" type="MeshInstance3D" parent="Node" unique_id=450315525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_niml6")
 
-[node name="Blade1" type="MeshInstance3D" parent="." unique_id=11159667]
+[node name="Blade1" type="MeshInstance3D" parent="Node" unique_id=11159667]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.5, -0.025)
 mesh = SubResource("PrismMesh_niml6")
 
-[node name="Blade2" type="MeshInstance3D" parent="." unique_id=851922732]
+[node name="Blade2" type="MeshInstance3D" parent="Node" unique_id=851922732]
 transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 0, 0.5, 0.025)
 mesh = SubResource("PrismMesh_niml6")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=761815756]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.0491421, 0)
-visible = false
-mesh = SubResource("PrismMesh_ikmfe")
-
-[node name="TipCenter" type="CSGMesh3D" parent="." unique_id=1320266062]
+[node name="TipCenter" type="CSGMesh3D" parent="Node" unique_id=1320266062]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.05, 0)
 mesh = SubResource("PrismMesh_kxa2d")
 
-[node name="TipBlade1" type="CSGMesh3D" parent="TipCenter" unique_id=323316157]
+[node name="TipBlade1" type="CSGMesh3D" parent="Node/TipCenter" unique_id=323316157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018300293, 0, -7.9993123e-10)
 mesh = SubResource("PrismMesh_ep1h3")
 
-[node name="TipBlade2" type="CSGMesh3D" parent="TipCenter" unique_id=2137309339]
+[node name="TipBlade2" type="CSGMesh3D" parent="Node/TipCenter" unique_id=2137309339]
 transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 0.018, 0, 0)
 mesh = SubResource("PrismMesh_ep1h3")
 
-[node name="Cut1" type="CSGMesh3D" parent="TipCenter" unique_id=633963787]
+[node name="Cut1" type="CSGMesh3D" parent="Node/TipCenter" unique_id=633963787]
 transform = Transform3D(1.7484555e-07, 1, 3.5527137e-15, -3.5527137e-15, 3.5527137e-15, -1, -1, 1.7484555e-07, 4.658821e-22, -0.025, -0.5, 0.01)
 operation = 2
 mesh = SubResource("PrismMesh_f6far")
 
-[node name="Cut2" type="CSGMesh3D" parent="TipCenter" unique_id=1588328431]
+[node name="Cut2" type="CSGMesh3D" parent="Node/TipCenter" unique_id=1588328431]
 transform = Transform3D(1.7484555e-07, 1, 3.5527137e-15, -3.5527137e-15, 3.5527137e-15, -1, -1, 1.7484555e-07, 4.658821e-22, -0.025, -0.5, -0.01)
 operation = 2
 mesh = SubResource("PrismMesh_f6far")
 
-[node name="Cut3" type="CSGMesh3D" parent="TipCenter" unique_id=458239998]
+[node name="Cut3" type="CSGMesh3D" parent="Node/TipCenter" unique_id=458239998]
 transform = Transform3D(-2.6226832e-07, -1, -3.5527137e-15, -3.5527137e-15, 3.5527137e-15, -1, 1, -2.6226832e-07, -7.7647016e-22, 0.025, -0.5, -0.01)
 operation = 2
 mesh = SubResource("PrismMesh_f6far")
 
-[node name="Cut4" type="CSGMesh3D" parent="TipCenter" unique_id=1005812478]
+[node name="Cut4" type="CSGMesh3D" parent="Node/TipCenter" unique_id=1005812478]
 transform = Transform3D(-2.6226832e-07, -1, -3.5527137e-15, -3.5527137e-15, 3.5527137e-15, -1, 1, -2.6226832e-07, -7.7647016e-22, 0.025, -0.5, 0.01)
 operation = 2
 mesh = SubResource("PrismMesh_f6far")
+
+[node name="TipCut" type="CSGMesh3D" parent="Node/TipCenter" unique_id=2039856665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0)
+operation = 2
+mesh = SubResource("BoxMesh_ikmfe")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=236841250]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_niml6")

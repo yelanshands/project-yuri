@@ -9,6 +9,7 @@ height = 0.5
 height = 0.5
 
 [node name="Consumable" type="RigidBody3D" unique_id=27053001]
+collision_layer = 3
 script = ExtResource("1_k1rim")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=653003424]

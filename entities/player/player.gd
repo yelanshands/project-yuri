@@ -29,7 +29,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var inventory_dict: Dictionary[String, int] = {}
+var inventory_dict: Dictionary = {}
 
 var MAX_HEALTH: int = 100
 var health: int = MAX_HEALTH
@@ -139,24 +139,26 @@ func refresh_inventory() -> void:
 		if index == -1:
 			var new_item = ITEM_SCENE.instantiate()
 			inventory_list.add_child(new_item)
-			new_item.setup(item, globals.items[item], inventory_dict[item])
+			new_item.setup(item, globals.items[item], inventory_dict[item][0])
 		else:
-			inventory_list_items[index].update_quantity(inventory_dict[item])
+			inventory_list_items[index].update_quantity(inventory_dict[item][0])
 
 func update_inventory(item_name: String, amount: int, setting: bool = false) -> bool:
-	var new_quantity = amount if setting else (inventory_dict.get(item_name, 0) + amount) 
+	print(inventory_dict)
+	var new_quantity = amount if setting else ((inventory_dict[item_name][0] + 
+		amount) if item_name in inventory_dict else amount) 
 	if new_quantity < 0:
 		return false
 	
 	if inventory_dict.has(item_name):
-		inventory_dict[item_name] = new_quantity
+		inventory_dict[item_name] = [new_quantity, false if globals.items[item_name][-1] is Callable else null]
 		
 		for child in inventory_list.get_children():
 			if child.name == item_name:
 				child.update_quantity(new_quantity)
 				return true
 	else:
-		inventory_dict[item_name] = new_quantity
+		inventory_dict[item_name] = [new_quantity, false if globals.items[item_name][-1] is Callable else null]
 		
 	var new_item = ITEM_SCENE.instantiate()
 	inventory_list.add_child(new_item)

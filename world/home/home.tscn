@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera/camera.tscn" id="2_nssi5"]
 [ext_resource type="PackedScene" uid="uid://cva6dgoy85uuf" path="res://objects/consumable/consumable.tscn" id="3_jgdge"]
 [ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
+[ext_resource type="PackedScene" uid="uid://ner0urano6xx" path="res://objects/equippable/weapon.tscn" id="5_mwfe2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -72,3 +73,6 @@ mesh = SubResource("BoxMesh_ikmfe")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=40329205]
 shape = SubResource("BoxShape3D_2qdiu")
+
+[node name="Weapon" parent="." unique_id=1161701261 instance=ExtResource("5_mwfe2")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 1, 0)

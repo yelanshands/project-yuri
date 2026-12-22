@@ -7,12 +7,15 @@ extends HBoxContainer
 @onready var use_button: Button = $Text/Additional/Button
 
 var quantity: int = 0
+var equippable: bool
+var equipped: bool = false
 
 func setup(item: String, info: Array, qty: int) -> bool:
 	var icon: Texture2D = info[0]
 	var desc: String = info[1]
 	var flavor: String = info[2]
-	var usable: bool = info[-1] is Callable
+	var usable: bool = info[-2] is Callable
+	equippable = info[-1] is Callable
 	
 	if qty <= 0:
 		queue_free()
@@ -20,7 +23,8 @@ func setup(item: String, info: Array, qty: int) -> bool:
 		
 	quantity = qty
 	
-	use_button.visible = usable
+	use_button.text = "Equip" if equippable else "Use"
+	use_button.visible = usable or equippable
 	name = item
 	icon_rect.texture = icon
 	item_label.text = item + ((" x" + str(qty)) if qty > 1 else "")
@@ -39,5 +43,8 @@ func update_quantity(qty: int) -> bool:
 	return true
 
 func _on_item_used() -> void:
-	globals.use_item(name, globals.player)
-	globals.player.update_inventory(name, -1)
+	if equippable:
+		use_button.text = "Unequip" if globals.use_item(name, globals.player) else "Equip"
+	else:
+		globals.use_item(name, globals.player)
+		globals.player.update_inventory(name, -1)
