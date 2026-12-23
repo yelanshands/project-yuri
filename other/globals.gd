@@ -11,7 +11,7 @@ var items: Dictionary = {
 	"MiscWeapon" : [preload("res://icon.svg"), "A very sharp sword. Handle with caution.", "Bwah", "Weapon", preload("uid://ner0urano6xx"), null, equip]
 }
 
-func use_item(item: String, target: Node, inventory_item: Node = null) -> bool:
+func use_item(item: String, target: Node) -> bool:
 	if items[item][-1] is Callable:
 		var equipped = not target.inventory_dict[item][1]
 		var type = items[item][-4]

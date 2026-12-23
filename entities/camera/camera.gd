@@ -34,6 +34,10 @@ func _process(delta: float) -> void:
 			if result.collider.has_method("interact"):
 				get_viewport().set_input_as_handled()
 				result.collider.interact(player)
+			else:
+				player.attack()
+		else:
+				player.attack()
 	
 	if globals.player.sprinting:
 		fov = globals.lerpcap(fov, SPRINT_FOV, FOV_CHANGE * delta)
