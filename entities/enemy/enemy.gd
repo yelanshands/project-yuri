@@ -153,7 +153,7 @@ func sprint() -> bool:
 	
 	return true 
 
-func update_health(amount: int, setting: bool = false):
+func update_health(amount: int, enemy_node: Node, setting: bool = false):
 	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)
 	
 	health_bar.update_health(health)
