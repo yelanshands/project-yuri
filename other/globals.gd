@@ -6,15 +6,38 @@ const MIN_LERP: float = 0.001
 const MAX_LERP: float = 0.999
 
 var items: Dictionary = {
-	"Consumable" : [preload("res://icon.svg"), "This is a consumable.", "\"Yada Yada...\"", "", preload("uid://cva6dgoy85uuf"), consume.bind(-50), null],
-	"Weapon" : [preload("res://icon.svg"), "A very sharp sword. Handle with caution.", "Bwah", "Weapon", preload("uid://ner0urano6xx"), null, equip],
-	"MiscWeapon" : [preload("res://icon.svg"), "A very sharp sword. Handle with caution.", "Bwah", "Weapon", preload("uid://ner0urano6xx"), null, equip]
+	"Consumable" : {
+		"icon" : preload("res://icon.svg"), 
+		"description" : "This is a consumable.", 
+		"flavor" : "\"Yada Yada...\"", 
+		"type" : "", 
+		"scene" : preload("uid://cva6dgoy85uuf"), 
+		"use" : consume.bind(-50)
+	},
+	"Weapon" : {
+		"icon" : preload("res://icon.svg"), 
+		"description" : "A very sharp sword. Handle with caution.", 
+		"flavor" : "Bwah", 
+		"atk" : 20.0,
+		"crit" : 100.0,
+		"type" : "Weapon", 
+		"scene" : preload("uid://ner0urano6xx"), 
+		"equip" : equip
+	},
+	"MiscWeapon" : {
+		"icon" : preload("res://icon.svg"), 
+		"description" : "A very sharp sword. Handle with caution.", 
+		"flavor" : "Bwah", 
+		"type" : "Weapon", 
+		"scene" : preload("uid://ner0urano6xx"), 
+		"equip" : equip
+	}
 }
 
 func use_item(item: String, target: Node) -> bool:
-	if items[item][-1] is Callable:
+	if "equip" in items[item]:
 		var equipped = not target.inventory_dict[item][1]
-		var type = items[item][-4]
+		var type = items[item]["type"]
 		var current_equipment = target.equipped_weapon if type == "Weapon" else target.equipped_armor if type == "Armor" else target.equipped_other
 		
 		if equipped:
@@ -36,11 +59,11 @@ func use_item(item: String, target: Node) -> bool:
 			target.equipped_other = item if equipped else ""
 		
 		if equipped:
-			items[item][-1].call(target, item)
+			items[item]["equip"].call(target, item)
 			
 		return equipped
 	else:
-		items[item][-2].call(target)
+		items[item]["use"].call(target)
 		return false
 
 func consume(target: Node, amount: int) -> void:
@@ -48,8 +71,8 @@ func consume(target: Node, amount: int) -> void:
 		target.update_health(amount, null)
 
 func equip(target: Node, item: String) -> void:
-	var type = items[item][-4]
-	var item_node = items[item][-3].instantiate()
+	var type = items[item]["type"]
+	var item_node = items[item]["scene"].instantiate()
 	if type == "Weapon":
 		item_node.freeze = true
 		item_node.get_node("Collision").disabled = true
@@ -60,11 +83,9 @@ func equip(target: Node, item: String) -> void:
 		pass
 	
 func unequip(target: Node, item: String) -> void:
-	var type = items[item][-4]
+	var type = items[item]["type"]
 	if type == "Weapon":
-		print(target.get_node("Mesh/WeaponAttachment").get_children())
 		target.get_node("Mesh/WeaponAttachment").get_child(0).queue_free()
-		print(target.get_node("Mesh/WeaponAttachment").get_children())
 	elif type == "Armor":
 		pass
 	elif type == "Other":

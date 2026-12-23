@@ -181,18 +181,15 @@ func update_line_of_sight() -> void:
 		player_seen = false
 		player_targeted = false
 		home_pos = Vector2(global_position.x, global_position.z)
-		print(home_pos)
 	
 func _on_area_body_entered(body: Node3D) -> void:
 	if body != self and body.is_in_group("targetable"):
 		entities_nearby.append(body)
-	print(entities_nearby)
 
 func _on_area_body_exited(body: Node3D) -> void:
 	entities_nearby.erase(body)
 	if body == player and player_seen:
 		player_targeted = true
-	print(entities_nearby)
 	
 func _on_stamina_regen_timer() -> void:
 	if stamina < MAX_STAMINA:

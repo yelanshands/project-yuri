@@ -9,12 +9,12 @@ extends HBoxContainer
 var quantity: int = 0
 var equippable: bool
 
-func setup(item: String, info: Array, qty: int) -> bool:
-	var icon: Texture2D = info[0]
-	var desc: String = info[1]
-	var flavor: String = info[2]
-	var usable: bool = info[-2] is Callable
-	equippable = info[-1] is Callable
+func setup(item: String, info: Dictionary, qty: int) -> bool:
+	var icon: Texture2D = info["icon"]
+	var desc: String = info["description"]
+	var flavor: String = info["flavor"]
+	var usable: bool = "use" in info
+	equippable = "equip" in info
 	
 	if qty <= 0:
 		queue_free()

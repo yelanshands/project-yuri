@@ -69,6 +69,8 @@ var weapon_returning: bool = false
 var weapon_stabbing: bool = false
 var weapon_thrusting: bool = false
 
+var enemies_hit: Array = []
+
 var inventory_dict: Dictionary = {}
 
 var equipped_weapon: String = ""
@@ -93,6 +95,12 @@ func _process(delta: float) -> void:
 	if not dead:
 		if Input.is_action_just_pressed("inventory"):
 			inventory.visible = not inventory.visible
+		
+		if weapon_attacking and ((weapon_stabbing and weapon_thrusting) or (not weapon_stabbing and not weapon_returning)):
+			for target in weapon_attachment.get_child(0).get_node("EnemyArea").get_overlapping_bodies():
+				if target.is_in_group("enemy") and target not in enemies_hit:
+					enemies_hit.append(target)
+					target.update_health(-globals.items[equipped_weapon]["crit" if weapon_stabbing else "atk"], self)
 			
 		if weapon_attacking or weapon_returning:
 			weapon_attachment.rotation.x = globals.lerpcap(weapon_attachment.rotation.x, 
@@ -202,6 +210,7 @@ func _physics_process(delta: float) -> void:
 
 func attack() -> void:
 	if not equipped_weapon.is_empty() and not weapon_attacking:
+		enemies_hit.clear()
 		weapon_attacking = true
 		weapon_returning = false
 		weapon_stabbing = sprinting
@@ -246,14 +255,14 @@ func update_inventory(item_name: String, amount: int, setting: bool = false) -> 
 		return false
 	
 	if inventory_dict.has(item_name):
-		inventory_dict[item_name] = [new_quantity, false if globals.items[item_name][-1] is Callable else null]
+		inventory_dict[item_name] = [new_quantity, false if "equip" in globals.items[item_name] else null]
 		
 		for child in inventory_list.get_children():
 			if child.name == item_name:
 				child.update_quantity(new_quantity)
 				return true
 	else:
-		inventory_dict[item_name] = [new_quantity, false if globals.items[item_name][-1] is Callable else null]
+		inventory_dict[item_name] = [new_quantity, false if "equip" in globals.items[item_name] else null]
 		
 	var new_item = ITEM_SCENE.instantiate()
 	inventory_list.add_child(new_item)

@@ -30,7 +30,6 @@ func _process(delta: float) -> void:
 		var result := space_state.intersect_ray(query)
 	
 		if result:
-			print(result.collider)
 			if result.collider.has_method("interact"):
 				get_viewport().set_input_as_handled()
 				result.collider.interact(player)
