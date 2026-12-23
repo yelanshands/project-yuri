@@ -45,7 +45,7 @@ func use_item(item: String, target: Node) -> bool:
 
 func consume(target: Node, amount: int) -> void:
 	if target.has_method("update_health"):
-		target.update_health(amount)
+		target.update_health(amount, null)
 
 func equip(target: Node, item: String) -> void:
 	var type = items[item][-4]

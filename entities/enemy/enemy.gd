@@ -53,6 +53,7 @@ var entities_nearby: Array[Node3D] = []
 var last_player_position: Vector3
 var player_seen: bool = false
 var player_targeted: bool = false
+var last_velocity: Vector3
 
 var inventory_dict: Dictionary = {}
 
@@ -115,6 +116,8 @@ func _physics_process(delta: float) -> void:
 			
 		var speed := velocity.length()
 		var pre_position := global_position
+		if not player.dead:
+			last_velocity = velocity
 		
 		move_and_slide()
 		
@@ -126,7 +129,7 @@ func _physics_process(delta: float) -> void:
 					if not sprint_hit:
 						sprint_hit = true
 						if diff > 0.0:
-							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))))
+							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))), self)
 					break
 		
 func jump() -> bool:

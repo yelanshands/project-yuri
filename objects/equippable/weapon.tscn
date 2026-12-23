@@ -33,6 +33,9 @@ size = Vector3(0.1, 0.1, 0.1)
 height = 1.1
 radius = 0.035
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_niml6"]
+size = Vector3(0.04, 2.2, 0.14)
+
 [node name="Weapon" type="RigidBody3D" unique_id=1380602313]
 collision_layer = 3
 script = ExtResource("1_f6far")
@@ -97,6 +100,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.095, 0)
 operation = 2
 mesh = SubResource("BoxMesh_ikmfe")
 
-[node name="Collision" type="CollisionShape3D" parent="." unique_id=236841250]
+[node name="CollisionCylinder" type="CollisionShape3D" parent="." unique_id=236841250]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.6, 0)
+visible = false
 shape = SubResource("CylinderShape3D_niml6")
+disabled = true
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1721778039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_niml6")

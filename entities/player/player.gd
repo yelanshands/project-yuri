@@ -42,16 +42,28 @@ var STAMINA_REGEN_INTERVAL: float = 0.5
 
 var SPRINT_COST: float = 15.0
 
+const WEAPON_DAMPEN_VEL: float = 0.5
+
 var DEFAULT_WEAPON_SPEED: float = 15.0
+var STABBING_SPEED_MULT: float = 0.7
 const WEAPON_SPEED_VAR: float = 3.0
+
+const DEFAULT_WEAPON_Z_ROT: float = 0.0
 const WEAPON_ANGLE_VAR: float = PI/8
-const DEFAULT_WEAPON_ROT: float = -PI/6
+const DEFAULT_WEAPON_X_ROT: float = -PI/6
 const MAX_WEAPON_ROT: float = -PI/2
+
+const MIN_WEAPON_Z_POS: float = 0.75
+const DEFAULT_WEAPON_Z_POS: float = 0.0
+const MAX_WEAPON_Z_POS: float = -1.0
+
 var WEAPON_THRESHOLD: float = 0.01
+
 var weapon_attacking: bool = false
 var weapon_returning: bool = false
 var target_weapon_z_rot: float
 var current_weapon_speed: float
+var stabbing = false
 
 var inventory_dict: Dictionary = {}
 
@@ -79,16 +91,43 @@ func _process(delta: float) -> void:
 			
 		if weapon_attacking or weapon_returning:
 			weapon_attachment.rotation.x = globals.lerpcap(weapon_attachment.rotation.x, 
-				DEFAULT_WEAPON_ROT if weapon_returning else MAX_WEAPON_ROT, current_weapon_speed * delta)
+				DEFAULT_WEAPON_X_ROT if weapon_returning else MAX_WEAPON_ROT, current_weapon_speed * delta)
 			weapon_attachment.rotation.z = globals.lerpcap(weapon_attachment.rotation.z, 
-				0.0 if weapon_returning else target_weapon_z_rot, current_weapon_speed * delta)
-			if globals.is_equal_threshold(weapon_attachment.rotation.x, MAX_WEAPON_ROT, WEAPON_THRESHOLD):
-				weapon_attachment.rotation.x = MAX_WEAPON_ROT
-				weapon_returning = true
-			if weapon_attacking and weapon_returning and weapon_attachment.rotation.x >= (DEFAULT_WEAPON_ROT + MAX_WEAPON_ROT)/2:
+				DEFAULT_WEAPON_Z_ROT if weapon_returning else target_weapon_z_rot, current_weapon_speed * delta)
+			
+			if stabbing:
+				var target_pos
+				if weapon_returning:
+					target_pos = DEFAULT_WEAPON_Z_POS
+				elif weapon_attachment.rotation.x <= (DEFAULT_WEAPON_X_ROT + MAX_WEAPON_ROT)/2:
+					target_pos = MIN_WEAPON_Z_POS
+				else:
+					target_pos = MAX_WEAPON_Z_POS
+					
+				weapon_attachment.position.z = globals.lerpcap(weapon_attachment.position.z, 
+					target_pos, current_weapon_speed * STABBING_SPEED_MULT * delta)
+				
+				if globals.is_equal_threshold(weapon_attachment.position.z, MAX_WEAPON_Z_POS, WEAPON_THRESHOLD):
+					weapon_attachment.position.z = MAX_WEAPON_Z_POS
+					weapon_attachment.rotation.x = MAX_WEAPON_ROT
+					weapon_returning = true
+			else:
+				weapon_attachment.position.z = globals.lerpcap(weapon_attachment.position.z, 
+					DEFAULT_WEAPON_Z_POS if weapon_returning else MAX_WEAPON_Z_POS, 
+					current_weapon_speed * delta)
+				
+				if globals.is_equal_threshold(weapon_attachment.rotation.x, MAX_WEAPON_ROT, WEAPON_THRESHOLD):
+					weapon_attachment.rotation.x = MAX_WEAPON_ROT
+					weapon_attachment.position.z = MAX_WEAPON_Z_POS
+					weapon_returning = true
+			
+			if weapon_attacking and weapon_returning and weapon_attachment.rotation.x >= (DEFAULT_WEAPON_X_ROT + MAX_WEAPON_ROT)/2:
 				weapon_attacking = false
-			if weapon_returning and globals.is_equal_threshold(weapon_attachment.rotation.x, DEFAULT_WEAPON_ROT, WEAPON_THRESHOLD):
-				weapon_attachment.rotation.x = DEFAULT_WEAPON_ROT
+			
+			if weapon_returning and globals.is_equal_threshold(weapon_attachment.rotation.x, DEFAULT_WEAPON_X_ROT, WEAPON_THRESHOLD):
+				weapon_attachment.rotation.x = DEFAULT_WEAPON_X_ROT
+				weapon_attachment.rotation.z = DEFAULT_WEAPON_Z_ROT
+				weapon_attachment.position.z = DEFAULT_WEAPON_Z_POS
 				weapon_returning = false
 			
 	
@@ -150,17 +189,19 @@ func _physics_process(delta: float) -> void:
 					if not sprint_hit:
 						sprint_hit = true
 						if diff > 0.0:
-							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))))
+							collider.update_health(-maxi(1, (roundi(global_position.distance_to(pre_position) * diff * SPRINT_DAMAGE))), self)
 					break
 
 func attack() -> void:
 	if not equipped_weapon.is_empty() and not weapon_attacking:
 		weapon_attacking = true
 		weapon_returning = false
+		stabbing = not stabbing
 		target_weapon_z_rot = randf_range(-WEAPON_ANGLE_VAR, WEAPON_ANGLE_VAR)
-		current_weapon_speed = randf_range(DEFAULT_WEAPON_SPEED - WEAPON_SPEED_VAR, DEFAULT_WEAPON_SPEED + WEAPON_SPEED_VAR)
+		current_weapon_speed = randf_range(DEFAULT_WEAPON_SPEED if stabbing else (DEFAULT_WEAPON_SPEED - WEAPON_SPEED_VAR), 
+			DEFAULT_WEAPON_SPEED + WEAPON_SPEED_VAR)
 		
-func update_health(amount: int, setting: bool = false):
+func update_health(amount: int, enemy_node: Node, setting: bool = false):
 	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)
 	
 	health_bar.update_health(health)
@@ -169,6 +210,10 @@ func update_health(amount: int, setting: bool = false):
 		dead = true
 		if not equipped_weapon.is_empty():
 			var weapon_node = weapon_attachment.get_node(equipped_weapon)
+			weapon_node.freeze = false
+			weapon_node.get_node("Collision").disabled = false
+			if enemy_node != null:
+				weapon_node.apply_impulse(enemy_node.last_velocity * WEAPON_DAMPEN_VEL, Vector3.ZERO)
 			
 func die() -> void:
 	print(name + " dead.")
