@@ -11,6 +11,7 @@ extends CharacterBody3D
 @onready var stamina_regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
 
 @onready var weapon_attachment: Node3D = $Mesh/WeaponAttachment
+@onready var stab_freeze: Timer = $StabFreeze
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -52,6 +53,7 @@ const DEFAULT_WEAPON_Z_ROT: float = 0.0
 const WEAPON_ANGLE_VAR: float = PI/8
 const DEFAULT_WEAPON_X_ROT: float = -PI/6
 const MAX_WEAPON_ROT: float = -PI/2
+const WEAPON_ANGLE_THRESHOLD: float = 0.05
 
 const MIN_WEAPON_Z_POS: float = 0.75
 const DEFAULT_WEAPON_Z_POS: float = 0.0
@@ -99,23 +101,23 @@ func _process(delta: float) -> void:
 				var target_pos
 				if weapon_returning:
 					target_pos = DEFAULT_WEAPON_Z_POS
-				elif weapon_attachment.rotation.x <= (DEFAULT_WEAPON_X_ROT + MAX_WEAPON_ROT)/2:
+				elif weapon_attachment.rotation.x:# > MAX_WEAPON_ROT + WEAPON_ANGLE_THRESHOLD:
 					target_pos = MIN_WEAPON_Z_POS
-				else:
-					target_pos = MAX_WEAPON_Z_POS
-					
+				#else:
+					#target_pos = MAX_WEAPON_Z_POS
+
 				weapon_attachment.position.z = globals.lerpcap(weapon_attachment.position.z, 
 					target_pos, current_weapon_speed * STABBING_SPEED_MULT * delta)
 				
-				if globals.is_equal_threshold(weapon_attachment.position.z, MAX_WEAPON_Z_POS, WEAPON_THRESHOLD):
+				if stab_freeze.is_stopped() and globals.is_equal_threshold(weapon_attachment.rotation.x, MAX_WEAPON_ROT, WEAPON_THRESHOLD):
 					weapon_attachment.position.z = MAX_WEAPON_Z_POS
 					weapon_attachment.rotation.x = MAX_WEAPON_ROT
-					weapon_returning = true
+					stab_freeze.start()
 			else:
 				weapon_attachment.position.z = globals.lerpcap(weapon_attachment.position.z, 
 					DEFAULT_WEAPON_Z_POS if weapon_returning else MAX_WEAPON_Z_POS, 
 					current_weapon_speed * delta)
-				
+			
 				if globals.is_equal_threshold(weapon_attachment.rotation.x, MAX_WEAPON_ROT, WEAPON_THRESHOLD):
 					weapon_attachment.rotation.x = MAX_WEAPON_ROT
 					weapon_attachment.position.z = MAX_WEAPON_Z_POS
@@ -257,3 +259,6 @@ func _on_stamina_regen_timer() -> void:
 	if stamina < MAX_STAMINA:
 		stamina = clamp(stamina + STAMINA_REGEN, 0.0, MAX_STAMINA)
 		stamina_bar.update_stamina(stamina)
+
+func _on_stab_freeze_timer() -> void:
+	weapon_returning = true
