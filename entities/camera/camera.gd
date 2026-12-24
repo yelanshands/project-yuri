@@ -16,6 +16,8 @@ const MIN_ZOOM: float = 2.0
 const MAX_ZOOM: float = 10.0
 const ZOOM_INCREMENTS: float = 0.25
 
+var hovered_item: Pickuppable = null
+
 func _ready() -> void:
 	pass
 
@@ -24,20 +26,27 @@ func _process(delta: float) -> void:
 	var from := project_ray_origin(mouse_pos)
 	var to := from + project_ray_normal(mouse_pos) * RANGE
 
-	if Input.is_action_just_pressed("left_click"):
-		var space_state := get_world_3d().direct_space_state
-		var query := PhysicsRayQueryParameters3D.create(from, to)
-		var result := space_state.intersect_ray(query)
+	var clicked := Input.is_action_just_pressed("left_click")
 	
-		if result:
-			if result.collider.has_method("interact"):
-				get_viewport().set_input_as_handled()
-				result.collider.interact(player)
-			else:
-				player.attack()
+	var space_state := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	var result := space_state.intersect_ray(query)
+
+	if result and clicked:
+		if result.collider.has_method("interact"):
+			get_viewport().set_input_as_handled()
+			result.collider.interact(player)
 		else:
-				player.attack()
-	
+			player.attack()
+	elif clicked:
+		player.attack()
+	elif result and result.collider is Pickuppable:
+		result.collider.update_highlight(result.collider, true)
+		hovered_item = result.collider
+	elif hovered_item != null:
+		hovered_item.update_highlight(result.collider, false)
+		hovered_item = null
+		
 	if globals.player.sprinting:
 		fov = globals.lerpcap(fov, SPRINT_FOV, FOV_CHANGE * delta)
 	elif not is_equal_approx(fov, DEFAULT_FOV):

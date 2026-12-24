@@ -1,0 +1,40 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "poop_style",
+"suffix": ""
+},
+&"default_portrait": "default",
+&"description": "",
+&"display_name": "[color=saddle_brown]Toddynho [/color]",
+&"mirror": false,
+&"nicknames": ["Toddynho"],
+&"offset": Vector2(-200, 0),
+&"portraits": {
+"default": {
+"export_overrides": {
+"image": "\"res://assets/characters/toddynho.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"silhouette": {
+"export_overrides": {
+"image": "\"res://assets/characters/silhouettes/toddynho_silhouette.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 0.97
+}

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b1bu2x7y4mw53"]
 
 [ext_resource type="PackedScene" uid="uid://c3ryt4wfx3mtt" path="res://entities/player/player.tscn" id="1_d1oiv"]
+[ext_resource type="Script" uid="uid://bvsl53tsnl7c6" path="res://world/home/home.gd" id="1_x76xs"]
 [ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera/camera.tscn" id="2_nssi5"]
 [ext_resource type="PackedScene" uid="uid://cva6dgoy85uuf" path="res://objects/consumable/consumable.tscn" id="3_jgdge"]
 [ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
@@ -39,6 +40,7 @@ size = Vector3(2, 2, 2)
 size = Vector3(2, 2, 2)
 
 [node name="Home" type="Node3D" unique_id=782018222]
+script = ExtResource("1_x76xs")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2135659359]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)

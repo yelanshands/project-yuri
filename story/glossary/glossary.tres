@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DialogicGlossary" format=3 uid="uid://b0qdqw0j7xhgt"]
+
+[ext_resource type="Script" uid="uid://80elcodyqohb" path="res://addons/dialogic/Modules/Glossary/glossary_resource.gd" id="1_s17kg"]
+
+[resource]
+script = ExtResource("1_s17kg")
+entries = {
+"Din Tai Fung": {
+"case_sensitive": false,
+"color": Color(0.5286459, 0.26294625, 0.26294625, 1),
+"enabled": true,
+"extra": "Finn loves their fried noodles with chicken.",
+"name": "Din Tai Fung",
+"text": "A Taiwanese restaurant chain specializing in Chinese cuisine.",
+"title": "Din Tai Fung"
+},
+"Finn": "Finnegan",
+"Finnegan": {
+"alternatives": ["Finn"],
+"case_sensitive": true,
+"enabled": true,
+"name": "Finnegan",
+"title": "Finnegan"
+},
+"Jett": {
+"color": Color(0.6784314, 0.84705883, 0.9019608, 1),
+"name": "Jett",
+"title": "Jett"
+},
+"Koki": {
+"alternatives": [],
+"case_sensitive": true,
+"color": Color(0.33333334, 0.33333334, 0.33333334, 1),
+"name": "Koki",
+"title": "Koki"
+},
+"Raine": {
+"case_sensitive": true,
+"color": Color(0.30588236, 0.3647059, 0.5803922, 1),
+"name": "Raine",
+"title": "Raine | Finnegan's Missing Girlfriend"
+},
+"Sae-byeok": {
+"color": Color(0.1254902, 0.69803923, 0.6666667, 1),
+"name": "Sae-byeok",
+"title": "Sae-byeok"
+},
+"Toddynho": {
+"alternatives": ["Toddynhos"],
+"case_sensitive": false,
+"color": Color(0.5208334, 0.3659143, 0.22922094, 1),
+"enabled": true,
+"extra": "Finnegan's favorite drink.",
+"name": "Toddynho",
+"text": "[Drink] Brazilian chocolate milk.",
+"title": "Toddynho"
+},
+"Toddynhos": "Toddynho"
+}

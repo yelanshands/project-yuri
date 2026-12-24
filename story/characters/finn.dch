@@ -1,0 +1,40 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"prefix": "",
+"sound_mood_default": "",
+"sound_moods": {},
+"style": "poop_style",
+"suffix": ""
+},
+&"default_portrait": "default",
+&"description": "",
+&"display_name": "[color=#7DA7F5]Finnegan [/color]",
+&"mirror": false,
+&"nicknames": ["Finn"],
+&"offset": Vector2(100, 0),
+&"portraits": {
+"default": {
+"export_overrides": {
+"image": "\"res://assets/characters/finn.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": "res://addons/dialogic/Modules/HighlightPortrait/simple_highlight_portrait.tscn"
+},
+"silhouette": {
+"export_overrides": {
+"image": "\"res://assets/characters/silhouettes/finn_silhouette.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 1.0
+}

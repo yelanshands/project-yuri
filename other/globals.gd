@@ -34,6 +34,19 @@ var items: Dictionary = {
 	}
 }
 
+func _ready() -> void:
+	if not Dialogic.is_node_ready():
+		await Dialogic.ready
+
+	Dialogic.Text.speaker_updated.connect(update_speaker)
+
+func update_speaker(character: DialogicCharacter) -> void:
+	for char in Dialogic.Portraits.get_joined_characters():
+		Dialogic.Portraits.change_character_z_index(char, 0)
+		
+	if character != null and Dialogic.Portraits.is_character_joined(character):
+		Dialogic.Portraits.change_character_z_index(character, 1)
+
 func use_item(item: String, target: Node) -> bool:
 	if "equip" in items[item]:
 		var equipped = not target.inventory_dict[item][1]

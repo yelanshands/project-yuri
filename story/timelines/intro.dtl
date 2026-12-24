@@ -1,0 +1,28 @@
+join finn (silhouette) leftmost
+finn: She went missing the day before my 17th birthday.
+join raine (silhouette) center
+finn: Authorities said they'd do their thing, but to no one's surprise, the case has gone cold.
+finn: They couldn't find shit in a year of "searching." Clearly didn't fucking try.
+leave raine
+finn (default): She'll be home by my 18th birthday.
+join jett (silhouette) center
+jett: When's that?
+finn: ... In twelve days.
+join koki (silhouette) right
+koki: That sounds a little optimistic...
+jett (default): Shush, Koki. Not the time.
+jett: We're going to find your girlfriend, Finn. Don't you worry!
+koki (default): I just can't believe this island of all places was her last location...
+koki: It's so isolated and lonely over here... Would've made her last moments even scarier!
+finn: ...
+jett: ...
+finn: You know, I'm starting to regret bringing Koki here.
+jett: ... That's fair.
+finn: Sigh.
+finn: You two should search the perimeter of the island. I'll be exploring around here.
+finn: If you need me, just call my name. Send up a flare if I don't respond. Got it?
+jett: Yes, ma'am!
+koki: Roger that!
+leave koki
+leave jett
+leave finn
