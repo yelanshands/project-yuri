@@ -13,6 +13,9 @@ extends CharacterBody3D
 @onready var weapon_attachment: Node3D = $Mesh/WeaponAttachment
 @onready var stab_freeze: Timer = $StabFreeze
 
+@onready var enemy_pierce_area: Area3D = $Mesh/EnemyDetection
+@onready var enemy_pierce_collision: CollisionShape3D = enemy_pierce_area.get_node("Collision")
+
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
 var SPEED: float = 8.0
@@ -26,7 +29,11 @@ const VELOCITY_CHANGE: float = 5.0
 var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
 var SPRINT_DAMAGE: float = 30.0
+var MIN_SPRINT_DISTANCE: float = 7.5
+const SPRINT_PIERCE_THRESHOLD: float = 0.5
 
+var accum_sprint_distance: float = 0.0
+var piercing: bool = false
 var sprinting: bool = false
 var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
@@ -146,7 +153,6 @@ func _process(delta: float) -> void:
 				weapon_attachment.position.z = DEFAULT_WEAPON_Z_POS
 				weapon_returning = false
 			
-	
 func _physics_process(delta: float) -> void:
 	if not dead:
 		var input_dir := Input.get_vector("left", "right", "forward", "backward")
@@ -170,6 +176,11 @@ func _physics_process(delta: float) -> void:
 					stamina -= SPRINT_COST
 					sprinting = true
 					sprint_hit = false
+					accum_sprint_distance = 0.0
+					if Input.is_action_pressed("left_click"):
+						for enemy in enemy_pierce_area.get_overlapping_bodies():
+							enemy.update_collision(false)
+						attack()
 					stamina_bar.update_stamina(stamina)
 					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
 				else:
@@ -179,8 +190,16 @@ func _physics_process(delta: float) -> void:
 			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
 			velocity += sprint_boost
 			
+			accum_sprint_distance += velocity.length() * delta
+			var collision_length = clamp(MIN_SPRINT_DISTANCE - accum_sprint_distance, 0.0, MIN_SPRINT_DISTANCE)
+			enemy_pierce_collision.shape.size.z = collision_length
+			enemy_pierce_collision.position.z = -collision_length / 2
+			
 			if sprint_boost.is_zero_approx():
 				sprinting = false
+				accum_sprint_distance = 0.0
+				enemy_pierce_collision.shape.size.z = MIN_SPRINT_DISTANCE
+				enemy_pierce_collision.position.z = -MIN_SPRINT_DISTANCE / 2
 				sprint_boost = Vector3.ZERO
 		
 		if is_on_floor():

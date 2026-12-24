@@ -7,6 +7,9 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_niml6"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ikmfe"]
+size = Vector3(1, 1, 7.5)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_niml6"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sglur"]
@@ -20,7 +23,6 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 
 [node name="Player" type="CharacterBody3D" unique_id=1848509812 groups=["player", "targetable"]]
 collision_layer = 2
-collision_mask = 3
 script = ExtResource("1_symyc")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=217359229]
@@ -28,6 +30,15 @@ mesh = SubResource("BoxMesh_niml6")
 
 [node name="WeaponAttachment" type="Node3D" parent="Mesh" unique_id=726887805]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1, 0, 0)
+
+[node name="EnemyDetection" type="Area3D" parent="Mesh" unique_id=262616074]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="Mesh/EnemyDetection" unique_id=1388920230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.75)
+shape = SubResource("BoxShape3D_ikmfe")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1582438455]
 shape = SubResource("BoxShape3D_niml6")
