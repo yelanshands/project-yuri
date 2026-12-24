@@ -30,7 +30,6 @@ var SPRINT_VELOCITY: float = 4.0
 const SPRINT_ACCEL: float = 17.0
 var SPRINT_DAMAGE: float = 30.0
 var MIN_SPRINT_DISTANCE: float = 7.5
-const SPRINT_PIERCE_THRESHOLD: float = 0.5
 
 var accum_sprint_distance: float = 0.0
 var piercing: bool = false
@@ -39,7 +38,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var MAX_HEALTH: int = 100
+var MAX_HEALTH: int = 1000
 var health: int = MAX_HEALTH
 var dead: bool = false
 
@@ -176,10 +175,10 @@ func _physics_process(delta: float) -> void:
 					stamina -= SPRINT_COST
 					sprinting = true
 					sprint_hit = false
+					piercing = false
 					accum_sprint_distance = 0.0
-					if Input.is_action_pressed("left_click"):
-						for enemy in enemy_pierce_area.get_overlapping_bodies():
-							enemy.update_collision(false)
+					if not weapon_attacking and Input.is_action_pressed("left_click"):
+						piercing = true
 						attack()
 					stamina_bar.update_stamina(stamina)
 					sprint_boost = (Vector3(last_direction.x, 0.0, last_direction.z)).normalized() * SPRINT_VELOCITY
@@ -190,13 +189,19 @@ func _physics_process(delta: float) -> void:
 			sprint_boost = globals.lerpcap(sprint_boost, Vector3.ZERO, SPRINT_ACCEL * delta)
 			velocity += sprint_boost
 			
-			accum_sprint_distance += velocity.length() * delta
-			var collision_length = clamp(MIN_SPRINT_DISTANCE - accum_sprint_distance, 0.0, MIN_SPRINT_DISTANCE)
-			enemy_pierce_collision.shape.size.z = collision_length
-			enemy_pierce_collision.position.z = -collision_length / 2
+			if (Input.is_action_pressed("left") or Input.is_action_pressed("right") 
+				or Input.is_action_pressed("forward") or Input.is_action_pressed("backward")):
+				
+				accum_sprint_distance += velocity.length() * delta
+				var collision_length = clamp(MIN_SPRINT_DISTANCE - accum_sprint_distance, 0.0, MIN_SPRINT_DISTANCE)
+				enemy_pierce_collision.shape.size.z = collision_length
+				enemy_pierce_collision.position.z = -collision_length / 2
+			else:
+				piercing = false
 			
 			if sprint_boost.is_zero_approx():
 				sprinting = false
+				piercing = false
 				accum_sprint_distance = 0.0
 				enemy_pierce_collision.shape.size.z = MIN_SPRINT_DISTANCE
 				enemy_pierce_collision.position.z = -MIN_SPRINT_DISTANCE / 2
@@ -233,6 +238,7 @@ func attack() -> void:
 		weapon_attacking = true
 		weapon_returning = false
 		weapon_stabbing = sprinting
+		piercing = sprinting
 		target_weapon_z_rot = randf_range(-WEAPON_ANGLE_VAR, WEAPON_ANGLE_VAR)
 		current_weapon_speed = randf_range(DEFAULT_WEAPON_SPEED if weapon_stabbing else (DEFAULT_WEAPON_SPEED - WEAPON_SPEED_VAR), 
 			DEFAULT_WEAPON_SPEED + WEAPON_SPEED_VAR)

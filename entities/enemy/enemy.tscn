@@ -22,9 +22,11 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 
 [node name="Enemy" type="CharacterBody3D" unique_id=930515151 groups=["enemy", "targetable"]]
 collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_ksmh7")
 
 [node name="PlayerRayCast" type="RayCast3D" parent="." unique_id=569579776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 target_position = Vector3(0, 0, 30)
 collision_mask = 3
 

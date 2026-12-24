@@ -18,7 +18,7 @@ var still_idling: bool = false
 var home_pos: Vector2 = Vector2.ZERO
 
 var detection_distance: float = 10.0
-var tracking_distance: float = 20.0
+var tracking_distance: float = 25.0
 
 var SPEED: float = 4.0
 const FRICTION: float = 8.0
@@ -38,7 +38,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var MAX_HEALTH: int = 100
+var MAX_HEALTH: int = 500
 var health: int = MAX_HEALTH
 var dead: bool = false
 
@@ -48,6 +48,11 @@ var STAMINA_REGEN: float = 3.0
 var STAMINA_REGEN_INTERVAL: float = 0.5
 
 var SPRINT_COST: float = 15.0
+
+const DEFAULT_RAY_Y_POS: float = 0.5
+const PEEK_RAY_Y_POS: float = 1.0
+const PLAYER_HEIGHT_DIFF_THRESHOLD: float = 0.2
+const PLAYER_STACK_DIST_THRESHOLD: float = 1.0
 
 var entities_nearby: Array[Node3D] = []
 var last_player_position: Vector3
@@ -74,7 +79,14 @@ func _physics_process(delta: float) -> void:
 		var direction: Vector3
 		var target_rot: float
 		
-		if player_seen or player_targeted:
+		if player.piercing and player.enemy_pierce_area.overlaps_body(self):
+			set_collision_mask_value(2, false)
+			player.set_collision_mask_value(3, false)
+		elif not get_collision_mask_value(2):
+			set_collision_mask_value(2, true)
+			player.set_collision_mask_value(3, true)
+		
+		if player_seen or player_targeted or player in entities_nearby:
 			direction = global_position.direction_to(last_player_position).normalized()
 			target_rot = atan2(-direction.x, -direction.z)
 		else:
@@ -89,7 +101,13 @@ func _physics_process(delta: float) -> void:
 			last_direction = direction
 			
 		if player_seen:
-			if global_position.distance_to(player.global_position) >= SPRINT_THRESHOLD:
+			var flat_distance := Vector2(global_position.x, global_position.z).distance_to(Vector2(player.global_position.x, player.global_position.z))
+			
+			if global_position.y < player.global_position.y and not globals.is_equal_threshold(
+				global_position.y, player.global_position.y, PLAYER_HEIGHT_DIFF_THRESHOLD) and is_on_floor() and player.is_on_floor():
+				jump()
+				
+			if flat_distance >= SPRINT_THRESHOLD or flat_distance < PLAYER_STACK_DIST_THRESHOLD:
 				sprint()
 		
 		if not sprinting:
@@ -138,7 +156,6 @@ func jump() -> bool:
 
 	velocity.y = JUMP_VELOCITY
 	
-	move_and_slide()
 	return true
 	
 func sprint() -> bool:
@@ -170,18 +187,27 @@ func update_line_of_sight() -> void:
 		player_seen = false
 		return
 
-	var direction := player.global_position - player_ray_cast.global_position
-	player_ray_cast.global_rotation.y = atan2(-direction.x, -direction.z)
+	player_ray_cast.look_at(player.global_position)
 	player_ray_cast.force_raycast_update()
-	
+
 	if player_ray_cast.is_colliding() and player_ray_cast.get_collider() == player:
 		last_player_position = player.global_position
 		player_seen = true
 	else:
-		player_seen = false
-		player_targeted = false
-		home_pos = Vector2(global_position.x, global_position.z)
-	
+		player_ray_cast.position.y = PEEK_RAY_Y_POS
+		player_ray_cast.force_raycast_update()
+		
+		if player_ray_cast.is_colliding() and player_ray_cast.get_collider() == player:
+			last_player_position = player.global_position
+			player_seen = true
+			jump()
+		else:
+			player_seen = false
+			player_targeted = false
+			home_pos = Vector2(global_position.x, global_position.z)
+			
+		player_ray_cast.position.y = DEFAULT_RAY_Y_POS
+		
 func _on_area_body_entered(body: Node3D) -> void:
 	if body != self and body.is_in_group("targetable"):
 		entities_nearby.append(body)
