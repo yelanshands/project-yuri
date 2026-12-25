@@ -64,6 +64,7 @@ shape = SubResource("BoxShape3D_e8545")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Camera" parent="." unique_id=1545358077 instance=ExtResource("2_nssi5")]
+cull_mask = 1048575
 
 [node name="Consumable" parent="." unique_id=27053001 instance=ExtResource("3_jgdge")]
 

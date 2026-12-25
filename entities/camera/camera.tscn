@@ -4,4 +4,5 @@
 
 [node name="Camera" type="Camera3D" unique_id=1545358077]
 transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.64278764, 0, -0.64278764, 0.76604444, 0, 0, 0)
+cull_mask = 1048573
 script = ExtResource("1_y2wxd")

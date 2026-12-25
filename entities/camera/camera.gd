@@ -32,19 +32,23 @@ func _process(delta: float) -> void:
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	var result := space_state.intersect_ray(query)
 
-	if result and clicked:
-		if result.collider.has_method("interact"):
-			get_viewport().set_input_as_handled()
-			result.collider.interact(player)
-		else:
-			player.attack()
+	if result:
+		var big_node = result.collider
+		if hovered_item != null and hovered_item != big_node:
+			hovered_item.update_highlight(hovered_item, false)
+		if clicked:
+			if big_node.has_method("interact"):
+				get_viewport().set_input_as_handled()
+				big_node.interact(player)
+			else:
+				player.attack()
+		elif big_node is Pickuppable and not big_node.highlighted and not big_node.equipped:
+			big_node.update_highlight(result.collider, true)
+			hovered_item = big_node
 	elif clicked:
 		player.attack()
-	elif result and result.collider is Pickuppable:
-		result.collider.update_highlight(result.collider, true)
-		hovered_item = result.collider
 	elif hovered_item != null:
-		hovered_item.update_highlight(result.collider, false)
+		hovered_item.update_highlight(hovered_item, false)
 		hovered_item = null
 		
 	if globals.player.sprinting:

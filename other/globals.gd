@@ -89,6 +89,7 @@ func equip(target: Node, item: String) -> void:
 	if type == "Weapon":
 		item_node.freeze = true
 		item_node.get_node("Collision").disabled = true
+		item_node.equipped = true
 		target.get_node("Mesh/WeaponAttachment").add_child(item_node)
 	elif type == "Armor":
 		pass
@@ -98,7 +99,10 @@ func equip(target: Node, item: String) -> void:
 func unequip(target: Node, item: String) -> void:
 	var type = items[item]["type"]
 	if type == "Weapon":
-		target.get_node("Mesh/WeaponAttachment").get_child(0).queue_free()
+		var item_node = target.get_node("Mesh/WeaponAttachment").get_child(0)
+		item_node.equipped = true
+		item_node.queue_free()
+		
 	elif type == "Armor":
 		pass
 	elif type == "Other":
