@@ -25,7 +25,7 @@ func interact(target: Node) -> void:
 	if target.has_method("update_inventory"):
 		target.update_inventory(item_name, 1)
 	else:
-		globals.use_item(item_name, target)
+		Items.use_item(item_name, target)
 	queue_free()
 
 func update_highlight(node: Node, enabled: bool) -> void:

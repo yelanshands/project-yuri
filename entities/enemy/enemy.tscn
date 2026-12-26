@@ -33,7 +33,7 @@ collision_mask = 3
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=2130051277]
 mesh = SubResource("BoxMesh_niml6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=176085986]
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=176085986]
 shape = SubResource("BoxShape3D_niml6")
 
 [node name="Area" type="Area3D" parent="." unique_id=1356587312]

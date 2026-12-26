@@ -38,7 +38,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var MAX_HEALTH: int = 1000
+@export var MAX_HEALTH: int = 100
 var health: int = MAX_HEALTH
 var dead: bool = false
 
@@ -85,10 +85,12 @@ var equipped_other: String = ""
 
 func _enter_tree() -> void:
 	globals.player = self
+	Tasks.player = self
 
 func _exit_tree() -> void:
 	if globals.player == self:
 		globals.player = null
+		Tasks.player = null
 
 func _ready() -> void:
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
@@ -102,11 +104,11 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("inventory"):
 			inventory.visible = not inventory.visible
 		
-		if weapon_attacking and ((weapon_stabbing and weapon_thrusting) or (not weapon_stabbing and not weapon_returning)):
+		if weapon_attacking and ((weapon_stabbing and weapon_thrusting) or (not weapon_stabbing and not weapon_returning)) and weapon_attachment.get_child_count() > 0:
 			for target in weapon_attachment.get_child(0).get_node("EnemyArea").get_overlapping_bodies():
 				if target.is_in_group("enemy") and target not in enemies_hit:
 					enemies_hit.append(target)
-					target.update_health(-globals.items[equipped_weapon]["crit" if weapon_stabbing else "atk"], self)
+					target.update_health(-Items.items[equipped_weapon]["crit" if weapon_stabbing else "atk"], self)
 			
 		if weapon_attacking or weapon_returning:
 			weapon_attachment.rotation.x = globals.lerpcap(weapon_attachment.rotation.x, 
@@ -268,7 +270,7 @@ func refresh_inventory() -> void:
 		if index == -1:
 			var new_item = ITEM_SCENE.instantiate()
 			inventory_list.add_child(new_item)
-			new_item.setup(item, globals.items[item], inventory_dict[item][0])
+			new_item.setup(item, Items.items[item], inventory_dict[item][0])
 		else:
 			inventory_list_items[index].update_quantity(inventory_dict[item][0])
 
@@ -280,18 +282,18 @@ func update_inventory(item_name: String, amount: int, setting: bool = false) -> 
 		return false
 	
 	if inventory_dict.has(item_name):
-		inventory_dict[item_name] = [new_quantity, false if "equip" in globals.items[item_name] else null]
+		inventory_dict[item_name] = [new_quantity, false if "equip" in Items.items[item_name] else null]
 		
 		for child in inventory_list.get_children():
 			if child.name == item_name:
 				child.update_quantity(new_quantity)
 				return true
 	else:
-		inventory_dict[item_name] = [new_quantity, false if "equip" in globals.items[item_name] else null]
+		inventory_dict[item_name] = [new_quantity, false if "equip" in Items.items[item_name] else null]
 		
 	var new_item = ITEM_SCENE.instantiate()
 	inventory_list.add_child(new_item)
-	new_item.setup(item_name, globals.items[item_name], new_quantity)
+	new_item.setup(item_name, Items.items[item_name], new_quantity)
 	
 	return true
 

@@ -38,7 +38,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-var MAX_HEALTH: int = 500
+@export var MAX_HEALTH: int = 100
 var health: int = MAX_HEALTH
 var dead: bool = false
 
@@ -177,6 +177,7 @@ func update_health(amount: int, enemy_node: Node, setting: bool = false):
 	
 	if health <= 0:
 		dead = true
+		$Collision.disabled = true
 	
 func die() -> void:
 	print(name + " dead.")

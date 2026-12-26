@@ -43,9 +43,9 @@ func update_quantity(qty: int) -> bool:
 
 func _on_item_used() -> void:
 	if equippable:
-		update_equip_button(globals.use_item(name, globals.player))
+		update_equip_button(Items.use_item(name, globals.player))
 	else:
-		globals.use_item(name, globals.player)
+		Items.use_item(name, globals.player)
 		globals.player.update_inventory(name, -1)
 
 func update_equip_button(equipped: bool) -> void:

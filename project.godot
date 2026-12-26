@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 globals="*uid://8gdeye6107xf"
 Dialogic="*uid://ds2q0uclmolvu"
+Items="*uid://c55yf5pxye73s"
+Tasks="*uid://1411d8i3m7j2"
 
 [dialogic]
 
