@@ -24,6 +24,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if current_task["distance"] != null:
 		task_ui.get_node("Distance").text = ("Distance: " + str(Tasks.update_distance(current_task["num"], self)) + "m")
+		globals.player.task_pointer.look_at(Tasks.get_nearest_task_location(current_task["num"], self))
 	Tasks.check_completion(current_task["num"], self)
 	
 func update_task_ui() -> void:

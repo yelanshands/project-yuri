@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var spring_arm: SpringArm3D = $SpringArm
 @onready var mesh: MeshInstance3D = $Mesh
+@onready var task_pointer: Node3D = $TaskPointer
 
 @onready var inventory: PanelContainer = $CanvasLayer/Inventory
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")

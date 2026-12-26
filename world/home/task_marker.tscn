@@ -2,13 +2,37 @@
 
 [ext_resource type="Script" uid="uid://dqu8qvrq67mh2" path="res://world/home/task_marker.gd" id="1_51kuk"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkugw"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.7
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_ikmfe"]
+material = SubResource("StandardMaterial3D_fkugw")
+top_radius = 0.35
 bottom_radius = 0.0
 height = 1.0
 radial_segments = 4
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikmfe"]
+albedo_color = Color(0.05519034, 0.43824118, 0.91865826, 1)
+metallic = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_niml6"]
+material = SubResource("StandardMaterial3D_ikmfe")
+radius = 0.15
+height = 0.3
+
 [node name="TaskMarker1" type="Node3D" unique_id=401272074]
 script = ExtResource("1_51kuk")
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1693054587]
+[node name="Bottom" type="MeshInstance3D" parent="." unique_id=1693054587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CylinderMesh_ikmfe")
+
+[node name="Top" type="MeshInstance3D" parent="." unique_id=996369248]
+transform = Transform3D(0.7, 0, 0, 0, -0.7, -6.119594e-08, 0, 6.119594e-08, -0.7, 0, 2.2890952, 0)
+mesh = SubResource("CylinderMesh_ikmfe")
+
+[node name="Ball" type="MeshInstance3D" parent="." unique_id=1409764120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7123771, 0)
+mesh = SubResource("SphereMesh_niml6")

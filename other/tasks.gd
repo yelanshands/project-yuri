@@ -7,7 +7,7 @@ var player: CharacterBody3D = null
 var placeholder_task: Dictionary = {
 	"task" : "Go find a job",
 	"description" : "Chop chop",
-	"locations" : [Vector3(0, 2, 0)]
+	"locations" : [Vector3(0, 0, 0)]
 }
 
 var main_tasks: Dictionary = {
@@ -18,7 +18,7 @@ var main_tasks: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"locations" : [Vector3(1, 2, 1)],
+		"locations" : ["Enemy"],
 		"check" : task1_condition
 	}
 }
@@ -36,7 +36,8 @@ func start_task(task_num: int, scene: Node) -> void:
 	if "locations" in task:
 		for location in task["locations"]:
 			var marker = task_marker.instantiate()
-			marker.position = location
+			marker.position = location if location is Vector3 else Vector3.ZERO
+			marker.following_node = scene.get_node(location) if location is not Vector3 else null
 			scene.get_node("TaskMarkers").add_child(marker)
 			
 	scene.current_task["num"] = task_num
@@ -47,6 +48,9 @@ func start_task(task_num: int, scene: Node) -> void:
 	scene.update_task_ui()
 	
 func update_distance(task_num: int, scene: Node) -> int:
+	return get_nearest_task_location(task_num, scene).length()
+
+func get_nearest_task_location(task_num: int, scene: Node) -> Vector3:
 	var locations
 	if task_num <= 0:
 		if task_num == 0:
@@ -56,8 +60,25 @@ func update_distance(task_num: int, scene: Node) -> int:
 	else:
 		locations = main_tasks[task_num]["locations"]
 		
-	return roundi(locations.map(func(location): 
-		return location.distance_to(player.global_position)).min())
+	var nearest_location: Vector3
+	var min_distance = INF
+	
+	for location in locations:
+		var pos
+		if location is Vector3:
+			pos = location
+		elif scene.get_node(location).is_node_ready():
+			pos = scene.get_node(location).global_position
+		else:
+			pos = Vector3.ZERO
+			
+		var distance = player.global_position.distance_to(pos)
+		if distance < min_distance:
+			min_distance = distance
+			nearest_location = pos
+	
+	return nearest_location
+	
 
 func check_completion(task_num: int, scene: Node) -> bool:
 	var task
