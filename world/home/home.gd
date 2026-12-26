@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var task_ui: VBoxContainer = $CanvasLayer/Margin/Panel/Margin/TaskUI
+@onready var task_ui: VBoxContainer = $CanvasLayer/Margin/TaskUI
 @onready var title_label: Label = task_ui.get_node("Title")
 @onready var description_label: Label = task_ui.get_node("Description")
 @onready var rewards_label: Label = task_ui.get_node("Rewards")
@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	Tasks.check_completion(current_task["num"], self)
 	
 func update_task_ui() -> void:
-	title_label.text = current_task["task"]
+	title_label.text = "Task: " + current_task["task"]
 	description_label.text = current_task["description"]
 	
 	if current_task["distance"] != null:

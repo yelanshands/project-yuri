@@ -19,12 +19,12 @@ var items: Dictionary = {
 		"scene" : preload("uid://ner0urano6xx"), 
 		"equip" : equip
 	},
-	"MiscWeapon" : {
+	"Camera" : {
 		"icon" : preload("res://icon.svg"), 
-		"description" : "A very sharp sword. Handle with caution.", 
+		"description" : "Fujifilm Instax Mini 41.", 
 		"flavor" : "Bwah", 
-		"type" : "Weapon", 
-		"scene" : preload("uid://ner0urano6xx"), 
+		"type" : "Other", 
+		"scene" : preload("uid://bfkinsjut7tq0"), 
 		"equip" : equip
 	}
 }
@@ -32,7 +32,7 @@ var items: Dictionary = {
 func use_item(item: String, target: Node) -> bool:
 	if "equip" in items[item]:
 		var equipped = not target.inventory_dict[item][1]
-		var type = items[item]["type"]
+		var type = items[item]["type"] if "type" in items[item] else null
 		var current_equipment = target.equipped_weapon if type == "Weapon" else target.equipped_armor if type == "Armor" else target.equipped_other
 		
 		if equipped:
@@ -66,26 +66,30 @@ func consume(target: Node, amount: int) -> void:
 		target.update_health(amount, null)
 
 func equip(target: Node, item: String) -> void:
-	var type = items[item]["type"]
+	var type = items[item]["type"] if "type" in items[item] else null
 	var item_node = items[item]["scene"].instantiate()
+	
+	item_node.freeze = true
+	item_node.get_node("Collision").disabled = true
+	item_node.equipped = true
+		
 	if type == "Weapon":
-		item_node.freeze = true
-		item_node.get_node("Collision").disabled = true
-		item_node.equipped = true
 		target.get_node("Mesh/WeaponAttachment").add_child(item_node)
 	elif type == "Armor":
 		pass
 	elif type == "Other":
-		pass
+		target.get_node("Mesh/OtherAttachment").add_child(item_node)
 	
 func unequip(target: Node, item: String) -> void:
-	var type = items[item]["type"]
+	var type = items[item]["type"] if "type" in items[item] else null
 	if type == "Weapon":
 		var item_node = target.get_node("Mesh/WeaponAttachment").get_child(0)
-		item_node.equipped = true
+		item_node.equipped = false
 		item_node.queue_free()
 		
 	elif type == "Armor":
 		pass
 	elif type == "Other":
-		pass
+		var item_node = target.get_node("Mesh/OtherAttachment").get_child(0)
+		item_node.equipped = false
+		item_node.queue_free()

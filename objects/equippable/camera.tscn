@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bfkinsjut7tq0"]
+
+[ext_resource type="Script" uid="uid://1csnjbq5i2e2" path="res://objects/equippable/camera.gd" id="1_h3046"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_niml6"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.4745098)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_niml6"]
+size = Vector3(0.124, 0.123, 0.051)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h3046"]
+height = 0.03
+radius = 0.04
+
+[node name="Camera" type="RigidBody3D" unique_id=1991049758]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("1_h3046")
+
+[node name="Body" type="CSGBox3D" parent="." unique_id=1735606408]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+size = Vector3(0.084, 0.123, 0.04)
+
+[node name="Side1" type="CSGCylinder3D" parent="Body" unique_id=816316197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042, 0, 0)
+radius = 0.02
+height = 0.123
+sides = 32
+
+[node name="Side2" type="CSGCylinder3D" parent="Body" unique_id=464689515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0, 0)
+radius = 0.02
+height = 0.123
+sides = 32
+
+[node name="LensBase" type="CSGCylinder3D" parent="Body" unique_id=1812785828]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.020628422, -0.015782248, 0.018584006)
+radius = 0.04
+height = 0.03
+sides = 32
+
+[node name="Lens" type="CSGCylinder3D" parent="Body/LensBase" unique_id=1311881724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029033456, -1.8626451e-09)
+radius = 0.025
+height = 0.03
+sides = 32
+
+[node name="LensHole" type="CSGCylinder3D" parent="Body/LensBase" unique_id=717379493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04568576, -3.7252903e-09)
+operation = 2
+radius = 0.008
+height = 0.01
+sides = 32
+
+[node name="LensTransparent" type="CSGCylinder3D" parent="Body/LensBase" unique_id=923632252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038330436, -3.7252903e-09)
+radius = 0.008
+height = 0.01
+sides = 32
+material = SubResource("StandardMaterial3D_niml6")
+
+[node name="Button" type="CSGCylinder3D" parent="Body" unique_id=1369857418]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.033285223, 0.01105383, 0.02251026)
+radius = 0.01
+height = 0.01
+sides = 32
+
+[node name="Indentation" type="CSGBox3D" parent="Body" unique_id=1174514127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03292443, 0.035230894, 0.021182805)
+operation = 2
+size = Vector3(0.01, 0.01, 0.01)
+
+[node name="Indentation2" type="CSGBox3D" parent="Body" unique_id=717308209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.04, 0.021)
+visible = false
+operation = 2
+size = Vector3(0.01, 0.02, 0.01)
+
+[node name="Transparent" type="CSGBox3D" parent="Body" unique_id=848659121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.04, 0.021)
+size = Vector3(0.01, 0.02, 0.005)
+material = SubResource("StandardMaterial3D_niml6")
+
+[node name="FrontLens" type="CSGCylinder3D" parent="Body" unique_id=1673710274]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.047964733, 0.043253586, -0.01787098)
+radius = 0.01
+height = 0.01
+sides = 32
+
+[node name="FrontHole" type="CSGBox3D" parent="Body" unique_id=218972694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, 0.043, -0.022490006)
+operation = 2
+size = Vector3(0.01, 0.01, 0.005)
+
+[node name="FrontTransparent" type="CSGBox3D" parent="Body" unique_id=1740065514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, 0.043, -0.018652678)
+size = Vector3(0.01, 0.01, 0.005)
+material = SubResource("StandardMaterial3D_niml6")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1419897938]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0.007269576)
+shape = SubResource("BoxShape3D_niml6")
+
+[node name="CollisionLens" type="CollisionShape3D" parent="." unique_id=1582702611]
+transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, -3, 0, 3, -1.3113416e-07, 0.061741263, -0.046824165, 0.14501421)
+shape = SubResource("CylinderShape3D_h3046")

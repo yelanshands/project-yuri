@@ -2,10 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c3ryt4wfx3mtt" path="res://entities/player/player.tscn" id="1_d1oiv"]
 [ext_resource type="Script" uid="uid://bvsl53tsnl7c6" path="res://world/home/home.gd" id="1_x76xs"]
-[ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera/camera.tscn" id="2_nssi5"]
+[ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera3d/camera3d.tscn" id="2_nssi5"]
 [ext_resource type="PackedScene" uid="uid://cva6dgoy85uuf" path="res://objects/consumable/consumable.tscn" id="3_jgdge"]
 [ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
 [ext_resource type="PackedScene" uid="uid://ner0urano6xx" path="res://objects/equippable/weapon.tscn" id="5_mwfe2"]
+[ext_resource type="PackedScene" uid="uid://bfkinsjut7tq0" path="res://objects/equippable/camera.tscn" id="7_671yt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -63,7 +64,7 @@ shape = SubResource("BoxShape3D_e8545")
 [node name="Player" parent="." unique_id=1848509812 instance=ExtResource("1_d1oiv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Camera" parent="." unique_id=1545358077 instance=ExtResource("2_nssi5")]
+[node name="Camera3D" parent="." unique_id=1545358077 instance=ExtResource("2_nssi5")]
 cull_mask = 1048575
 
 [node name="Consumable" parent="." unique_id=27053001 instance=ExtResource("3_jgdge")]
@@ -99,44 +100,34 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2127745830]
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=1726923631]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Margin" type="MarginContainer" parent="CanvasLayer" unique_id=349215932]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 108.0
+offset_bottom = 203.0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/Margin" unique_id=2061872303]
+[node name="TaskUI" type="VBoxContainer" parent="CanvasLayer/Margin" unique_id=135023845]
 layout_mode = 2
 
-[node name="Margin" type="MarginContainer" parent="CanvasLayer/Margin/Panel" unique_id=349215932]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="TaskUI" type="VBoxContainer" parent="CanvasLayer/Margin/Panel/Margin" unique_id=135023845]
-layout_mode = 2
-
-[node name="Note" type="Label" parent="CanvasLayer/Margin/Panel/Margin/TaskUI" unique_id=727929340]
+[node name="Title" type="Label" parent="CanvasLayer/Margin/TaskUI" unique_id=1379304136]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Task:"
 
-[node name="Title" type="Label" parent="CanvasLayer/Margin/Panel/Margin/TaskUI" unique_id=1379304136]
+[node name="Description" type="Label" parent="CanvasLayer/Margin/TaskUI" unique_id=1661785825]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 
-[node name="Description" type="Label" parent="CanvasLayer/Margin/Panel/Margin/TaskUI" unique_id=1661785825]
+[node name="Rewards" type="Label" parent="CanvasLayer/Margin/TaskUI" unique_id=1282469516]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="Rewards" type="Label" parent="CanvasLayer/Margin/Panel/Margin/TaskUI" unique_id=1282469516]
+[node name="Distance" type="Label" parent="CanvasLayer/Margin/TaskUI" unique_id=512896334]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="Distance" type="Label" parent="CanvasLayer/Margin/Panel/Margin/TaskUI" unique_id=512896334]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
+[node name="Camera" parent="." unique_id=1991049758 instance=ExtResource("7_671yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63669586, 4.330471)
