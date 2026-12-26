@@ -170,7 +170,7 @@ func sprint() -> bool:
 	
 	return true 
 
-func update_health(amount: int, enemy_node: Node, setting: bool = false):
+func update_health(amount: int, enemy_node: Node, setting: bool = false) -> void:
 	health = clamp(amount if setting else (health + amount), 0, MAX_HEALTH)
 	
 	health_bar.update_health(health)
@@ -178,6 +178,8 @@ func update_health(amount: int, enemy_node: Node, setting: bool = false):
 	if health <= 0:
 		dead = true
 		$Collision.disabled = true
+		if "enemies_killed" in enemy_node:
+			enemy_node.enemies_killed += 1
 	
 func die() -> void:
 	print(name + " dead.")

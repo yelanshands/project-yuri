@@ -4,20 +4,32 @@ const task_marker: PackedScene = preload("uid://2bmcispewdwv")
 
 var player: CharacterBody3D = null
 
+var placeholder_task: Dictionary = {
+	"task" : "Go find a job",
+	"description" : "Chop chop",
+	"locations" : [Vector3(0, 2, 0)]
+}
+
 var main_tasks: Dictionary = {
 	1 : {
-		"task" : "Da doy",
-		"description" : "sdsdlasjkd",
-		"rewards" : [],
-		"locations" : [Vector3(0, 1, 0)],
-		"check" : task1
+		"task" : "Kill an enemy",
+		"description" : "Da doy",
+		"rewards" : {
+			"Consumable" : 1,
+			"Weapon" : 1
+			},
+		"locations" : [Vector3(1, 2, 1)],
+		"check" : task1_condition
 	}
 }
 
-func start_task(task_num: int, scene: Node, special_task: int = 0) -> void:
+func start_task(task_num: int, scene: Node) -> void:
 	var task
-	if special_task:
-		return
+	if task_num <= 0:
+		if task_num == 0:
+			task = placeholder_task
+		else:
+			pass
 	else:
 		task = main_tasks[task_num]
 		
@@ -30,26 +42,61 @@ func start_task(task_num: int, scene: Node, special_task: int = 0) -> void:
 	scene.current_task["num"] = task_num
 	scene.current_task["task"] = task["task"]
 	scene.current_task["description"] = task["description"]
-	scene.current_task["rewards"] = task["rewards"]
-	update_distance(task_num, scene, special_task)
+	scene.current_task["rewards"] = task["rewards"] if "rewards" in task else null
+	scene.current_task["distance"] = update_distance(task_num, scene) if "locations" in task else null
+	scene.update_task_ui()
 	
-func update_distance(task_num: int, scene: Node, special_task: int = 0) -> void:
+func update_distance(task_num: int, scene: Node) -> int:
 	var locations
-	if special_task:
-		return
+	if task_num <= 0:
+		if task_num == 0:
+			locations = placeholder_task["locations"]
+		else:
+			pass
 	else:
 		locations = main_tasks[task_num]["locations"]
 		
-	scene.current_task["distance"] = roundi(locations.map(func(location): 
+	return roundi(locations.map(func(location): 
 		return location.distance_to(player.global_position)).min())
 
-func check_completion(task_num: int, scene: Node, special_task: int = 0) -> bool:
-	var completed: bool = main_tasks[task_num]["check"].call(scene)
-	# TO-DO: give rewards
+func check_completion(task_num: int, scene: Node) -> bool:
+	var task
+	if task_num <= 0:
+		if task_num == 0:
+			task = placeholder_task
+		else:
+			pass
+	else:
+		task = main_tasks[task_num]
+	
+	var completed
+	if "check" in task:
+		completed = main_tasks[task_num]["check"].call(scene)
+	else:
+		completed = false
+	
+	if completed:
+		for reward in task["rewards"]:
+			player.update_inventory(reward, task["rewards"][reward])
+			
+		for task_marker in scene.get_node("TaskMarkers").get_children():
+			task_marker.queue_free()
+			
+		if task_num > 0:
+			if task_num < main_tasks.size() - 1:
+				start_task(task_num + 1, scene)
+			else:
+				start_task(0, scene)
+		elif task_num == 0:
+			start_task(0, scene)
+		else:
+			pass
+				
+		
 	return completed
 
-func task1(scene: Node) -> bool:
-	if 1 + 1 == 2:
+func task1_condition(scene: Node) -> bool:
+	if player.enemies_killed >= 1:
 		return true
 	
 	return false

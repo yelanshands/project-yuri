@@ -83,6 +83,9 @@ var equipped_weapon: String = ""
 var equipped_armor: String = ""
 var equipped_other: String = ""
 
+# STATS
+var enemies_killed: int = 0
+
 func _enter_tree() -> void:
 	globals.player = self
 	Tasks.player = self

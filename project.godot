@@ -96,6 +96,10 @@ enemy=""
 player=""
 targetable="includes player and \"alive\" entities"
 
+[gui]
+
+theme/custom_font="uid://holqcvya8ghg"
+
 [input]
 
 ui_accept={
