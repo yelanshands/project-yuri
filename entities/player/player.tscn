@@ -44,7 +44,7 @@ mesh = SubResource("BoxMesh_niml6")
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1, 0, 0)
 
 [node name="OtherAttachment" type="Node3D" parent="Mesh" unique_id=530679508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -0.5127677, 0, -0.67269)
 
 [node name="EnemyDetection" type="Area3D" parent="Mesh" unique_id=262616074]
 collision_layer = 0

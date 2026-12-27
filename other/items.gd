@@ -82,14 +82,14 @@ func equip(target: Node, item: String) -> void:
 	
 func unequip(target: Node, item: String) -> void:
 	var type = items[item]["type"] if "type" in items[item] else null
+	var item_node
+	
 	if type == "Weapon":
-		var item_node = target.get_node("Mesh/WeaponAttachment").get_child(0)
-		item_node.equipped = false
-		item_node.queue_free()
-		
+		item_node = target.get_node("Mesh/WeaponAttachment").get_child(0)
 	elif type == "Armor":
 		pass
 	elif type == "Other":
-		var item_node = target.get_node("Mesh/OtherAttachment").get_child(0)
-		item_node.equipped = false
-		item_node.queue_free()
+		item_node = target.get_node("Mesh/OtherAttachment").get_child(0)
+		
+	item_node.equipped = false
+	item_node.queue_free()
