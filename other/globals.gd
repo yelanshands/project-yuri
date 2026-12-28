@@ -1,6 +1,7 @@
 extends Node
 
 var player: CharacterBody3D = null
+var camera: Camera3D = null
 
 const MIN_LERP: float = 0.001
 const MAX_LERP: float = 0.999
@@ -31,3 +32,6 @@ func lerpcap(from, to, weight, angle: bool = false):
 
 func is_equal_threshold(a: float, b: float, threshold: float) -> bool:
 	return abs(a - b) <= threshold
+	
+func is_equal_threshold_vector(a: Vector3, b: Vector3, threshold: float) -> bool:
+	return a.distance_to(b) <= threshold

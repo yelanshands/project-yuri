@@ -20,6 +20,13 @@ var hovered_item: Pickuppable = null
 
 func _ready() -> void:
 	pass
+	
+func _enter_tree() -> void:
+	globals.camera = self
+
+func _exit_tree() -> void:
+	if globals.camera == self:
+		globals.camera = null
 
 func _process(delta: float) -> void:
 	var mouse_pos := get_viewport().get_mouse_position()
