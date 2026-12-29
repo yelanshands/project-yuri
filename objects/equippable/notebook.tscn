@@ -26,21 +26,20 @@ material = SubResource("StandardMaterial3D_otj2k")
 size = Vector3(0.2, 0.003, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_otj2k"]
-size = Vector3(0.2, 0.002, 0.3)
+size = Vector3(0.19, 0.002, 0.3)
 
 [sub_resource type="TorusMesh" id="TorusMesh_d46na"]
 inner_radius = 0.013
 outer_radius = 0.023
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gv2ri"]
-shading_mode = 0
-
-[sub_resource type="TextMesh" id="TextMesh_i40pk"]
-text = "Notebook"
-font_size = 6
-
 [node name="Notebook" type="RigidBody3D" unique_id=725467495]
 script = ExtResource("1_otj2k")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1276002877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0077623725, 0)
+
+[node name="InspectNode" type="Node3D" parent="." unique_id=35605658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3488482, -0.0356912)
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=739400774]
 transform = Transform3D(2.5, 0.0003567421, 0, -0.0003567421, 2.5, 0, 0, 0, 2.5, -0.012160301, -3.5959605e-05, 0)
@@ -57,7 +56,7 @@ mesh = SubResource("BoxMesh_x2p7s")
 transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper1" unique_id=500128710]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.2519995, 0.0036002547, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, 0.0035993678, 0)
 mesh = SubResource("BoxMesh_otj2k")
 metadata/_edit_group_ = true
 
@@ -65,7 +64,7 @@ metadata/_edit_group_ = true
 transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper2" unique_id=1887979665]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.252, 0, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, -8.869283e-07, 0)
 mesh = SubResource("BoxMesh_otj2k")
 metadata/_edit_group_ = true
 
@@ -73,7 +72,7 @@ metadata/_edit_group_ = true
 transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper3" unique_id=474349268]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.2520005, -0.0036034286, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, -0.0036043157, 0)
 mesh = SubResource("BoxMesh_otj2k")
 metadata/_edit_group_ = true
 
@@ -172,11 +171,3 @@ mesh = SubResource("TorusMesh_d46na")
 [node name="Ring24" type="MeshInstance3D" parent="." unique_id=111626516]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.03038007)
 mesh = SubResource("TorusMesh_d46na")
-
-[node name="PivotCoverText" type="Node3D" parent="." unique_id=2145320668]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 0.195, 0, -1, -8.52372e-09, -0.25414887, 0.015133679, -0.16116768)
-
-[node name="CoverText" type="MeshInstance3D" parent="PivotCoverText" unique_id=733512949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 0.252, 0, 0.006)
-material_override = SubResource("StandardMaterial3D_gv2ri")
-mesh = SubResource("TextMesh_i40pk")
