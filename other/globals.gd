@@ -28,7 +28,7 @@ func lerpcap(from, to, weight, angle: bool = false):
 	else:
 		if from.is_equal_approx(to):
 			return to
-			
+	
 	return lerp(from, to, clamp(weight, MIN_LERP, MAX_LERP))
 
 func is_equal_threshold(a: float, b: float, threshold: float) -> bool:

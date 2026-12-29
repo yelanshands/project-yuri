@@ -2,34 +2,83 @@
 
 [ext_resource type="Script" uid="uid://kgp1qxp05dfg" path="res://objects/equippable/notebook.gd" id="1_otj2k"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_otj2k"]
+size = Vector3(0.21, 0.01, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_lictq"]
+offsets = PackedFloat32Array(0, 0.0062111802, 0.98136646, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.08786067, 0.08786067, 0.08786067, 1, 0.9254658, 0.9254658, 0.9254658, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gv2ri"]
+noise_type = 0
+frequency = 0.0237
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8okij"]
+noise = SubResource("FastNoiseLite_gv2ri")
+color_ramp = SubResource("Gradient_lictq")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_otj2k"]
-albedo_color = Color(0.078431375, 0.08627451, 0.08627451, 1)
+albedo_color = Color(0.15294118, 0.16470589, 0.16470589, 1)
+albedo_texture = SubResource("NoiseTexture2D_8okij")
 
 [sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
 material = SubResource("StandardMaterial3D_otj2k")
 size = Vector3(0.2, 0.003, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_otj2k"]
-size = Vector3(0.2, 0.005, 0.3)
+size = Vector3(0.2, 0.002, 0.3)
 
 [sub_resource type="TorusMesh" id="TorusMesh_d46na"]
 inner_radius = 0.013
 outer_radius = 0.023
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gv2ri"]
+shading_mode = 0
+
+[sub_resource type="TextMesh" id="TextMesh_i40pk"]
+text = "Notebook"
+font_size = 6
+
 [node name="Notebook" type="RigidBody3D" unique_id=725467495]
 script = ExtResource("1_otj2k")
 
-[node name="FrontCoverMesh" type="MeshInstance3D" parent="." unique_id=1447249200]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0.009681407, 0)
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=739400774]
+transform = Transform3D(2.5, 0.0003567421, 0, -0.0003567421, 2.5, 0, 0, 0, 2.5, -0.012160301, -3.5959605e-05, 0)
+shape = SubResource("BoxShape3D_otj2k")
+
+[node name="PivotCover" type="Node3D" parent="." unique_id=877809168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.252, 0, 0)
+
+[node name="FrontCoverMesh" type="MeshInstance3D" parent="PivotCover" unique_id=1447249200]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.252, 0.009681407, 0)
 mesh = SubResource("BoxMesh_x2p7s")
 
-[node name="Paper" type="MeshInstance3D" parent="." unique_id=1194366473]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+[node name="PivotPaper1" type="Node3D" parent="." unique_id=1491253578]
+transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="PivotPaper1" unique_id=500128710]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.2519995, 0.0036002547, 0)
 mesh = SubResource("BoxMesh_otj2k")
 metadata/_edit_group_ = true
 
-[node name="BackCoverMesh" type="MeshInstance3D" parent="." unique_id=910023624]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.009464383, 0)
+[node name="PivotPaper2" type="Node3D" parent="." unique_id=1476772101]
+transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="PivotPaper2" unique_id=1887979665]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.252, 0, 0)
+mesh = SubResource("BoxMesh_otj2k")
+metadata/_edit_group_ = true
+
+[node name="PivotPaper3" type="Node3D" parent="." unique_id=451120355]
+transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="PivotPaper3" unique_id=474349268]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.2520005, -0.0036034286, 0)
+mesh = SubResource("BoxMesh_otj2k")
+metadata/_edit_group_ = true
+
+[node name="BackCoverMesh" type="MeshInstance3D" parent="." unique_id=1719080049]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.009, 0)
 mesh = SubResource("BoxMesh_x2p7s")
 
 [node name="Ring2" type="MeshInstance3D" parent="." unique_id=1861518199]
@@ -51,3 +100,83 @@ mesh = SubResource("TorusMesh_d46na")
 [node name="Ring6" type="MeshInstance3D" parent="." unique_id=834568611]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.12)
 mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring7" type="MeshInstance3D" parent="." unique_id=1844128228]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.15008134)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring8" type="MeshInstance3D" parent="." unique_id=211387569]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.18008134)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring9" type="MeshInstance3D" parent="." unique_id=920323496]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.21008134)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring10" type="MeshInstance3D" parent="." unique_id=309202491]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.24008134)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring11" type="MeshInstance3D" parent="." unique_id=604540714]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.27008134)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring12" type="MeshInstance3D" parent="." unique_id=130116462]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.29971)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring13" type="MeshInstance3D" parent="." unique_id=432569917]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.32971004)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring14" type="MeshInstance3D" parent="." unique_id=1742471909]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.3300901)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring15" type="MeshInstance3D" parent="." unique_id=322350846]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.3000901)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring16" type="MeshInstance3D" parent="." unique_id=957012769]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.2700901)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring17" type="MeshInstance3D" parent="." unique_id=1239310246]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.2400901)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring18" type="MeshInstance3D" parent="." unique_id=2109925300]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.21000877)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring19" type="MeshInstance3D" parent="." unique_id=1986890427]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.18000877)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring20" type="MeshInstance3D" parent="." unique_id=685041927]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.15000877)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring21" type="MeshInstance3D" parent="." unique_id=134091730]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.12000877)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring22" type="MeshInstance3D" parent="." unique_id=1227775956]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.090008765)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring23" type="MeshInstance3D" parent="." unique_id=413706741]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.0603801)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring24" type="MeshInstance3D" parent="." unique_id=111626516]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0.03038007)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="PivotCoverText" type="Node3D" parent="." unique_id=2145320668]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 0.195, 0, -1, -8.52372e-09, -0.25414887, 0.015133679, -0.16116768)
+
+[node name="CoverText" type="MeshInstance3D" parent="PivotCoverText" unique_id=733512949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 0.252, 0, 0.006)
+material_override = SubResource("StandardMaterial3D_gv2ri")
+mesh = SubResource("TextMesh_i40pk")
