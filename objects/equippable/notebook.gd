@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	if not opened or globals.player.equipped_other != name: 
 		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
 		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_OPENING_SPEED, true)
+		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
 		
 		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
 		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
@@ -60,5 +60,5 @@ func _physics_process(delta: float) -> void:
 		
 		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, inspect_node.global_position, CAMERA_SPEED * delta)
 		camera_3d.global_rotation.x = globals.lerpcap(camera_3d.global_rotation.x, OPEN_CAMERA_ROT, CAMERA_SPEED * delta)
-		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.mesh.global_rotation.y, CAMERA_SPEED * delta)
+		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
