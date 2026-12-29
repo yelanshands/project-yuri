@@ -13,7 +13,8 @@ extends CharacterBody3D
 @onready var stamina_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/StaminaBar
 @onready var stamina_regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
 
-@onready var weapon_attachment: Node3D = $Mesh/WeaponAttachment
+@onready var weapon_attachment: Node3D = mesh.get_node("WeaponAttachment")
+@onready var other_attachment: Node3D = mesh.get_node("OtherAttachment")
 @onready var stab_freeze: Timer = $StabFreeze
 
 @onready var enemy_pierce_area: Area3D = $Mesh/EnemyDetection
