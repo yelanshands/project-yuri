@@ -35,7 +35,6 @@ func update_highlight(node: Node, enabled: bool) -> void:
 		elif single_child:
 			node.material_overlay = thick_outline_material
 		else:
-			print(node, "  ", single_child)
 			node.material_overlay = outline_material
 		
 	for child in node.get_children():

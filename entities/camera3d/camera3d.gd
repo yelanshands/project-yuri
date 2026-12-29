@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	global_position = globals.lerpcap(global_position, tracker.global_position, TRACKING_SPEED * delta)
-	global_rotation = globals.lerpcap(global_rotation, tracker.global_rotation, TRACKING_SPEED * delta, true)
+	global_rotation = globals.lerpcap(global_rotation, tracker.global_rotation, TRACKING_SPEED * delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("zoom_in"):

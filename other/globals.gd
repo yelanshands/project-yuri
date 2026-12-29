@@ -20,14 +20,15 @@ func update_speaker(character: DialogicCharacter) -> void:
 		Dialogic.Portraits.change_character_z_index(character, 1)
 
 func lerpcap(from, to, weight, angle: bool = false):
-	if from is float and to is float:
+	if angle:
+		return lerp_angle(from, to, clamp(weight, MIN_LERP, MAX_LERP))
+	elif from is float and to is float:
 		if is_equal_approx(from, to):
 			return to
 	else:
 		if from.is_equal_approx(to):
 			return to
-	if angle:
-		return lerp_angle(from, to, clamp(weight, MIN_LERP, MAX_LERP))
+	
 	return lerp(from, to, clamp(weight, MIN_LERP, MAX_LERP))
 
 func is_equal_threshold(a: float, b: float, threshold: float) -> bool:
