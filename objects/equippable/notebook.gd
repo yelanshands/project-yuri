@@ -14,6 +14,9 @@ const CAMERA_THRESHOLD: float = 0.01
 const COVER_OPENING_SPEED: float = 0.1
 const PAPER_1_OPENING_SPEED: float = 0.05
 const PAPER_2_OPENING_SPEED: float = 0.035
+const COVER_CLOSING_SPEED: float = 0.035
+const PAPER_1_CLOSING_SPEED: float = 0.05
+const PAPER_2_CLOSING_SPEED: float = 0.1
 
 const OPEN_ANGLE: float = deg_to_rad(179.9)
 const CLOSE_ANGLE: float = deg_to_rad(0.0)
@@ -36,8 +39,8 @@ func _physics_process(delta: float) -> void:
 			camera_3d.top_level = true
 	
 	if not opened or globals.player.equipped_other != name: 
-		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_OPENING_SPEED, true)
-		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_OPENING_SPEED, true)
+		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
+		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
 		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_OPENING_SPEED, true)
 		
 		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
