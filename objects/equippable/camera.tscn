@@ -72,12 +72,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03292443, 0.035230894, 0.0
 operation = 2
 size = Vector3(0.01, 0.01, 0.01)
 
-[node name="Indentation2" type="CSGBox3D" parent="Body" unique_id=717308209]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.04, 0.021)
-visible = false
-operation = 2
-size = Vector3(0.01, 0.02, 0.01)
-
 [node name="Transparent" type="CSGBox3D" parent="Body" unique_id=848659121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.04, 0.021)
 size = Vector3(0.01, 0.02, 0.005)
