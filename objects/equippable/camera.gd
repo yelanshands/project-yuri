@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 			
 		elif not globals.camera.current:
 			return_camera(delta)
-	elif not globals.camera.current:
+	elif camera_3d.current:
 		return_camera(delta)
 				
 
