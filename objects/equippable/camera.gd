@@ -1,30 +1,41 @@
 extends Pickuppable
 
-@onready var camera_3d: Camera3D = $Camera3D
+@onready var camera_3d: Camera3D = $CameraNode/Camera3D
 
-const CAMERA_SPEED: float = 0.6
-const CAMERA_THRESHOLD: float = 0.05
+const CAMERA_SPEED: float = 5.0
+const CAMERA_THRESHOLD: float = 0.005
 
-func _process(delta: float) -> void:
+var mouse_pos: Vector2
+var target_rot: Vector3
+
+func _physics_process(delta: float) -> void:
+	if Input.is_action_just_released("right_click"):
+		take_picture()
+		if mouse_pos:
+			Input.warp_mouse(mouse_pos)
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
 	if Input.is_action_just_pressed("right_click"):
+		mouse_pos = get_viewport().get_mouse_position()
+		var from := globals.camera.project_ray_origin(mouse_pos)
+		var target_pos = from + globals.camera.project_ray_normal(mouse_pos)
+		target_rot = globals.camera.global_transform.looking_at(target_pos).basis.get_euler()
+		
 		camera_3d.global_position = globals.camera.global_position
 		camera_3d.global_rotation = globals.camera.global_rotation
 		camera_3d.fov = globals.camera.fov
 		globals.camera.current = false
 	
-	if Input.is_action_pressed("right_click"):
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
+	if Input.is_action_pressed("right_click") and target_rot:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		camera_3d.global_position = globals.camera.global_position
+		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, target_rot, CAMERA_SPEED * delta)
+	elif not globals.camera.current:
+		camera_3d.global_position = globals.camera.global_position
 		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-
-	if Input.is_action_just_released("right_click"):
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
-		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
-		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-		take_picture()
 		
-		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD):
-			camera_3d.global_position = globals.camera.global_position
+		if globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
 			camera_3d.global_rotation = globals.camera.global_rotation
 			camera_3d.fov = globals.camera.fov
 			globals.camera.current = true
@@ -38,6 +49,6 @@ func take_picture() -> void:
 	var top_left := Vector2i((screen_size.x - side) / 2, (screen_size.y - side) / 2)
 	
 	image = image.get_region(Rect2i(top_left, Vector2i(side, side)))
-	globals.player.health_bar.texture_progress = ImageTexture.create_from_image(image)
+	globals.player.picture.texture = ImageTexture.create_from_image(image)
 	
 	return ImageTexture.create_from_image(image)

@@ -99,8 +99,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, 0.043, -0.018652678)
 size = Vector3(0.01, 0.01, 0.005)
 material = SubResource("StandardMaterial3D_niml6")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=740076836]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+[node name="CameraNode" type="Node" parent="." unique_id=179993380]
 
-[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1142955547]
+[node name="Camera3D" type="Camera3D" parent="CameraNode" unique_id=740076836]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraNode/Camera3D" unique_id=1142955547]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

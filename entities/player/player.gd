@@ -4,6 +4,8 @@ extends CharacterBody3D
 @onready var mesh: MeshInstance3D = $Mesh
 @onready var task_pointer: Node3D = $TaskPointer
 
+@onready var picture: TextureRect = $CanvasLayer/Picture/TextureRect
+
 @onready var inventory: PanelContainer = $CanvasLayer/Inventory
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
 
