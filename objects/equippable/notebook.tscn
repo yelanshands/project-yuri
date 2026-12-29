@@ -2,5 +2,52 @@
 
 [ext_resource type="Script" uid="uid://kgp1qxp05dfg" path="res://objects/equippable/notebook.gd" id="1_otj2k"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_otj2k"]
+albedo_color = Color(0.078431375, 0.08627451, 0.08627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
+material = SubResource("StandardMaterial3D_otj2k")
+size = Vector3(0.2, 0.003, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_otj2k"]
+size = Vector3(0.2, 0.005, 0.3)
+
+[sub_resource type="TorusMesh" id="TorusMesh_d46na"]
+inner_radius = 0.013
+outer_radius = 0.023
+
 [node name="Notebook" type="RigidBody3D" unique_id=725467495]
 script = ExtResource("1_otj2k")
+
+[node name="FrontCoverMesh" type="MeshInstance3D" parent="." unique_id=1447249200]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0.009681407, 0)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="Paper" type="MeshInstance3D" parent="." unique_id=1194366473]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_otj2k")
+metadata/_edit_group_ = true
+
+[node name="BackCoverMesh" type="MeshInstance3D" parent="." unique_id=910023624]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.009464383, 0)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="Ring2" type="MeshInstance3D" parent="." unique_id=1861518199]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, 0)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring3" type="MeshInstance3D" parent="." unique_id=1097291343]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.03)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring4" type="MeshInstance3D" parent="." unique_id=1411137241]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.06)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring5" type="MeshInstance3D" parent="." unique_id=268485927]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.09)
+mesh = SubResource("TorusMesh_d46na")
+
+[node name="Ring6" type="MeshInstance3D" parent="." unique_id=834568611]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.252, 0, -0.12)
+mesh = SubResource("TorusMesh_d46na")
