@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
 [ext_resource type="PackedScene" uid="uid://ner0urano6xx" path="res://objects/equippable/weapon.tscn" id="5_mwfe2"]
 [ext_resource type="PackedScene" uid="uid://bfkinsjut7tq0" path="res://objects/equippable/camera.tscn" id="7_671yt"]
+[ext_resource type="PackedScene" uid="uid://dqnhvafkjbb5p" path="res://objects/equippable/notebook.tscn" id="8_0arga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -131,3 +132,6 @@ theme_override_font_sizes/font_size = 20
 
 [node name="Camera" parent="." unique_id=1991049758 instance=ExtResource("7_671yt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63669586, 4.330471)
+
+[node name="Notebook" parent="." unique_id=725467495 instance=ExtResource("8_0arga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5071076, 0.5559014, 4.3393674)
