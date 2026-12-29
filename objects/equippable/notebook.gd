@@ -1,11 +1,15 @@
 extends Pickuppable
 
+@onready var pivot_paper: Node3D = $PivotPaper
+@onready var pivot_cover: Node3D = $PivotCover
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+const COVER_OPENING_SPEED: float = 0.1
+const PAPER_OPENING_SPEED: float = 0.05
+const OPEN_ANGLE: float = deg_to_rad(179.9)
+const CLOSE_ANGLE: float = deg_to_rad(0)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
-	pass
+	pivot_paper.rotation.z = globals.lerpcap(pivot_paper.rotation.z, OPEN_ANGLE, PAPER_OPENING_SPEED, true)
+	pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, OPEN_ANGLE, COVER_OPENING_SPEED, true)

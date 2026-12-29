@@ -134,4 +134,4 @@ theme_override_font_sizes/font_size = 20
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63669586, 4.330471)
 
 [node name="Notebook" parent="." unique_id=725467495 instance=ExtResource("8_0arga")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5071076, 0.5559014, 4.3393674)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00015383959, 0.89320004, -1.4652131)
