@@ -14,14 +14,13 @@ const CAMERA_THRESHOLD: float = 0.005
 const COVER_OPENING_SPEED: float = 0.1
 const PAPER_1_OPENING_SPEED: float = 0.05
 const PAPER_2_OPENING_SPEED: float = 0.035
-#const PAPER_OPENING_SPEED: float = 0.3
+
 const OPEN_ANGLE: float = deg_to_rad(179.9)
 const CLOSE_ANGLE: float = deg_to_rad(0.0)
 const OPEN_CAMERA_ROT: float = deg_to_rad(-90.0)
 const DEFAULT_CAMERA_ROT: float = deg_to_rad(-40.0)
 
 var opened: bool = false
-
 
 func _process(delta: float) -> void:
 	if globals.player.equipped_other == name and Input.is_action_just_pressed("right_click"):
