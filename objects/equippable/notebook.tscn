@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqnhvafkjbb5p"]
+
+[ext_resource type="Script" uid="uid://kgp1qxp05dfg" path="res://objects/equippable/notebook.gd" id="1_otj2k"]
+
+[node name="Notebook" type="RigidBody3D" unique_id=725467495]
+script = ExtResource("1_otj2k")

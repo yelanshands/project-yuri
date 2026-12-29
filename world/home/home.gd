@@ -15,8 +15,8 @@ var current_task = {
 }
 
 func _ready() -> void:
-	#Dialogic.start("intro")
-	#await Dialogic.timeline_ended
+	Dialogic.start("intro")
+	await Dialogic.timeline_ended
 	
 	Tasks.start_task(1, self)
 	pass
