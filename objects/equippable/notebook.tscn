@@ -34,6 +34,8 @@ inner_radius = 0.013
 outer_radius = 0.023
 
 [node name="Notebook" type="RigidBody3D" unique_id=725467495]
+collision_layer = 8
+collision_mask = 15
 script = ExtResource("1_otj2k")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1276002877]
@@ -48,7 +50,6 @@ shape = SubResource("BoxShape3D_otj2k")
 
 [node name="PivotCover" type="Node3D" parent="." unique_id=877809168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.252, 0, 0)
-visible = false
 
 [node name="FrontCoverMesh" type="MeshInstance3D" parent="PivotCover" unique_id=1447249200]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.252, 0.009681407, 0)
@@ -92,7 +93,6 @@ metadata/_edit_group_ = true
 
 [node name="PivotPaper2" type="Node3D" parent="." unique_id=1476772101]
 transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
-visible = false
 
 [node name="PageText3" type="Label3D" parent="PivotPaper2" unique_id=792456461]
 transform = Transform3D(1, 0.00014260941, -0.00014278427, 0.00014278427, -2.3361476e-08, 1, 0.00014260941, -1, -4.3723855e-08, 0.051157758, 0.0026998336, -0.331)
@@ -129,7 +129,6 @@ metadata/_edit_group_ = true
 
 [node name="PivotPaper3" type="Node3D" parent="." unique_id=451120355]
 transform = Transform3D(1, 0.00014269684, 0, -0.00014269684, 1, 0, 0, 0, 1, -0.252, 0, 0)
-visible = false
 
 [node name="PageText5" type="Label3D" parent="PivotPaper3" unique_id=1799916642]
 transform = Transform3D(1, 0.00014260941, -0.00014278427, 0.00014278427, -2.3361483e-08, 1, 0.00014260941, -1, -4.3723862e-08, 0.06005031, -0.00045270668, -0.326)
@@ -166,7 +165,6 @@ metadata/_edit_group_ = true
 
 [node name="BackCoverMesh" type="MeshInstance3D" parent="." unique_id=1719080049]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -0.009, 0)
-visible = false
 mesh = SubResource("BoxMesh_x2p7s")
 
 [node name="Ring2" type="MeshInstance3D" parent="." unique_id=1861518199]
