@@ -133,7 +133,7 @@ func _process(delta: float) -> void:
 					target_pos = MIN_WEAPON_Z_POS
 
 				weapon_attachment.position.z = globals.lerpcap(weapon_attachment.position.z, 
-					target_pos, current_weapon_speed * (WEAPON_STABBING_SPEED_MULT if weapon_thrusting else 1) * delta)
+					target_pos, current_weapon_speed * (WEAPON_STABBING_SPEED_MULT if weapon_thrusting else 1.0) * delta)
 
 				if not weapon_thrusting and globals.is_equal_threshold(weapon_attachment.position.z, MIN_WEAPON_Z_POS, WEAPON_THRESHOLD):
 					weapon_attachment.position.z = MIN_WEAPON_Z_POS

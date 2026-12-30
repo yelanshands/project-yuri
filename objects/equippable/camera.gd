@@ -1,6 +1,6 @@
 extends Pickuppable
 
-@onready var camera_3d: Camera3D = $CameraNode/Camera3D
+@onready var camera_3d: Camera3D = $CameraNode/SpringArm/Camera3D
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
@@ -27,6 +27,7 @@ func _physics_process(delta: float) -> void:
 			camera_3d.global_rotation = globals.camera.global_rotation
 			camera_3d.fov = globals.camera.fov
 			globals.camera.current = false
+			camera_3d.current = true
 		
 		if Input.is_action_pressed("right_click") and target_rot:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -34,13 +35,13 @@ func _physics_process(delta: float) -> void:
 			camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, target_rot, CAMERA_SPEED * delta)
 			camera_3d.fov = globals.lerpcap(camera_3d.fov, ZOOM_FOV, CAMERA_SPEED * delta)
 			
-		elif not globals.camera.current:
+		elif camera_3d.current:
 			return_camera(delta)
 	elif camera_3d.current:
 		return_camera(delta)
 				
 
-func take_picture() -> void:
+func take_picture() -> ImageTexture:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	
@@ -57,10 +58,12 @@ func return_camera(delta: float) -> void:
 	camera_3d.global_position = globals.camera.global_position
 	camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
 	camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-	camera_3d.fov = globals.camera.fov
 	
 	if globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
 		camera_3d.global_rotation = globals.camera.global_rotation
 		camera_3d.fov = globals.camera.fov
-		globals.camera.current = true
+		if camera_3d.current:
+			globals.camera.current = true
+			camera_3d.current = false
+
 	
