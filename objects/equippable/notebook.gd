@@ -1,5 +1,7 @@
 extends Pickuppable
 
+# NotebookEntries.enemies["Enemy"]["description"]
+
 @onready var pivot_paper_1: Node3D = $PivotPaper1
 @onready var pivot_paper_2: Node3D = $PivotPaper2
 @onready var pivot_paper_3: Node3D = $PivotPaper3
@@ -14,7 +16,7 @@ extends Pickuppable
 	$PivotPaper1/PageText1, 
 	$PivotPaper2/PageText2, 
 	$PivotPaper3/PageText3
-]
+] 
 
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var inspect_node: Node3D = $InspectNode
@@ -95,6 +97,12 @@ func _physics_process(delta: float) -> void:
 				camera_3d.current = false
 	for num in range(page_labels.size()):
 		var label: Label3D = page_labels[num]
+		if num < NotebookEntries.enemies_list.size():
+			var entry_text: String = NotebookEntries.enemies_list[num]
+			var enemy = NotebookEntries.enemies[entry_text]
+			for attribute in enemy:
+				entry_text += "\n" + attribute + ": " + str(enemy[attribute])
+			label.text = entry_text
 		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
 		if show:
 			label.modulate.a = move_toward(label.modulate.a, 1.0, 18.0 * delta)
