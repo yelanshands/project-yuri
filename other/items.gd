@@ -40,7 +40,7 @@ var items: Dictionary = {
 		"description" : "This is a consumable.", 
 		"flavor" : "\"Yada Yada...\"", 
 		"type" : "Other", 
-		"scene" : preload("uid://dqnhvafkjbb5p"), 
+		"scene" : preload("uid://csunrgpdwe07g"), 
 		"equip" : equip
 	}
 }
