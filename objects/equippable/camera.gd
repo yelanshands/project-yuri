@@ -14,9 +14,10 @@ func _physics_process(delta: float) -> void:
 	if globals.player.equipped_other == name:
 		if Input.is_action_just_released("right_click"):
 			await take_picture()
-			if mouse_pos:
-				Input.warp_mouse(mouse_pos)
+			if mouse_pos != null:
+				get_viewport().warp_mouse(mouse_pos)
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			target_rot = Vector3.ZERO
 		
 		if Input.is_action_just_pressed("right_click"):
 			mouse_pos = get_viewport().get_mouse_position()
@@ -46,19 +47,35 @@ func take_picture() -> ImageTexture:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	
-	var screen_size := image.get_size()
-	var top_left := Vector2i((screen_size.x - PICTURE_SIZE) / 2, (screen_size.y - PICTURE_SIZE) / 2)
+	var screen_size := get_viewport().get_visible_rect().size
+	var top_left := Vector2((screen_size.x - PICTURE_SIZE) / 2.0, (screen_size.y - PICTURE_SIZE) / 2.0)
 	
-	image = image.get_region(Rect2i(top_left, Vector2i(PICTURE_SIZE, PICTURE_SIZE)))
-	globals.player.picture.texture = ImageTexture.create_from_image(image)
+	var image_size := image.get_size()
+	var scale_x := float(image_size.x) / maxf(screen_size.x, 1.0)
+	var scale_y := float(image_size.y) / maxf(screen_size.y, 1.0)
+	var crop_pos := Vector2i(
+		clampi(roundi(top_left.x * scale_x), 0, maxi(image_size.x, 0)),
+		clampi(roundi(top_left.y * scale_y), 0, maxi(image_size.y, 0))
+	)
+	var crop_size := Vector2i(
+		mini(roundi(PICTURE_SIZE * scale_x), image_size.x - crop_pos.x),
+		mini(roundi(PICTURE_SIZE * scale_y), image_size.y - crop_pos.y)
+	)
 	
-	var from := camera_3d.project_ray_origin(top_left)
-	var to := from + camera_3d.project_ray_normal(top_left) * 10.0
+	var cropped := image.get_region(Rect2i(crop_pos, crop_size))
+	cropped.resize(PICTURE_SIZE, PICTURE_SIZE, Image.INTERPOLATE_LANCZOS)
 	
-	var thing = load("uid://2bmcispewdwv").instantiate()
-	self.add_child(thing)
-	thing.global_position = to
-	print(to)
+	var texture := ImageTexture.create_from_image(cropped)
+	
+	globals.player.picture.texture = texture
+	
+	#var from := camera_3d.project_ray_origin(top_left)
+	#var to := from + camera_3d.project_ray_normal(top_left) * 10.0
+	#
+	#var thing = load("uid://2bmcispewdwv").instantiate()
+	#self.add_child(thing)
+	#thing.global_position = to
+	#print(to)
 
 	#var clicked := Input.is_action_just_pressed("left_click")
 	#
@@ -69,7 +86,7 @@ func take_picture() -> ImageTexture:
 	#if result:
 		#result.collider
 		
-	return ImageTexture.create_from_image(image)
+	return texture
 
 func return_camera(delta: float) -> void:
 	camera_3d.global_position = globals.camera.global_position
