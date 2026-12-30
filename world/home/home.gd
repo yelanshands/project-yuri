@@ -10,16 +10,17 @@ var current_task = {
 	"num" : 0,
 	"task" : "",
 	"description" : "",
-	"rewards" : {},
-	"distance" : 0
+	"rewards" : null,
+	"distance" : null
 }
 
 func _ready() -> void:
+	update_task_ui()
+	
 	#Dialogic.start("intro")
 	#await Dialogic.timeline_ended
 	
 	Tasks.start_task(1, self)
-	pass
 
 func _process(_delta: float) -> void:
 	if current_task["distance"] != null:
@@ -28,7 +29,7 @@ func _process(_delta: float) -> void:
 	Tasks.check_completion(current_task["num"], self)
 	
 func update_task_ui() -> void:
-	title_label.text = "Task: " + current_task["task"]
+	title_label.text = ("Task: " + current_task["task"]) if not current_task["task"].is_empty() else ""
 	description_label.text = current_task["description"]
 	
 	if current_task["distance"] != null:

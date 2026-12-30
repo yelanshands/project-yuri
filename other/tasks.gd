@@ -48,7 +48,7 @@ func start_task(task_num: int, scene: Node) -> void:
 	scene.update_task_ui()
 	
 func update_distance(task_num: int, scene: Node) -> int:
-	return get_nearest_task_location(task_num, scene).length()
+	return roundi(player.global_position.distance_squared_to(get_nearest_task_location(task_num, scene)) / 20.0)
 
 func get_nearest_task_location(task_num: int, scene: Node) -> Vector3:
 	var locations
@@ -68,7 +68,9 @@ func get_nearest_task_location(task_num: int, scene: Node) -> Vector3:
 		if location is Vector3:
 			pos = location
 		elif scene.get_node(location).is_node_ready():
-			pos = scene.get_node(location).global_position
+			var node = scene.get_node_or_null(location)
+			if node and node.is_node_ready():
+				pos = node.global_position
 		else:
 			pos = Vector3.ZERO
 			
@@ -97,14 +99,15 @@ func check_completion(task_num: int, scene: Node) -> bool:
 		completed = false
 	
 	if completed:
-		for reward in task["rewards"]:
-			player.update_inventory(reward, task["rewards"][reward])
+		if "rewards" in task:
+			for reward in task["rewards"]:
+				player.update_inventory(reward, task["rewards"][reward])
 			
 		for task_marker in scene.get_node("TaskMarkers").get_children():
 			task_marker.queue_free()
 			
 		if task_num > 0:
-			if task_num < main_tasks.size() - 1:
+			if task_num < main_tasks.size():
 				start_task(task_num + 1, scene)
 			else:
 				start_task(0, scene)

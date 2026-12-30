@@ -95,7 +95,9 @@ material = SubResource("StandardMaterial3D_niml6")
 
 [node name="CameraNode" type="Node" parent="." unique_id=179993380]
 
-[node name="Camera3D" type="Camera3D" parent="CameraNode" unique_id=740076836]
+[node name="SpringArm" type="SpringArm3D" parent="CameraNode" unique_id=731277404]
 
-[node name="RayCast3D" type="RayCast3D" parent="CameraNode/Camera3D" unique_id=1142955547]
+[node name="Camera3D" type="Camera3D" parent="CameraNode/SpringArm" unique_id=740076836]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraNode/SpringArm/Camera3D" unique_id=1142955547]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

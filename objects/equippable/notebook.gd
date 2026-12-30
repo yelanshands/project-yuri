@@ -38,39 +38,25 @@ var opened: bool = false
 var page: int = 0
 
 func _physics_process(delta: float) -> void:
-	if globals.player.equipped_other == name and Input.is_action_just_pressed("right_click"):
-		opened = not opened
-		if not opened:
-			page = 0
-		if opened:
-			camera_3d.global_position = globals.camera.global_position
-			camera_3d.global_rotation = globals.camera.global_rotation
-			camera_3d.fov = globals.camera.fov
-			camera_3d.top_level = false
-			globals.camera.current = false
-			camera_3d.current = true
-		else:
-			camera_3d.top_level = true
-
-	if not opened or globals.player.equipped_other != name:
-		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
-		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
-
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
-		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
-		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-
-		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
-			camera_3d.global_position = globals.camera.global_position
-			camera_3d.global_rotation = globals.camera.global_rotation
-			camera_3d.fov = globals.camera.fov
-			globals.camera.current = true
-			camera_3d.current = false
+	if globals.player.equipped_other == name:
+		if Input.is_action_just_pressed("right_click"):
+			opened = not opened
+			if opened:
+				camera_3d.global_position = globals.camera.global_position
+				camera_3d.global_rotation = globals.camera.global_rotation
+				camera_3d.fov = globals.camera.fov
+				camera_3d.top_level = false
+				globals.camera.current = false
+				camera_3d.current = true
+			else:
+        page = 0
+				camera_3d.top_level = true
 	elif opened:
+		opened = false
+	
+  if opened:
 		if globals.player.equipped_other == name:
-			if Input.is_action_just_pressed("left_click"): # or swap for your own left-click action
+			if Input.is_action_just_pressed("left_click"):
 				var mouse_x: float = get_viewport().get_mouse_position().x
 				var screen_mid: float = get_viewport().get_visible_rect().size.x / 2.0
 				if mouse_x > screen_mid:
@@ -90,7 +76,23 @@ func _physics_process(delta: float) -> void:
 		camera_3d.global_rotation.x = globals.lerpcap(camera_3d.global_rotation.x, OPEN_CAMERA_ROT, CAMERA_SPEED * delta)
 		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+	elif not opened or globals.player.equipped_other != name:
+		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
+		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+		pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
 
+		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
+		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
+		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+
+		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
+			camera_3d.global_position = globals.camera.global_position
+			camera_3d.global_rotation = globals.camera.global_rotation
+			camera_3d.fov = globals.camera.fov
+			if camera_3d.current:
+				globals.camera.current = true
+				camera_3d.current = false
 	for num in range(page_labels.size()):
 		var label: Label3D = page_labels[num]
 		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
