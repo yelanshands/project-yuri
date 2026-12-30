@@ -5,6 +5,9 @@ extends Pickuppable
 @onready var pivot_paper_3: Node3D = $PivotPaper3
 @onready var pivot_cover: Node3D = $PivotCover
 
+@onready var page_pivots: Array[Node3D] = [pivot_paper_1, pivot_paper_2, pivot_paper_3]
+@onready var page_labels: Array[Label3D] = [$PivotPaper1/PageText1, $PivotPaper2/PageText2, $PivotPaper3/PageText3]
+
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var inspect_node: Node3D = $InspectNode
 
@@ -24,10 +27,13 @@ const OPEN_CAMERA_ROT: float = deg_to_rad(-90.0)
 const DEFAULT_CAMERA_ROT: float = deg_to_rad(-40.0)
 
 var opened: bool = false
+var page: int = 0
 
 func _physics_process(delta: float) -> void:
 	if globals.player.equipped_other == name and Input.is_action_just_pressed("right_click"):
 		opened = not opened
+		if not opened:
+			page = 0
 		if opened:
 			camera_3d.global_position = globals.camera.global_position
 			camera_3d.global_rotation = globals.camera.global_rotation
@@ -37,16 +43,17 @@ func _physics_process(delta: float) -> void:
 			camera_3d.current = true
 		else:
 			camera_3d.top_level = true
-	
-	if not opened or globals.player.equipped_other != name: 
+
+	if not opened or globals.player.equipped_other != name:
 		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
 		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_OPENING_SPEED, true)
-		
+		pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
+
 		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
 		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-		
+
 		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
 			camera_3d.global_position = globals.camera.global_position
 			camera_3d.global_rotation = globals.camera.global_rotation
@@ -54,11 +61,30 @@ func _physics_process(delta: float) -> void:
 			globals.camera.current = true
 			camera_3d.current = false
 	elif opened:
-		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, OPEN_ANGLE, PAPER_1_OPENING_SPEED, true)
-		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, OPEN_ANGLE, PAPER_2_OPENING_SPEED, true)
+		if globals.player.equipped_other == name:
+			if Input.is_action_just_pressed("ui_right"):
+				page = clamp(page + 1, 0, page_pivots.size())
+			elif Input.is_action_just_pressed("ui_left"):
+				page = clamp(page - 1, 0, page_pivots.size())
+
+		for i in range(page_pivots.size()):
+			var target: float = CLOSE_ANGLE
+			if i < page:
+				target = OPEN_ANGLE
+			page_pivots[i].rotation.z = globals.lerpcap(page_pivots[i].rotation.z, target, PAPER_1_OPENING_SPEED, true)
+
 		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, OPEN_ANGLE, COVER_OPENING_SPEED, true)
-		
+
 		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, inspect_node.global_position, CAMERA_SPEED * delta)
 		camera_3d.global_rotation.x = globals.lerpcap(camera_3d.global_rotation.x, OPEN_CAMERA_ROT, CAMERA_SPEED * delta)
-		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.mesh.global_rotation.y, CAMERA_SPEED * delta)
+		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+
+	for i in range(page_labels.size()):
+		var lbl: Label3D = page_labels[i]
+		var show: bool = opened and globals.player.equipped_other == name and (i == page or i == page - 1)
+		if show:
+			lbl.modulate.a = move_toward(lbl.modulate.a, 1.0, 18.0 * delta)
+		else:
+			lbl.modulate.a = move_toward(lbl.modulate.a, 0.0, 1.0 * delta)
+		lbl.visible = lbl.modulate.a > 0.02
