@@ -13,10 +13,16 @@ extends Pickuppable
 	pivot_paper_3
 ]
 @onready var page_labels: Array[Label3D] = [
-	$PivotPaper1/PageText1, 
-	$PivotPaper2/PageText2, 
-	$PivotPaper3/PageText3
+	$PivotPaper1/PageText2, 
+	$PivotPaper2/PageText4, 
+	$PivotPaper3/PageText6,
 ] 
+
+@onready var page_labels_right: Array[Label3D] = [
+	$PivotPaper1/PageText1,
+	$PivotPaper2/PageText3,  
+	$PivotPaper3/PageText5, 
+]
 
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var inspect_node: Node3D = $InspectNode
@@ -114,9 +120,38 @@ func _physics_process(delta: float) -> void:
 				else:
 					entry_text += "\n" + attribute + ": " +str(value)
 			label.text = entry_text
+
 		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
 		if show:
 			label.modulate.a = move_toward(label.modulate.a, 1.0, 18.0 * delta)
 		else:
 			label.modulate.a = move_toward(label.modulate.a, 0.0, 1.0 * delta)
 		label.visible = label.modulate.a > 0.02
+
+	for right_num in range(page_labels_right.size()):
+		var right_label: Label3D = page_labels_right[right_num]
+		var entry_index: int = right_num + 1
+		if entry_index < NotebookEntries.enemies_list.size():
+			var entry_name: String = NotebookEntries.enemies_list[entry_index]
+			var entry_text: String = entry_name
+			var enemy: Dictionary = NotebookEntries.enemies[entry_name]
+			for attribute in enemy:
+				var value = enemy[attribute]
+				if value is Array:
+					entry_text += "\n" + attribute + ": "
+					for item in value:
+						entry_text += "\n > " + item
+				elif value is Dictionary:
+					entry_text += "\n" + attribute + ": "
+					for item in value:
+						entry_text += "\n > " + item + " x" + str(value[item])
+				else:
+					entry_text += "\n" + attribute + ": " + str(value)
+			right_label.text = entry_text
+
+		var show_right: bool = opened and globals.player.equipped_other == name and right_num == page
+		if show_right:
+			right_label.modulate.a = move_toward(right_label.modulate.a, 1.0, 18.0 * delta)
+		else:
+			right_label.modulate.a = move_toward(right_label.modulate.a, 0.0, 1.0 * delta)
+		right_label.visible = right_label.modulate.a > 0.02
