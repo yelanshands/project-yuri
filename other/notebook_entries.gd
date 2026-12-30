@@ -14,7 +14,7 @@ var enemies: Dictionary = {
 			},
 		"Locations" : ["Enemy"]
 	},
-		"poop" : { 
+	"Poop" : { 
 		"Description" : "Tall, big, strong",
 		"Height" : "6'7",
 		"Health" : 100,
@@ -27,7 +27,46 @@ var enemies: Dictionary = {
 			},
 		"Locations" : ["Enemy"]
 	},
-		"bloop" : { 
+	"Bloop" : { 
+		"Description" : "Tall, big, strong",
+		"Height" : "6'7",
+		"Health" : 100,
+		"Strength" : 200,
+		"Speed" : 130,
+		"Attacks" : ["Claw", "Stomp", "Screech"],
+		"Rewards" : {
+			"Consumable" : 1,
+			"Weapon" : 1
+			},
+		"Locations" : ["Enemy"]
+	},
+	"Pooks" : { 
+		"Description" : "Tall, big, strong",
+		"Height" : "6'7",
+		"Health" : 100,
+		"Strength" : 200,
+		"Speed" : 130,
+		"Attacks" : ["Claw", "Stomp", "Screech"],
+		"Rewards" : {
+			"Consumable" : 1,
+			"Weapon" : 1
+			},
+		"Locations" : ["Enemy"]
+	},
+	"Slime" : { 
+		"Description" : "Tall, big, strong",
+		"Height" : "6'7",
+		"Health" : 100,
+		"Strength" : 200,
+		"Speed" : 130,
+		"Attacks" : ["Claw", "Stomp", "Screech"],
+		"Rewards" : {
+			"Consumable" : 1,
+			"Weapon" : 1
+			},
+		"Locations" : ["Enemy"]
+	},
+	"Big Werewolf" : { 
 		"Description" : "Tall, big, strong",
 		"Height" : "6'7",
 		"Health" : 100,
@@ -42,8 +81,8 @@ var enemies: Dictionary = {
 	}
 }
 
-var enemies_list: Array[String] = [
-	"Enemy",
-	"poop",
-	"bloop"
-]
+var enemies_list: Array[String] = []
+
+func _ready() -> void:
+	for enemy in enemies:
+		enemies_list.append(enemy)
