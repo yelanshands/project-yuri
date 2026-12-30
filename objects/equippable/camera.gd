@@ -1,10 +1,11 @@
 extends Pickuppable
 
-@onready var camera_3d: Camera3D = $CameraNode/SpringArm/Camera3D
+@onready var camera_3d: Camera3D = $CameraNode/Camera3D
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
-const ZOOM_FOV: float = 120.0
+const ZOOM_FOV: float = 30.0
+const PICTURE_SIZE: int = 460
 
 var mouse_pos: Vector2
 var target_rot: Vector3
@@ -20,10 +21,10 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("right_click"):
 			mouse_pos = get_viewport().get_mouse_position()
 			var from := globals.camera.project_ray_origin(mouse_pos)
-			var target_pos = from + globals.camera.project_ray_normal(mouse_pos) * 10.0
+			var target_pos = from + globals.camera.project_ray_normal(mouse_pos) * 1.0
 			target_rot = globals.camera.global_transform.looking_at(target_pos).basis.get_euler()
 			
-			camera_3d.global_position = globals.camera.global_position + globals.camera.project_ray_normal(mouse_pos) * 10.0
+			camera_3d.global_position = globals.camera.global_position + globals.camera.project_ray_normal(mouse_pos) * 1.0
 			camera_3d.global_rotation = globals.camera.global_rotation
 			camera_3d.fov = globals.camera.fov
 			globals.camera.current = false
@@ -31,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		
 		if Input.is_action_pressed("right_click") and target_rot:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-			camera_3d.global_position = globals.camera.global_position + globals.camera.project_ray_normal(mouse_pos) * 10.0
+			camera_3d.global_position = globals.camera.global_position + globals.camera.project_ray_normal(mouse_pos) * 1.0
 			camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, target_rot, CAMERA_SPEED * delta)
 			camera_3d.fov = globals.lerpcap(camera_3d.fov, ZOOM_FOV, CAMERA_SPEED * delta)
 			
@@ -46,12 +47,28 @@ func take_picture() -> ImageTexture:
 	var image: Image = get_viewport().get_texture().get_image()
 	
 	var screen_size := image.get_size()
-	var side := mini(screen_size.x, screen_size.y)
-	var top_left := Vector2i((screen_size.x - side) / 2, (screen_size.y - side) / 2)
+	var top_left := Vector2i((screen_size.x - PICTURE_SIZE) / 2, (screen_size.y - PICTURE_SIZE) / 2)
 	
-	image = image.get_region(Rect2i(top_left, Vector2i(side, side)))
+	image = image.get_region(Rect2i(top_left, Vector2i(PICTURE_SIZE, PICTURE_SIZE)))
 	globals.player.picture.texture = ImageTexture.create_from_image(image)
 	
+	var from := camera_3d.project_ray_origin(top_left)
+	var to := from + camera_3d.project_ray_normal(top_left) * 10.0
+	
+	var thing = load("uid://2bmcispewdwv").instantiate()
+	self.add_child(thing)
+	thing.global_position = to
+	print(to)
+
+	#var clicked := Input.is_action_just_pressed("left_click")
+	#
+	#var space_state := get_world_3d().direct_space_state
+	#var query := PhysicsRayQueryParameters3D.create(from, to)
+	#var result := space_state.intersect_ray(query)
+#
+	#if result:
+		#result.collider
+		
 	return ImageTexture.create_from_image(image)
 
 func return_camera(delta: float) -> void:
@@ -65,5 +82,4 @@ func return_camera(delta: float) -> void:
 		if camera_3d.current:
 			globals.camera.current = true
 			camera_3d.current = false
-
 	

@@ -32,6 +32,12 @@ bottom_radius = 0.0
 height = 0.5
 radial_segments = 4
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_ikmfe"]
+top_radius = 13.4
+bottom_radius = 0.0
+height = 50.0
+radial_segments = 4
+
 [node name="Player" type="CharacterBody3D" unique_id=1848509812 groups=["player", "targetable"]]
 collision_layer = 2
 collision_mask = 13
@@ -158,7 +164,6 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Picture" unique_id=1450468362]
-custom_maximum_size = Vector2(300, 300)
 layout_mode = 2
 texture = ExtResource("2_abrql")
 
@@ -171,6 +176,11 @@ script = ExtResource("5_fkugw")
 [node name="Mesh" type="MeshInstance3D" parent="TaskPointer" unique_id=1750070163]
 transform = Transform3D(0.70710677, 3.090862e-08, 0.70710677, 0.70710677, -3.090862e-08, -0.70710677, 0, 1, -4.371139e-08, 0, 0, -1.6)
 mesh = SubResource("CylinderMesh_niml6")
+
+[node name="FOVMesh" type="MeshInstance3D" parent="." unique_id=855126549]
+transform = Transform3D(0.70710677, -3.090862e-08, 0.70710677, -0.70710677, -3.090862e-08, 0.70710677, 0, -1, -4.371139e-08, 0, 0, -25)
+visible = false
+mesh = SubResource("CylinderMesh_ikmfe")
 
 [connection signal="timeout" from="CanvasLayer/HUD/VBox/StaminaBar/Regen" to="." method="_on_stamina_regen_timer"]
 [connection signal="timeout" from="StabFreeze" to="." method="_on_stab_freeze_timer"]

@@ -13,8 +13,8 @@ func _ready() -> void:
 	Dialogic.Text.speaker_updated.connect(update_speaker)
 
 func update_speaker(character: DialogicCharacter) -> void:
-	for char in Dialogic.Portraits.get_joined_characters():
-		Dialogic.Portraits.change_character_z_index(char, 0)
+	for chara in Dialogic.Portraits.get_joined_characters():
+		Dialogic.Portraits.change_character_z_index(chara, 0)
 		
 	if character != null and Dialogic.Portraits.is_character_joined(character):
 		Dialogic.Portraits.change_character_z_index(character, 1)
