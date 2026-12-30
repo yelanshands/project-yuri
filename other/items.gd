@@ -34,6 +34,14 @@ var items: Dictionary = {
 		"type" : "Other", 
 		"scene" : preload("uid://dqnhvafkjbb5p"), 
 		"equip" : equip
+	},
+		"Tracker" : {
+		"icon" : preload("res://icon.svg"), 
+		"description" : "This is a consumable.", 
+		"flavor" : "\"Yada Yada...\"", 
+		"type" : "Other", 
+		"scene" : preload("uid://dqnhvafkjbb5p"), 
+		"equip" : equip
 	}
 }
 
