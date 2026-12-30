@@ -5,8 +5,16 @@ extends Pickuppable
 @onready var pivot_paper_3: Node3D = $PivotPaper3
 @onready var pivot_cover: Node3D = $PivotCover
 
-@onready var page_pivots: Array[Node3D] = [pivot_paper_1, pivot_paper_2, pivot_paper_3]
-@onready var page_labels: Array[Label3D] = [$PivotPaper1/PageText1, $PivotPaper2/PageText2, $PivotPaper3/PageText3]
+@onready var page_pivots: Array[Node3D] = [
+	pivot_paper_1, 
+	pivot_paper_2, 
+	pivot_paper_3
+]
+@onready var page_labels: Array[Label3D] = [
+	$PivotPaper1/PageText1, 
+	$PivotPaper2/PageText2, 
+	$PivotPaper3/PageText3
+]
 
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var inspect_node: Node3D = $InspectNode
@@ -67,11 +75,11 @@ func _physics_process(delta: float) -> void:
 			elif Input.is_action_just_pressed("ui_left"):
 				page = clamp(page - 1, 0, page_pivots.size())
 
-		for i in range(page_pivots.size()):
+		for num in range(page_pivots.size()):
 			var target: float = CLOSE_ANGLE
-			if i < page:
+			if num < page:
 				target = OPEN_ANGLE
-			page_pivots[i].rotation.z = globals.lerpcap(page_pivots[i].rotation.z, target, PAPER_1_OPENING_SPEED, true)
+			page_pivots[num].rotation.z = globals.lerpcap(page_pivots[num].rotation.z, target, PAPER_1_OPENING_SPEED, true)
 
 		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, OPEN_ANGLE, COVER_OPENING_SPEED, true)
 
@@ -80,11 +88,11 @@ func _physics_process(delta: float) -> void:
 		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
 
-	for i in range(page_labels.size()):
-		var lbl: Label3D = page_labels[i]
-		var show: bool = opened and globals.player.equipped_other == name and (i == page or i == page - 1)
+	for num in range(page_labels.size()):
+		var label: Label3D = page_labels[num]
+		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
 		if show:
-			lbl.modulate.a = move_toward(lbl.modulate.a, 1.0, 18.0 * delta)
+			label.modulate.a = move_toward(label.modulate.a, 1.0, 18.0 * delta)
 		else:
-			lbl.modulate.a = move_toward(lbl.modulate.a, 0.0, 1.0 * delta)
-		lbl.visible = lbl.modulate.a > 0.02
+			label.modulate.a = move_toward(label.modulate.a, 0.0, 1.0 * delta)
+		label.visible = label.modulate.a > 0.02
