@@ -103,8 +103,8 @@ func _physics_process(delta: float) -> void:
 			for attribute in enemy:
 				entry_text += "\n" + attribute + ": " + str(enemy[attribute])
 			label.text = entry_text
-		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
-		if show:
+		var shown: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
+		if shown:
 			label.modulate.a = move_toward(label.modulate.a, 1.0, 18.0 * delta)
 		else:
 			label.modulate.a = move_toward(label.modulate.a, 0.0, 1.0 * delta)

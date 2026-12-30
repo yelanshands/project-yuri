@@ -103,8 +103,8 @@ func check_completion(task_num: int, scene: Node) -> bool:
 			for reward in task["rewards"]:
 				player.update_inventory(reward, task["rewards"][reward])
 			
-		for task_marker in scene.get_node("TaskMarkers").get_children():
-			task_marker.queue_free()
+		for node in scene.get_node("TaskMarkers").get_children():
+			node.queue_free()
 			
 		if task_num > 0:
 			if task_num < main_tasks.size():
