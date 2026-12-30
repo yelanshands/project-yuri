@@ -48,12 +48,15 @@ func _process(delta: float) -> void:
 				get_viewport().set_input_as_handled()
 				big_node.interact(player)
 			else:
-				player.attack()
+				if globals.player.equipped_other != "Notebook" or (globals.player.equipped_other == "Notebook" and not globals.player.other_attachment.get_node("Notebook").opened):
+					player.attack()
+					
 		elif big_node is Pickuppable and not big_node.highlighted and not big_node.equipped:
 			big_node.update_highlight(result.collider, true)
 			hovered_item = big_node
 	elif clicked:
-		player.attack()
+		if globals.player.equipped_other != "Notebook" or (globals.player.equipped_other == "Notebook" and not globals.player.other_attachment.get_node("Notebook").opened):
+			player.attack()
 	elif hovered_item != null:
 		hovered_item.update_highlight(hovered_item, false)
 		hovered_item = null

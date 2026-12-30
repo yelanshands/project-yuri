@@ -70,10 +70,13 @@ func _physics_process(delta: float) -> void:
 			camera_3d.current = false
 	elif opened:
 		if globals.player.equipped_other == name:
-			if Input.is_action_just_pressed("ui_right"):
-				page = clamp(page + 1, 0, page_pivots.size())
-			elif Input.is_action_just_pressed("ui_left"):
-				page = clamp(page - 1, 0, page_pivots.size())
+			if Input.is_action_just_pressed("left_click"): # or swap for your own left-click action
+				var mouse_x: float = get_viewport().get_mouse_position().x
+				var screen_mid: float = get_viewport().get_visible_rect().size.x / 2.0
+				if mouse_x > screen_mid:
+					page = clamp(page + 1, 0, page_pivots.size())
+				else:
+					page = clamp(page - 1, 0, page_pivots.size())
 
 		for num in range(page_pivots.size()):
 			var target: float = CLOSE_ANGLE
