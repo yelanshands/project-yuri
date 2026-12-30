@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://csunrgpdwe07g"]
 
 [ext_resource type="Script" uid="uid://tscp1uk8kt0a" path="res://objects/equippable/tracker.gd" id="1_yjbve"]
+[ext_resource type="Texture2D" uid="uid://5qhxlwvjvrqj" path="res://assets/texture/rubber grip texture real.png" id="2_trgk5"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
 
@@ -14,9 +15,19 @@
 
 [sub_resource type="PrismMesh" id="PrismMesh_vsn2i"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_i40pk"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_8okij"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lictq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vsn2i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pp22j"]
+albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+albedo_texture = ExtResource("2_trgk5")
+roughness = 0.7
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("2_trgk5")
 
 [node name="Tracker" type="RigidBody3D" unique_id=562260621]
 collision_layer = 8
@@ -78,11 +89,16 @@ visible = false
 operation = 2
 mesh = SubResource("PrismMesh_vsn2i")
 
-[node name="CSGMesh3D11" type="CSGMesh3D" parent="CSGMesh3D" unique_id=392536525]
-transform = Transform3D(0.9843671, 0, 0.022015892, 0, 1.24, 0, -0.1761268, 0, 0.12304575, -0.09578701, 0.10869367, -0.5606964)
-operation = 2
-mesh = SubResource("BoxMesh_i40pk")
-
 [node name="CSGMesh3D12" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1512740763]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -1.69189, 0, 0)
+transform = Transform3D(1.0299999, 0, 0, 0, 0.5599998, 0, 0, 0, 0.70999974, -0.0702419, 0, 0)
 mesh = SubResource("BoxMesh_8okij")
+
+[node name="CSGMesh3D11" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1762093056]
+transform = Transform3D(0.76, 0, 0, 0, 0.605, 0, 0, 0, 0.55, 0.76432925, 0, 0)
+operation = 2
+mesh = SubResource("BoxMesh_lictq")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="CSGMesh3D" unique_id=285784910]
+transform = Transform3D(0.83, 0, 0, 0, 1.0449998, 0, 0, 0, 0.23999998, 3.2759118, 2.1765215, -0.06676527)
+mesh = SubResource("BoxMesh_vsn2i")
+material = SubResource("StandardMaterial3D_pp22j")
