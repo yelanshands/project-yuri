@@ -49,12 +49,12 @@ func _physics_process(delta: float) -> void:
 				globals.camera.current = false
 				camera_3d.current = true
 			else:
-        page = 0
+				page = 0
 				camera_3d.top_level = true
 	elif opened:
 		opened = false
 	
-  if opened:
+	if opened:
 		if globals.player.equipped_other == name:
 			if Input.is_action_just_pressed("left_click"):
 				var mouse_x: float = get_viewport().get_mouse_position().x
