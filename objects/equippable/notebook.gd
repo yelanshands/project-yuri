@@ -98,10 +98,21 @@ func _physics_process(delta: float) -> void:
 	for num in range(page_labels.size()):
 		var label: Label3D = page_labels[num]
 		if num < NotebookEntries.enemies_list.size():
-			var entry_text: String = NotebookEntries.enemies_list[num]
-			var enemy = NotebookEntries.enemies[entry_text]
+			var entry_name: String = NotebookEntries.enemies_list[num]
+			var entry_text: String = entry_name
+			var enemy: Dictionary = NotebookEntries.enemies[entry_name]
 			for attribute in enemy:
-				entry_text += "\n" + attribute + ": " + str(enemy[attribute])
+				var value = enemy[attribute]
+				if value is Array:
+					entry_text += "\n" + attribute + ": " 
+					for item in value:
+						entry_text += "\n > " + item 
+				elif value is Dictionary:
+					entry_text += "\n" + attribute + ": " 
+					for item in value:
+						entry_text += "\n > " + item + " x" + str(value[item])
+				else:
+					entry_text += "\n" + attribute + ": " +str(value)
 			label.text = entry_text
 		var show: bool = opened and globals.player.equipped_other == name and (num == page or num == page - 1)
 		if show:
