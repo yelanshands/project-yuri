@@ -1,10 +1,11 @@
 extends Control
 
 @export var radar_range: float = 40.0
-@export var enemy_group: StringName = &"enemies"
 @export var clamp_to_edge: bool = true
 
+const enemy_group: StringName = &"enemy"
 
+var disabled_enemy_types: Dictionary = {}
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -13,6 +14,7 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
 	var center := rect.size * 0.5
 	var half_extents := rect.size * 0.46
+	
 	draw_rect(rect, Color(0.04, 0.10, 0.06, 1.0), true)
 	draw_rect(rect.grow(-2.0), Color(0.2, 0.9, 0.4, 0.7), false, 2.0)
 	draw_line(Vector2(center.x, 0.0), Vector2(center.x, size.y), Color(0.2, 0.9, 0.4, 0.2), 1.0)
@@ -24,7 +26,8 @@ func _draw() -> void:
 		return
 
 	var player_pos := globals.player.global_position
-	var facing_basis = globals.player.mesh.global_transform.basis
+	var facing_basis = globals.player.global_transform.basis
+	
 	var forward = -facing_basis.z
 	forward.y = 0.0
 	forward = forward.normalized()
@@ -32,11 +35,7 @@ func _draw() -> void:
 	right.y = 0.0
 	right = right.normalized()
 	
-	var candidates: Array = get_tree().get_nodes_in_group(&"targetable")
-
-
-	if candidates.is_empty() and enemy_group != &"targetable":
-		candidates = get_tree().get_nodes_in_group(enemy_group)
+	var candidates: Array = get_tree().get_nodes_in_group(enemy_group)
 	
 	var blips_to_draw: Array[Dictionary] = []
 	
@@ -45,30 +44,34 @@ func _draw() -> void:
 			continue
 		if "dead" in node and node.dead:
 			continue
+      
 		var enemy_type: String = node.enemy_type if ("enemy_type" in node) else ""
 		if not enemy_type.is_empty() and disabled_enemy_types.has(enemy_type):
 			continue
+      
 		var enemy := node as Node3D
 		var delta := enemy.global_position - player_pos
 		delta.y = 0.0
-		var norm := Vector2(delta.dot(right), -delta.dot(forward)) / radar_range
-		norm = norm.rotated(PI * 0.5)
+		var normal := Vector2(delta.dot(right), -delta.dot(forward)) / radar_range
+		normal = normal.rotated(PI * 0.5)
+		
 		if clamp_to_edge:
-			norm.x = clampf(norm.x, -1.0, 1.0)
-			norm.y = clampf(norm.y, -1.0, 1.0)
-		elif absf(norm.x) > 1.0 or absf(norm.y) > 1.0:
+			normal.x = clampf(normal.x, -1.0, 1.0)
+			normal.y = clampf(normal.y, -1.0, 1.0)
+		elif absf(normal.x) > 1.0 or absf(normal.y) > 1.0:
 			continue
 		
 		var blip_scale := minf(half_extents.x, half_extents.y)
-		var blip_pos := center + norm * blip_scale
+		var blip_pos := center + normal * blip_scale
 		var blip_color := _get_enemy_blip_color(enemy)
 		blips_to_draw.append({"pos": blip_pos, "color": blip_color})
 	
+	var mesh_rot = -globals.player.mesh.global_rotation.y + PI*0.5
 	var arrow_size := 14.0
-	var arrow_rot := PI * 0.5
-	var tip := center + Vector2(0.0, -arrow_size).rotated(arrow_rot)
-	var right_wing := center + Vector2(arrow_size * 0.75, arrow_size * 0.85).rotated(arrow_rot)
-	var left_wing := center + Vector2(-arrow_size * 0.75, arrow_size * 0.85).rotated(arrow_rot)
+	var tip := center + Vector2(0.0, -arrow_size).rotated(mesh_rot)
+	var right_wing := center + Vector2(arrow_size * 0.75, arrow_size * 0.85).rotated(mesh_rot)
+	var left_wing := center + Vector2(-arrow_size * 0.75, arrow_size * 0.85).rotated(mesh_rot)
+	
 	draw_polygon(PackedVector2Array([tip, right_wing, left_wing]), PackedColorArray([Color.WHITE]))
 
 	for blip in blips_to_draw:
@@ -82,15 +85,10 @@ func _get_enemy_blip_color(node: Node3D) -> Color:
 	if enemy_type.is_empty():
 		return Color.RED
 	
-	var entries := get_node_or_null("/root/NotebookEntries")
-	if entries == null:
-		entries == get_node_or_null("/rool/NotebookEntries")
-	if entries == null or not entries.enemies.has(enemy_type):
+	if not NotebookEntries.enemies.has(enemy_type):
 		return Color.RED
 		
-	return entries.enemies[enemy_type].get("Tracker Color", Color.RED)
-
-var disabled_enemy_types: Dictionary = {}
+	return NotebookEntries.enemies[enemy_type].get("Tracker Color", Color.RED)
 
 func set_enemy_type_enabled(enemy_type: String, enabled: bool) -> void:
 	if enabled:
