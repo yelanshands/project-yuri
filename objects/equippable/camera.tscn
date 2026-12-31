@@ -98,6 +98,10 @@ material = SubResource("StandardMaterial3D_niml6")
 
 [node name="CameraNode" type="Node" parent="." unique_id=179993380]
 
+[node name="RayCast3D" type="RayCast3D" parent="CameraNode" unique_id=1963886411]
+
+[node name="RayCast3D2" type="RayCast3D" parent="CameraNode" unique_id=1117655665]
+
 [node name="Camera3D" type="Camera3D" parent="CameraNode" unique_id=740076836]
 
 [node name="Area3D" type="Area3D" parent="CameraNode/Camera3D" unique_id=518843677]
@@ -106,3 +110,9 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CameraNode/Camera3D/Area3D" unique_id=1603929427]
 transform = Transform3D(0.70710677, -3.090862e-08, 0.70710677, -0.70710677, -3.090862e-08, 0.70710677, 0, -1, -4.371139e-08, 0, 0, -25)
 shape = SubResource("ConcavePolygonShape3D_87le0")
+
+[node name="top_left" type="Node3D" parent="CameraNode/Camera3D/Area3D/CollisionShape3D" unique_id=328143885]
+transform = Transform3D(1, 0, 0, 0, 1, -1.0658141e-14, 0, 0, 1, -13.4, 25, 0)
+
+[node name="bot_right" type="Node3D" parent="CameraNode/Camera3D/Area3D/CollisionShape3D" unique_id=1260737134]
+transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 13.4, 25, 0)
