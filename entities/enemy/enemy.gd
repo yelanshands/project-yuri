@@ -61,8 +61,10 @@ var player_targeted: bool = false
 var last_velocity: Vector3
 
 var inventory_dict: Dictionary = {}
+var enemy_type: String 
 
 func _ready() -> void:
+	enemy_type = name.rstrip("0123456789")
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	last_player_position = player.global_position
 	player_ray_cast.target_position.z = -tracking_distance

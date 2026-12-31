@@ -12,7 +12,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.BLUE_VIOLET
 	},
 	"Poop" : { 
 		"Description" : "Tall, big, strong",
@@ -25,7 +26,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.BROWN
 	},
 	"Bloop" : { 
 		"Description" : "Tall, big, strong",
@@ -38,7 +40,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.BLUE
 	},
 	"Pooks" : { 
 		"Description" : "Tall, big, strong",
@@ -51,7 +54,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.YELLOW
 	},
 	"Slime" : { 
 		"Description" : "Tall, big, strong",
@@ -64,7 +68,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.GREEN_YELLOW
 	},
 	"Big Werewolf" : { 
 		"Description" : "Tall, big, strong",
@@ -77,7 +82,8 @@ var enemies: Dictionary = {
 			"Consumable" : 1,
 			"Weapon" : 1
 			},
-		"Locations" : ["Enemy"]
+		"Locations" : ["Enemy"],
+		"Tracker Color" : Color.SADDLE_BROWN
 	}
 }
 
