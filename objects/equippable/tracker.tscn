@@ -52,6 +52,16 @@ texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_x2p7s"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_rjpbw"]
+viewport_path = NodePath("FilterViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e8df8"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_rjpbw")
+
+[sub_resource type="QuadMesh" id="QuadMesh_rjpbw"]
+
 [node name="Tracker" type="RigidBody3D" unique_id=562260621]
 transform = Transform3D(-2.1855692e-08, -0.49999997, -0.86602545, 1, -4.371139e-08, 0, -3.7855173e-08, -0.86602545, 0.49999997, 0, 0, 0)
 collision_layer = 8
@@ -209,16 +219,52 @@ transform = Transform3D(5.3298956e-09, -5.457843e-08, 0.22499996, 0.185, 0, -6.4
 material_override = SubResource("StandardMaterial3D_rjpbw")
 mesh = SubResource("QuadMesh_x2p7s")
 
+[node name="FilterScreenMesh" type="MeshInstance3D" parent="." unique_id=627000419]
+transform = Transform3D(-3.9340255e-09, 1.3987643e-08, 0.165, 0, 0.16, -1.4424758e-08, -0.09, 0, -7.212379e-09, 0.07267333, -0.011990279, -0.21200645)
+material_override = SubResource("StandardMaterial3D_e8df8")
+mesh = SubResource("QuadMesh_rjpbw")
+
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=1373694794]
 disable_3d = true
 transparent_bg = true
 render_target_update_mode = 4
 
-[node name="RadarCanvas" type="Control" parent="RadarViewport" unique_id=1158981572]
-layout_mode = 3
+[node name="HBoxContainer" type="HBoxContainer" parent="RadarViewport" unique_id=1586945040]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="RadarCanvas" type="Control" parent="RadarViewport/HBoxContainer" unique_id=1158981572]
+layout_mode = 2
+size_flags_horizontal = 3
 script = ExtResource("3_rjpbw")
+
+[node name="FilterViewport" type="SubViewport" parent="." unique_id=1518362991]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(256, 512)
+render_target_update_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="FilterViewport" unique_id=666475459]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.004361274, 0.01948952, 0.00509138, 1)
+
+[node name="FilterPanel" type="VBoxContainer" parent="FilterViewport" unique_id=865483321]
+custom_minimum_size = Vector2(160, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slime" type="CheckBox" parent="FilterViewport/FilterPanel" unique_id=1640745594]
+layout_mode = 2
+theme_override_font_sizes/font_size = 55
+button_pressed = true
+text = "Slime"
