@@ -44,6 +44,8 @@ func _physics_process(delta: float) -> void:
 func _is_equipped() -> bool:
 	return globals.player != null and globals.player.equipped_other == name
 
+var _was_over_filter: bool = false
+
 func _input(event: InputEvent) -> void:
 	if not camera_looping:
 		if not zoomed or not _is_equipped():
@@ -84,6 +86,15 @@ func _input(event: InputEvent) -> void:
 		viewport_click_event.global_position = viewport_click_event.position
 		filter_viewport.push_input(viewport_click_event)
 
+func _clear_filter_hover() -> void:
+	filter_viewport.gui_release_focus()
+	if not _was_over_filter:
+		return
+	_was_over_filter = false
+	var exit_event := InputEventMouseMotion.new()
+	exit_event.position = Vector2(-1, -1)
+	exit_event.global_position = exit_event.position
+	filter_viewport.push_input(exit_event)
 
 func return_camera(delta: float) -> bool:
 	camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
