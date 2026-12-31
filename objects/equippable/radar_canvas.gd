@@ -5,6 +5,8 @@ extends Control
 
 const enemy_group: StringName = &"enemy"
 
+var disabled_enemy_types: Dictionary = {}
+
 func _process(_delta: float) -> void:
 	queue_redraw()
 	
@@ -83,3 +85,10 @@ func _get_enemy_blip_color(node: Node3D) -> Color:
 		return Color.RED
 		
 	return NotebookEntries.enemies[enemy_type].get("Tracker Color", Color.RED)
+
+func set_enemy_type_enabled(enemy_type: String, enabled: bool) -> void:
+	if enabled:
+		disabled_enemy_types.erase(enemy_type)
+	else:
+		disabled_enemy_types[enemy_type] = true
+	queue_redraw()
