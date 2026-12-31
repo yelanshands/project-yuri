@@ -79,6 +79,7 @@ func take_picture() -> ImageTexture:
 	var space_state := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.new()
 	query.from = from
+	query.collision_mask = 1 << 2
 	
 	var detected_bodies := []
 	
@@ -86,10 +87,15 @@ func take_picture() -> ImageTexture:
 		for y in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
 			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
 			var result := space_state.intersect_ray(query)
-			if result and result.collider and result.collider not in detected_bodies:
-				detected_bodies.append(result.collider)
+			if result:
+				var collided = result.collider.name.rstrip("0123456789")
+				if collided not in detected_bodies and collided in NotebookEntries.enemies_list:
+					detected_bodies.append(collided)
 	
-	print(detected_bodies)
+	if not detected_bodies.is_empty():
+		globals.player.pictures.append([texture, detected_bodies])
+	
+	print(globals.player.pictures)
 	
 	return texture
 
