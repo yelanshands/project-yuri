@@ -12,8 +12,14 @@ const CAMERA_SPEED: float = 7.0
 const CAMERA_THRESHOLD: float = 0.01
 
 var zoomed: bool = false
+var _was_equipped: bool = false
+var _was_over_filter: bool = false
 
 func _physics_process(delta: float) -> void:
+	var equipped := _is_equipped()
+	if equipped != _was_equipped:
+		_was_equipped = equipped
+		_set_held_physics_disabled(equipped)
 	if _is_equipped():
 		if Input.is_action_just_pressed("right_click"):
 			zoomed = not zoomed
@@ -47,7 +53,6 @@ func _physics_process(delta: float) -> void:
 func _is_equipped() -> bool:
 	return globals.player != null and globals.player.equipped_other == name
 
-var _was_over_filter: bool = false
 
 func _input(event: InputEvent) -> void:
 	if not zoomed or not _is_equipped():
@@ -68,6 +73,7 @@ func _input(event: InputEvent) -> void:
 	var ray_query := PhysicsRayQueryParameters3D.create(ray_start, ray_start + ray_direction * 10.0)
 	ray_query.collide_with_areas = false
 	ray_query.collide_with_bodies = true
+	ray_query.collision_mask = 1 << 9 
 	
 	var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
 	if ray_hit.is_empty() or ray_hit.collider != filter_body:
@@ -101,6 +107,9 @@ func _input(event: InputEvent) -> void:
 
 func _clear_filter_hover() -> void:
 	filter_viewport.gui_release_focus()
+	var panel := filter_viewport.get_node_or_null("FilterPanel")
+	if panel != null and panel.has_method("clear_hover"):
+		panel.clear_hover()
 	if not _was_over_filter:
 		return
 	_was_over_filter = false
@@ -108,10 +117,12 @@ func _clear_filter_hover() -> void:
 	exit_event.position = Vector2(-1, -1)
 	exit_event.global_position = exit_event.position
 	filter_viewport.push_input(exit_event)
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
-		#var radar := $RadarViewport/HBoxContainer/RadarCanvas
-		#var next_enabled := not slime_check_box.button_pressed
-		#slime_check_box.set_pressed_no_signal(next_enabled)
-		#radar.set_enemy_type_enabled("Slime", next_enabled)
-		#print("slime enabled:", next_enabled)
+
+func _set_held_physics_disabled(disabled: bool) -> void:
+	for child in get_children():
+		if child is CollisionShape3D:
+			child.disabled = disabled
+	
+	freeze = disabled
+	sleeping = disabled
+		
