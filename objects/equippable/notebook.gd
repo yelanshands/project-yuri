@@ -37,6 +37,15 @@ const DEFAULT_CAMERA_ROT: float = deg_to_rad(-40.0)
 	$PivotPaper3/PageText6
 ] 
 
+@onready var page_images: Array[Sprite3D] = [
+	$PivotPaper1/PageText1/PageImage1,
+	$PivotPaper1/PageText2/PageImage2, 
+	$PivotPaper2/PageText3/PageImage3, 
+	$PivotPaper2/PageText4/PageImage4, 
+	$PivotPaper3/PageText5/PageImage5, 
+	$PivotPaper3/PageText6/PageImage6
+] 
+
 var opened: bool = false
 var page: int = 0
 
@@ -52,7 +61,7 @@ func _physics_process(delta: float) -> void:
 				camera_3d.top_level = false
 				globals.camera.current = false
 				camera_3d.current = true
-				page_labels[0].text = generate_page_text(0)
+				generate_page_text(0)
 			else:
 				camera_3d.top_level = true
 	elif opened:
@@ -69,12 +78,12 @@ func _physics_process(delta: float) -> void:
 					page = clamp(page - 1, 0, page_pivots.size())
 					
 				if page == 0:
-					page_labels[page].text = generate_page_text(page)
+					generate_page_text(page)
 				if page == page_pivots.size():
-					page_labels[page * 2 - 1].text = generate_page_text(page * 2 - 1)
+					generate_page_text(page * 2 - 1)
 				else:
-					page_labels[page * 2 - 1].text = generate_page_text(page * 2 - 1)
-					page_labels[page * 2].text = generate_page_text(page * 2)
+					generate_page_text(page * 2 - 1)
+					generate_page_text(page * 2)
 					
 		for num in range(page_pivots.size()):
 			var target: float = CLOSE_ANGLE
@@ -124,15 +133,20 @@ func _physics_process(delta: float) -> void:
 			elif right_node.visible:
 				right_node.modulate.a = move_toward(right_node.modulate.a, 0.0, 1.0 * delta)
 
-func generate_page_text(num: int) -> String:
+func generate_page_text(num: int) -> void:
 	if num >= NotebookEntries.enemies_list.size():
-		return ""
+		page_labels[num].text = ""
+		return
 		
 	var entry_name: String = NotebookEntries.enemies_list[num]
 	var entry_text: String = entry_name
 	var enemy: Dictionary = NotebookEntries.enemies[entry_name]
 	for attribute in enemy:
+		if attribute == "Tracker Color":
+			continue
+			
 		var value = enemy[attribute]
+			
 		if value is Array:
 			entry_text += "\n" + attribute + ": " 
 			for item in value:
@@ -143,4 +157,6 @@ func generate_page_text(num: int) -> String:
 				entry_text += "\n > " + item + " x" + str(value[item])
 		else:
 			entry_text += "\n" + attribute + ": " +str(value)
-	return entry_text
+			
+	page_labels[num].text = entry_text
+	page_images[num].texture = globals.player.pictures[entry_name]

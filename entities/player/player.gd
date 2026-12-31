@@ -82,7 +82,7 @@ var weapon_thrusting: bool = false
 var enemies_hit: Array = []
 
 var inventory_dict: Dictionary = {}
-var pictures: Array = []
+var pictures: Dictionary = {}
 
 var equipped_weapon: String = ""
 var equipped_armor: String = ""
@@ -101,8 +101,12 @@ func _exit_tree() -> void:
 		Tasks.player = null
 
 func _ready() -> void:
+	for enemy in NotebookEntries.enemies_list:
+		pictures[enemy] = null
+	
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	stab_freeze.wait_time = WEAPON_STAB_FREEZE_DURATION
+	
 	if not equipped_weapon.is_empty() and weapon_attachment.get_child_count() < 1:
 		globals.equip(self, equipped_weapon)
 	refresh_inventory()

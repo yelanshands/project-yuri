@@ -5,13 +5,12 @@ extends Pickuppable
 @onready var top_left_node: Node3D = area_3d.get_node("CollisionShape3D/top_left")
 @onready var bot_right_node: Node3D = area_3d.get_node("CollisionShape3D/bot_right")
 
-const enemy_group: StringName = &"enemy"
-
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
 const ZOOM_FOV: float = 30.0
 const PICTURE_SIZE: int = 460
 const CAMERA_RANGE: float = 50.0
+const NOTEBOOK_PICTURE_SCALE: float = 0.5
 
 var mouse_pos: Vector2
 var target_rot: Vector3
@@ -70,36 +69,37 @@ func take_picture() -> ImageTexture:
 	)
 	
 	var cropped := image.get_region(Rect2i(crop_pos, crop_size))
-	cropped.resize(PICTURE_SIZE, PICTURE_SIZE, Image.INTERPOLATE_LANCZOS)
+	cropped.resize(PICTURE_SIZE * NOTEBOOK_PICTURE_SCALE, PICTURE_SIZE * NOTEBOOK_PICTURE_SCALE, Image.INTERPOLATE_LANCZOS)
 	
 	var texture := ImageTexture.create_from_image(cropped)
 	
-	globals.player.picture.texture = texture
+	#globals.player.picture.texture = texture
 	
-	var from := camera_3d.global_position
-
 	var space_state := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.new()
+	
+	var from := camera_3d.global_position
 	query.from = from
 	query.collision_mask = 1 << 2
 	
-	var detected_bodies := []
+	var detected_enemies := []
 	
 	for x in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
 		for y in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
 			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
 			var result := space_state.intersect_ray(query)
 			if result:
-				if result.collider.is_in_group(enemy_group):
+				if "enemy_type" in result.collider:
 					var collided = result.collider.enemy_type
-					if collided not in detected_bodies and collided in NotebookEntries.enemies_list:
-						detected_bodies.append(collided)
+					if collided not in detected_enemies and collided in NotebookEntries.enemies_list:
+						detected_enemies.append(collided)
 	
-	if not detected_bodies.is_empty():
-		globals.player.pictures.append([texture, detected_bodies])
-	
-	print(globals.player.pictures)
-	
+	if not detected_enemies.is_empty():
+		for detected_enemy in detected_enemies:
+			for enemy in globals.player.pictures:
+				if detected_enemy == enemy:
+					globals.player.pictures[enemy] = texture
+
 	return texture
 
 func return_camera(delta: float) -> void:

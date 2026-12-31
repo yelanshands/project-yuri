@@ -26,14 +26,33 @@ albedo_texture = SubResource("NoiseTexture2D_8okij")
 material = SubResource("StandardMaterial3D_otj2k")
 size = Vector3(0.2, 0.003, 0.3)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d46na"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k15s7"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
 [sub_resource type="BoxMesh" id="BoxMesh_otj2k"]
 size = Vector3(0.19, 0.002, 0.3)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xph2n"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0f7oe"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ca8x"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_odyto"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.s3tc.ctex"
 
 [sub_resource type="TorusMesh" id="TorusMesh_d46na"]
 inner_radius = 0.013
 outer_radius = 0.023
 
 [node name="Notebook" type="RigidBody3D" unique_id=725467495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20827296, 0, -0.06399889)
 collision_layer = 8
 collision_mask = 15
 script = ExtResource("1_otj2k")
@@ -72,6 +91,12 @@ vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
 
+[node name="PageImage1" type="Sprite3D" parent="PivotPaper1/PageText1" unique_id=52410644]
+transform = Transform3D(1, 0, 3.1320432e-15, 0, 1, 0, -3.973384e-15, 0, 1, 0.27508086, -0.54796076, 0.0015237313)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_d46na")
+
 [node name="PageText2" type="Label3D" parent="PivotPaper1" unique_id=1197039431]
 transform = Transform3D(-1, -3.821596e-15, 8.742791e-08, -8.742791e-08, 4.371139e-08, -1, 0, -1, -4.371139e-08, 0.4678374, -0.011364662, -0.33414215)
 pixel_size = 0.001
@@ -85,6 +110,12 @@ horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
+
+[node name="PageImage2" type="Sprite3D" parent="PivotPaper1/PageText2" unique_id=467233411]
+transform = Transform3D(1, 0.00014260942, -0.00014260941, -0.00014260941, 1, 1.2466472e-11, 0.00014260941, 2.0324968e-08, 1, 0.3049633, -0.55962694, -0.011178161)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_k15s7")
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper1" unique_id=500128710]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, 0.0035993678, 0)
@@ -108,6 +139,12 @@ vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
 
+[node name="PageImage3" type="Sprite3D" parent="PivotPaper2/PageText3" unique_id=1216502869]
+transform = Transform3D(1, 0, 3.1320432e-15, 0, 1, 0, -3.973384e-15, 0, 1, 0.2749223, -0.5559608, 0.001771942)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_xph2n")
+
 [node name="PageText4" type="Label3D" parent="PivotPaper2" unique_id=1817756708]
 transform = Transform3D(-1, -3.821596e-15, 8.742791e-08, -8.742791e-08, 4.371139e-08, -1, 0, -1, -4.371139e-08, 0.4678362, -0.0029707714, -0.33414215)
 pixel_size = 0.001
@@ -121,6 +158,12 @@ horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
+
+[node name="PageImage4" type="Sprite3D" parent="PivotPaper2/PageText4" unique_id=768065280]
+transform = Transform3D(1, 0.00014260942, -0.00014260941, -0.00014260941, 1, 1.2466472e-11, 0.00014260941, 2.0324968e-08, 1, 0.30496156, -0.55962694, 0.000704688)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_0f7oe")
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper2" unique_id=1887979665]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, -8.869283e-07, 0)
@@ -144,6 +187,12 @@ vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
 
+[node name="PageImage5" type="Sprite3D" parent="PivotPaper3/PageText5" unique_id=1884140297]
+transform = Transform3D(1, 0, 3.1320432e-15, 0, 1, -7.1054274e-15, -3.9742515e-15, 7.1054274e-15, 1, 0.2660295, -0.5509621, 0.0023890226)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_5ca8x")
+
 [node name="PageText6" type="Label3D" parent="PivotPaper3" unique_id=1980033909]
 transform = Transform3D(-1, 8.742278e-08, 0, 0, -4.371139e-08, -1, -8.742278e-08, -1, 4.371139e-08, 0.46800178, -0.007592068, -0.334)
 pixel_size = 0.001
@@ -157,6 +206,12 @@ horizontal_alignment = 0
 vertical_alignment = 0
 autowrap_mode = 2
 width = 400.0
+
+[node name="PageImage6" type="Sprite3D" parent="PivotPaper3/PageText6" unique_id=561047119]
+transform = Transform3D(1, 0.00014269685, -0.00014269684, -0.00014269682, 1, 8.744772e-08, 0.00014269684, -6.708534e-08, 1, 0.30512673, -0.55948484, -0.0013798042)
+pixel_size = 0.001
+double_sided = false
+texture = SubResource("CompressedTexture2D_odyto")
 
 [node name="Paper" type="MeshInstance3D" parent="PivotPaper3" unique_id=474349268]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.251, -0.0036043157, 0)
