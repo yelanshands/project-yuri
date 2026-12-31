@@ -222,10 +222,6 @@ transform = Transform3D(-0.00024782371, -1.7114077e-25, -0.05999948, -5.245319e-
 mesh = SubResource("PrismMesh_i40pk")
 material = SubResource("StandardMaterial3D_8okij")
 
-[node name="Collision2" type="CollisionShape3D" parent="." unique_id=2102251414]
-transform = Transform3D(0.145, 0, 0, 0, 0.305, 0, 0, 0, 0.59, 0, 0, 0)
-shape = SubResource("ConcavePolygonShape3D_trgk5")
-
 [node name="ScreenMesh2" type="MeshInstance3D" parent="." unique_id=578613811]
 transform = Transform3D(5.3298956e-09, -5.457843e-08, 0.22499996, 0.185, 0, -6.4823027e-09, -7.450581e-09, 0.335, 3.665717e-08, 0.073, -0.001, -0.003)
 material_override = SubResource("StandardMaterial3D_rjpbw")

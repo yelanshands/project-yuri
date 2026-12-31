@@ -12,15 +12,14 @@ const CAMERA_SPEED: float = 7.0
 const CAMERA_THRESHOLD: float = 0.01
 
 var zoomed: bool = false
-var _was_equipped: bool = false
-var _was_over_filter: bool = false
+var was_equipped: bool = false
+var was_over_filter: bool = false
 
 func _physics_process(delta: float) -> void:
-	var equipped := _is_equipped()
-	if equipped != _was_equipped:
-		_was_equipped = equipped
-		_set_held_physics_disabled(equipped)
-	if _is_equipped():
+	var equipped := is_equipped()
+	if equipped != was_equipped:
+		was_equipped = equipped
+	if is_equipped():
 		if Input.is_action_just_pressed("right_click"):
 			zoomed = not zoomed
 			if zoomed:
@@ -50,13 +49,13 @@ func _physics_process(delta: float) -> void:
 			globals.camera.current = true
 			camera_3d.current = false
 		
-func _is_equipped() -> bool:
+func is_equipped() -> bool:
 	return globals.player != null and globals.player.equipped_other == name
 
 
 func _input(event: InputEvent) -> void:
-	if not zoomed or not _is_equipped():
-		_clear_filter_hover()
+	if not zoomed or not is_equipped():
+		clear_filter_hover()
 		return
 	if not (event is InputEventMouseButton or event is InputEventMouseMotion):
 		return
@@ -77,7 +76,7 @@ func _input(event: InputEvent) -> void:
 	
 	var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
 	if ray_hit.is_empty() or ray_hit.collider != filter_body:
-		_clear_filter_hover()
+		clear_filter_hover()
 		return
 	
 	var hit_on_mesh_local: Vector3 = filter_mesh.to_local(ray_hit.position)
@@ -88,7 +87,7 @@ func _input(event: InputEvent) -> void:
 	var percent_x := (hit_on_mesh_local.x / mesh_dimensions.x) + 0.5
 	var percent_y := 0.5 - (hit_on_mesh_local.y / mesh_dimensions.y)
 	if percent_x < 0.0 or percent_x > 1.0 or percent_y < 0.0 or percent_y > 1.0:
-		_clear_filter_hover()
+		clear_filter_hover()
 		return
 	
 	var viewport_event := event.duplicate() as InputEventMouse
@@ -102,27 +101,21 @@ func _input(event: InputEvent) -> void:
 	viewport_event.global_position = viewport_event.position
 	if viewport_event is InputEventMouseButton:
 		viewport_event.canceled = false
-	_was_over_filter = true
+	was_over_filter = true
 	filter_viewport.push_input(viewport_event)
 
-func _clear_filter_hover() -> void:
+func clear_filter_hover() -> void:
 	filter_viewport.gui_release_focus()
 	var panel := filter_viewport.get_node_or_null("FilterPanel")
 	if panel != null and panel.has_method("clear_hover"):
 		panel.clear_hover()
-	if not _was_over_filter:
+	if not was_over_filter:
 		return
-	_was_over_filter = false
+	was_over_filter = false
 	var exit_event := InputEventMouseMotion.new()
 	exit_event.position = Vector2(-1, -1)
 	exit_event.global_position = exit_event.position
 	filter_viewport.push_input(exit_event)
 
-func _set_held_physics_disabled(disabled: bool) -> void:
-	for child in get_children():
-		if child is CollisionShape3D:
-			child.disabled = disabled
-	
-	freeze = disabled
-	sleeping = disabled
+
 		
