@@ -2,6 +2,11 @@ extends Pickuppable
 
 @onready var camera_3d: Camera3D = $Camera3D
 @onready var inspect_node: Node3D = $InspectNode
+@onready var slime_check_box: CheckBox = $FilterViewport/FilterPanel/Slime
+
+@onready var filter_viewport: SubViewport = $FilterViewport
+@onready var filter_mesh: MeshInstance3D = $FilterScreenMesh
+@onready var filter_body: StaticBody3D = $FilterScreenMesh/FilterClickBody
 
 const CAMERA_SPEED: float = 7.0
 const CAMERA_THRESHOLD: float = 0.01
@@ -41,3 +46,51 @@ func _physics_process(delta: float) -> void:
 		
 func _is_equipped() -> bool:
 	return globals.player != null and globals.player.equipped_other == name
+
+func _input(event: InputEvent) -> void:
+	if not zoomed or not _is_equipped():
+		return
+	if not (event is InputEventMouseButton):
+		return
+	
+	var active_camera := camera_3d if camera_3d.current else get_viewport().get_camera_3d()
+	if active_camera == null:
+		return
+	
+	var ray_start := active_camera.project_ray_origin(event.position)
+	var ray_direction := active_camera.project_ray_normal(event.position)
+	var ray_query := PhysicsRayQueryParameters3D.create(ray_start, ray_start + ray_direction * 10.0)
+	ray_query.collide_with_areas = false
+	ray_query.collide_with_bodies = true
+	
+	var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
+	if ray_hit.is_empty() or ray_hit.collider != filter_body:
+		return
+	
+	var hit_on_mesh_local: Vector3 = filter_mesh.to_local(ray_hit.position)
+	var mesh_dimensions := Vector2(1.0, 1.0)
+	if filter_mesh.mesh is QuadMesh:
+		mesh_dimensions = (filter_mesh.mesh as QuadMesh).size
+	
+	var percent_x := (hit_on_mesh_local.x / mesh_dimensions.x) + 0.5
+	var percent_y := 0.5 - (hit_on_mesh_local.y / mesh_dimensions.y)
+	if percent_x < 0.0 or percent_x > 1.0 or percent_y < 0.0 or percent_y > 1.0:
+		return
+	
+	var viewport_click_event := event.duplicate() as InputEventMouseButton
+	viewport_click_event.position = Vector2(
+		percent_x * filter_viewport.size.x,
+		percent_y * filter_viewport.size.y
+	)
+	
+	viewport_click_event.global_position = viewport_click_event.position
+	filter_viewport.push_input(viewport_click_event)
+
+
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F:
+		#var radar := $RadarViewport/HBoxContainer/RadarCanvas
+		#var next_enabled := not slime_check_box.button_pressed
+		#slime_check_box.set_pressed_no_signal(next_enabled)
+		#radar.set_enemy_type_enabled("Slime", next_enabled)
+		#print("slime enabled:", next_enabled)
