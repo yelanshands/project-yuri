@@ -56,7 +56,8 @@ func use_item(item: String, target: Node) -> bool:
 				for itm in target.inventory_list.get_children():
 					if itm.name == current_equipment:
 						itm.update_equip_button(false)
-						unequip(target, item)
+						unequip(target, current_equipment)
+						break
 				target.inventory_dict[current_equipment][1] = false
 		else:
 			unequip(target, item)
@@ -85,16 +86,19 @@ func equip(target: Node, item: String) -> void:
 	var type = items[item]["type"] if "type" in items[item] else null
 	var item_node = items[item]["scene"].instantiate()
 	
+	var attachment_node
+	if type == "Weapon":
+		attachment_node = target.get_node("Mesh/WeaponAttachment")
+	elif type == "Armor":
+		pass
+	elif type == "Other":
+		attachment_node = target.get_node("Mesh/OtherAttachment")
+		
 	item_node.freeze = true
 	item_node.get_node("Collision").disabled = true
 	item_node.equipped = true
 		
-	if type == "Weapon":
-		target.get_node("Mesh/WeaponAttachment").add_child(item_node)
-	elif type == "Armor":
-		pass
-	elif type == "Other":
-		target.get_node("Mesh/OtherAttachment").add_child(item_node)
+	attachment_node.add_child(item_node)
 	
 func unequip(target: Node, item: String) -> void:
 	var type = items[item]["type"] if "type" in items[item] else null
@@ -107,5 +111,13 @@ func unequip(target: Node, item: String) -> void:
 	elif type == "Other":
 		item_node = target.get_node("Mesh/OtherAttachment").get_child(0)
 		
+	item_node.reparent(get_tree().root)
+	
+	item_node.visible = false
 	item_node.equipped = false
+	
+	if item_node.has_method("return_camera_loop"):
+		item_node.return_camera_loop()
+		await item_node.camera_loop_finished
+	
 	item_node.queue_free()
