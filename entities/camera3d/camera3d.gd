@@ -48,14 +48,14 @@ func _process(delta: float) -> void:
 				get_viewport().set_input_as_handled()
 				big_node.interact(player)
 			else:
-				if globals.camera.current:
+				if globals.camera.is_current():
 					player.attack()
 					
 		elif big_node is Pickuppable and not big_node.highlighted and not big_node.equipped:
 			big_node.update_highlight(result.collider, true)
 			hovered_item = big_node
 	elif clicked:
-		if globals.camera.current:
+		if globals.camera.is_current():
 			player.attack()
 	elif hovered_item != null:
 		hovered_item.update_highlight(hovered_item, false)

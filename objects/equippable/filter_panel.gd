@@ -48,7 +48,7 @@ func _ready() -> void:
 		add_child(box)
 		
 		box.mouse_entered.connect(_on_box_mouse_entered.bind(box))
-		box.mouse_exited.connect(_on_box_mouse_exited.bind(box))
+		#box.mouse_exited.connect(_on_box_mouse_exited.bind(box))
 	
 
 func _on_enemy_toggled(pressed: bool, enemy_type: String) -> void:
