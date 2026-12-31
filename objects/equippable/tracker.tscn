@@ -147,6 +147,7 @@ mesh = SubResource("BoxMesh_lictq")
 
 [node name="CSGMesh3D14" type="CSGMesh3D" parent="CSGMesh3D" unique_id=471731040]
 transform = Transform3D(0.235, 0, 0, 0, -0.585, 2.0384434e-08, 0, -8.833254e-08, -0.135, 0.408, -0.032, -0.372)
+visible = false
 mesh = SubResource("BoxMesh_vsn2i")
 material = SubResource("StandardMaterial3D_pp22j")
 
