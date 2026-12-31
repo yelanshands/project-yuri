@@ -1,11 +1,15 @@
 extends Pickuppable
 
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
+@onready var area_3d: Area3D = $CameraNode/Camera3D/Area3D
+@onready var top_left_node: Node3D = area_3d.get_node("CollisionShape3D/top_left")
+@onready var bot_right_node: Node3D = area_3d.get_node("CollisionShape3D/bot_right")
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
 const ZOOM_FOV: float = 30.0
 const PICTURE_SIZE: int = 460
+const CAMERA_RANGE: float = 50.0
 
 var mouse_pos: Vector2
 var target_rot: Vector3
@@ -49,6 +53,7 @@ func take_picture() -> ImageTexture:
 	
 	var screen_size := get_viewport().get_visible_rect().size
 	var top_left := Vector2((screen_size.x - PICTURE_SIZE) / 2.0, (screen_size.y - PICTURE_SIZE) / 2.0)
+	var bot_right := top_left + Vector2(PICTURE_SIZE, PICTURE_SIZE)
 	
 	var image_size := image.get_size()
 	var scale_x := float(image_size.x) / maxf(screen_size.x, 1.0)
@@ -69,23 +74,23 @@ func take_picture() -> ImageTexture:
 	
 	globals.player.picture.texture = texture
 	
-	#var from := camera_3d.project_ray_origin(top_left)
-	#var to := from + camera_3d.project_ray_normal(top_left) * 10.0
-	#
-	#var thing = load("uid://2bmcispewdwv").instantiate()
-	#self.add_child(thing)
-	#thing.global_position = to
-	#print(to)
+	var from := camera_3d.global_position
 
-	#var clicked := Input.is_action_just_pressed("left_click")
-	#
-	#var space_state := get_world_3d().direct_space_state
-	#var query := PhysicsRayQueryParameters3D.create(from, to)
-	#var result := space_state.intersect_ray(query)
-#
-	#if result:
-		#result.collider
-		
+	var space_state := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = from
+	
+	var detected_bodies := []
+	
+	for x in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
+		for y in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
+			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
+			var result := space_state.intersect_ray(query)
+			if result and result.collider and result.collider not in detected_bodies:
+				detected_bodies.append(result.collider)
+	
+	print(detected_bodies)
+	
 	return texture
 
 func return_camera(delta: float) -> void:
