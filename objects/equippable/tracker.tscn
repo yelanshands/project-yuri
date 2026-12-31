@@ -228,8 +228,6 @@ material_override = SubResource("StandardMaterial3D_e8df8")
 mesh = SubResource("QuadMesh_rjpbw")
 
 [node name="FilterClickBody" type="StaticBody3D" parent="FilterScreenMesh" unique_id=1851141680]
-collision_layer = 0
-collision_mask = 0
 
 [node name="Collision" type="CollisionShape3D" parent="FilterScreenMesh/FilterClickBody" unique_id=639609571]
 shape = SubResource("BoxShape3D_x2p7s")
