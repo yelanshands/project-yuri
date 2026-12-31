@@ -101,25 +101,38 @@ func return_camera(delta: float) -> bool:
 	camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
 	camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
 	if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
+		snap_return_camera()
+		return true
+		
+	return false
+		
+func snap_return_camera() -> void:
+	if is_inside_tree():
 		camera_3d.global_position = globals.camera.global_position
 		camera_3d.global_rotation = globals.camera.global_rotation
 		camera_3d.fov = globals.camera.fov
-		if camera_3d.current:
+		print(globals.camera.is_current(), " ", name)
+		if globals.camera.is_current():
 			globals.camera.current = true
 			camera_3d.current = false
-		return true
-	return false
+		camera_loop_finished.emit()
 		
 func return_camera_loop() -> void:
-	#if globals.camera.current:
-		#camera_loop_finished.emit()
-		#return
-		
+	var returned := false
+	camera_3d.top_level = true
+	
 	camera_looping = true
-	var returned: bool = false
 	while not returned:
 		await get_tree().physics_frame
 		var delta := get_physics_process_delta_time()
 		returned = return_camera(delta)
 	camera_looping = false
+	
 	camera_loop_finished.emit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if is_instance_valid(globals.camera):
+			globals.camera.current = true
+		snap_return_camera()
+		camera_loop_finished.emit()
