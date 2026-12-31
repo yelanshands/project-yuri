@@ -49,6 +49,9 @@ const DEFAULT_CAMERA_ROT: float = deg_to_rad(-40.0)
 var opened: bool = false
 var page: int = 0
 
+signal camera_loop_finished
+var camera_looping: bool = false
+
 func _physics_process(delta: float) -> void:
 	if globals.player.equipped_other == name:
 		if Input.is_action_just_pressed("right_click"):
@@ -99,22 +102,7 @@ func _physics_process(delta: float) -> void:
 		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
 	
 	elif not opened or globals.player.equipped_other != name:
-		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
-		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
-
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
-		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
-		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-
-		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
-			camera_3d.global_position = globals.camera.global_position
-			camera_3d.global_rotation = globals.camera.global_rotation
-			camera_3d.fov = globals.camera.fov
-			if camera_3d.current:
-				globals.camera.current = true
-				camera_3d.current = false
+		return_camera(delta)
 	
 	for label in range(page_pivots.size() + 1):
 		var left_node = page_labels[label * 2 - 1] if label * 2 - 1 >= 0 else null
@@ -160,3 +148,45 @@ func generate_page_text(num: int) -> void:
 			
 	page_labels[num].text = entry_text
 	page_images[num].texture = globals.player.pictures[entry_name]
+
+func return_camera(delta: float) -> bool:
+	pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
+	pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+	pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+	pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
+
+	camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
+	camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
+	camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+
+	if globals.is_equal_threshold(pivot_cover.rotation.z, CLOSE_ANGLE, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
+		snap_return_camera()
+		return true
+	
+	return false
+	
+func snap_return_camera() -> void:
+	if is_inside_tree():
+		camera_3d.global_position = globals.camera.global_position
+		camera_3d.global_rotation = globals.camera.global_rotation
+		camera_3d.fov = globals.camera.fov
+		if camera_3d.current:
+			globals.camera.current = true
+			camera_3d.current = false
+	
+func return_camera_loop() -> void:
+	camera_looping = true
+	var returned: bool = false
+	while not returned:
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		returned = return_camera(delta)
+	camera_looping = false
+	camera_loop_finished.emit()
+	
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if is_instance_valid(globals.camera):
+			globals.camera.current = true
+		snap_return_camera()
+		camera_loop_finished.emit()

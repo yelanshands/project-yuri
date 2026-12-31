@@ -15,6 +15,9 @@ const NOTEBOOK_PICTURE_SCALE: float = 0.5
 var mouse_pos: Vector2
 var target_rot: Vector3
 
+signal camera_loop_finished
+var camera_looping: bool = false
+
 func _physics_process(delta: float) -> void:
 	if globals.player.equipped_other == name:
 		if Input.is_action_just_released("right_click"):
@@ -102,15 +105,38 @@ func take_picture() -> ImageTexture:
 
 	return texture
 
-func return_camera(delta: float) -> void:
+func return_camera(delta: float) -> bool:
 	camera_3d.global_position = globals.camera.global_position
 	camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
 	camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
 	
 	if globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
+		snap_return_camera()
+		return true
+	
+	return false
+	
+func snap_return_camera() -> void:
+	if is_inside_tree():
 		camera_3d.global_rotation = globals.camera.global_rotation
 		camera_3d.fov = globals.camera.fov
 		if camera_3d.current:
 			globals.camera.current = true
 			camera_3d.current = false
 	
+func return_camera_loop() -> void:
+	camera_looping = true
+	var returned: bool = false
+	while not returned:
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		returned = return_camera(delta)
+	camera_looping = false
+	camera_loop_finished.emit()
+	
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if is_instance_valid(globals.camera):
+			globals.camera.current = true
+		snap_return_camera()
+		camera_loop_finished.emit()
