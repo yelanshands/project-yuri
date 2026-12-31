@@ -5,6 +5,8 @@ extends Pickuppable
 @onready var top_left_node: Node3D = area_3d.get_node("CollisionShape3D/top_left")
 @onready var bot_right_node: Node3D = area_3d.get_node("CollisionShape3D/bot_right")
 
+const enemy_group: StringName = &"enemy"
+
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
 const ZOOM_FOV: float = 30.0
@@ -88,9 +90,10 @@ func take_picture() -> ImageTexture:
 			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
 			var result := space_state.intersect_ray(query)
 			if result:
-				var collided = result.collider.name.rstrip("0123456789")
-				if collided not in detected_bodies and collided in NotebookEntries.enemies_list:
-					detected_bodies.append(collided)
+				if result.collider.is_in_group(enemy_group):
+					var collided = result.collider.enemy_type
+					if collided not in detected_bodies and collided in NotebookEntries.enemies_list:
+						detected_bodies.append(collided)
 	
 	if not detected_bodies.is_empty():
 		globals.player.pictures.append([texture, detected_bodies])
