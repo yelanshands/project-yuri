@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://tscp1uk8kt0a" path="res://objects/equippable/tracker.gd" id="1_yjbve"]
 [ext_resource type="Texture2D" uid="uid://5qhxlwvjvrqj" path="res://assets/texture/rubber grip texture real.png" id="2_trgk5"]
 [ext_resource type="Script" uid="uid://2r0g55m747bm" path="res://objects/equippable/radar_canvas.gd" id="3_rjpbw"]
+[ext_resource type="Script" uid="uid://cc7y6srjgmwwq" path="res://objects/equippable/filter_panel.gd" id="4_e8df8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
 
@@ -62,6 +63,8 @@ albedo_texture = SubResource("ViewportTexture_rjpbw")
 
 [sub_resource type="QuadMesh" id="QuadMesh_rjpbw"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2p7s"]
+
 [node name="Tracker" type="RigidBody3D" unique_id=562260621]
 transform = Transform3D(-2.1855692e-08, -0.49999997, -0.86602545, 1, -4.371139e-08, 0, -3.7855173e-08, -0.86602545, 0.49999997, 0, 0, 0)
 collision_layer = 8
@@ -75,7 +78,7 @@ transform = Transform3D(2.2351745e-08, -9.0399034e-08, 1, 2.682209e-07, 1, 9.297
 transform = Transform3D(-4.3711385e-08, 0, 1.0000001, 0, 1, 0, -0.99999994, 0, -4.3711392e-08, 0.5294729, -2.3143995e-08, -3.697165e-15)
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=720572157]
-transform = Transform3D(0.14499983, 0.0004855253, 2.7081616e-05, -0.00023082347, 0.3049996, 0, -6.655573e-06, -8.940697e-08, 0.59, 0, 0, 0)
+transform = Transform3D(0.14499983, 0.00048552532, 2.7081616e-05, -0.00023082348, 0.3049996, 0, -6.655573e-06, -8.940697e-08, 0.59, 0, 0, 0)
 mesh = SubResource("BoxMesh_x2p7s")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="CSGMesh3D" unique_id=500207880]
@@ -152,6 +155,7 @@ mesh = SubResource("BoxMesh_8okij")
 
 [node name="CSGMesh3D11" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1762093056]
 transform = Transform3D(0.76, 0, 0, 0, 0.605, 0, 0, 0, 0.55, 0.76432925, 0, 0)
+visible = false
 operation = 2
 mesh = SubResource("BoxMesh_lictq")
 
@@ -174,7 +178,7 @@ mesh = SubResource("BoxMesh_vsn2i")
 material = SubResource("StandardMaterial3D_pp22j")
 
 [node name="CSGMesh3D18" type="CSGMesh3D" parent="CSGMesh3D" unique_id=388248493]
-transform = Transform3D(-0.23499997, 8.833255e-08, 1.1802073e-08, -3.5484007e-08, -0.58499986, 2.0384427e-08, 2.0544354e-08, 8.833249e-08, 0.13499998, 0.408, -0.032425858, 0.37199992)
+transform = Transform3D(-0.23499997, 8.833255e-08, 1.1802073e-08, -3.5484007e-08, -0.58499986, 2.0384427e-08, 2.0544354e-08, 8.833249e-08, 0.13499998, 0.408, -0.004, 0.367)
 mesh = SubResource("BoxMesh_vsn2i")
 material = SubResource("StandardMaterial3D_pp22j")
 
@@ -215,7 +219,7 @@ transform = Transform3D(0.145, 0, 0, 0, 0.305, 0, 0, 0, 0.59, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_trgk5")
 
 [node name="ScreenMesh" type="MeshInstance3D" parent="." unique_id=1405958219]
-transform = Transform3D(5.3298956e-09, -5.457843e-08, 0.22499996, 0.185, 0, -6.4823027e-09, -7.450581e-09, 0.335, 3.665717e-08, 0.07274939, -3.179977e-09, -7.7773205e-16)
+transform = Transform3D(5.3298956e-09, -5.457843e-08, 0.22499996, 0.185, 0, -6.4823027e-09, -7.450581e-09, 0.335, 3.665717e-08, 0.073, -0.001, -0.003)
 material_override = SubResource("StandardMaterial3D_rjpbw")
 mesh = SubResource("QuadMesh_x2p7s")
 
@@ -223,6 +227,11 @@ mesh = SubResource("QuadMesh_x2p7s")
 transform = Transform3D(-3.9340255e-09, 1.3987643e-08, 0.165, 0, 0.16, -1.4424758e-08, -0.09, 0, -7.212379e-09, 0.07267333, -0.011990279, -0.21200645)
 material_override = SubResource("StandardMaterial3D_e8df8")
 mesh = SubResource("QuadMesh_rjpbw")
+
+[node name="FilterClickBody" type="StaticBody3D" parent="FilterScreenMesh" unique_id=1851141680]
+
+[node name="Collision" type="CollisionShape3D" parent="FilterScreenMesh/FilterClickBody" unique_id=639609571]
+shape = SubResource("BoxShape3D_x2p7s")
 
 [node name="RadarViewport" type="SubViewport" parent="." unique_id=1373694794]
 disable_3d = true
@@ -255,13 +264,15 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.004361274, 0.01948952, 0.00509138, 1)
 
-[node name="FilterPanel" type="VBoxContainer" parent="FilterViewport" unique_id=865483321]
+[node name="FilterPanel" type="VBoxContainer" parent="FilterViewport" unique_id=865483321 node_paths=PackedStringArray("radar_canvas")]
 custom_minimum_size = Vector2(160, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_e8df8")
+radar_canvas = NodePath("../../RadarViewport/HBoxContainer/RadarCanvas")
 
 [node name="Slime" type="CheckBox" parent="FilterViewport/FilterPanel" unique_id=1640745594]
 layout_mode = 2

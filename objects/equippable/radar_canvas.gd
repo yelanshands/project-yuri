@@ -45,6 +45,9 @@ func _draw() -> void:
 			continue
 		if "dead" in node and node.dead:
 			continue
+		var enemy_type: String = node.enemy_type if ("enemy_type" in node) else ""
+		if not enemy_type.is_empty() and disabled_enemy_types.has(enemy_type):
+			continue
 		var enemy := node as Node3D
 		var delta := enemy.global_position - player_pos
 		delta.y = 0.0
