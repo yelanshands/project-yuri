@@ -43,10 +43,16 @@ func _physics_process(delta: float) -> void:
 func _is_equipped() -> bool:
 	return globals.player != null and globals.player.equipped_other == name
 
+var _was_over_filter: bool = false
+
 func _input(event: InputEvent) -> void:
 	if not zoomed or not _is_equipped():
+		_clear_filter_hover()
 		return
-	if not (event is InputEventMouseButton):
+	if not (event is InputEventMouseButton or event is InputEventMouseMotion):
+		return
+	
+	if event is InputEventMouseMotion and event.relative == Vector2.ZERO:
 		return
 	
 	var active_camera := camera_3d if camera_3d.current else get_viewport().get_camera_3d()
@@ -61,6 +67,7 @@ func _input(event: InputEvent) -> void:
 	
 	var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
 	if ray_hit.is_empty() or ray_hit.collider != filter_body:
+		_clear_filter_hover()
 		return
 	
 	var hit_on_mesh_local: Vector3 = filter_mesh.to_local(ray_hit.position)
@@ -71,17 +78,32 @@ func _input(event: InputEvent) -> void:
 	var percent_x := (hit_on_mesh_local.x / mesh_dimensions.x) + 0.5
 	var percent_y := 0.5 - (hit_on_mesh_local.y / mesh_dimensions.y)
 	if percent_x < 0.0 or percent_x > 1.0 or percent_y < 0.0 or percent_y > 1.0:
+		_clear_filter_hover()
 		return
 	
-	var viewport_click_event := event.duplicate() as InputEventMouseButton
-	viewport_click_event.position = Vector2(
+	var viewport_event := event.duplicate() as InputEventMouse
+	if viewport_event == null:
+		return
+	viewport_event.position = Vector2(
 		percent_x * filter_viewport.size.x,
 		percent_y * filter_viewport.size.y
 	)
 	
-	viewport_click_event.global_position = viewport_click_event.position
-	filter_viewport.push_input(viewport_click_event)
+	viewport_event.global_position = viewport_event.position
+	if viewport_event is InputEventMouseButton:
+		viewport_event.canceled = false
+	_was_over_filter = true
+	filter_viewport.push_input(viewport_event)
 
+func _clear_filter_hover() -> void:
+	filter_viewport.gui_release_focus()
+	if not _was_over_filter:
+		return
+	_was_over_filter = false
+	var exit_event := InputEventMouseMotion.new()
+	exit_event.position = Vector2(-1, -1)
+	exit_event.global_position = exit_event.position
+	filter_viewport.push_input(exit_event)
 
 func return_camera(delta: float) -> bool:
 	camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
