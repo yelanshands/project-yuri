@@ -86,3 +86,12 @@ func _get_enemy_blip_color(node: Node3D) -> Color:
 		return Color.RED
 		
 	return entries.enemies[enemy_type].get("Tracker Color", Color.RED)
+
+var disabled_enemy_types: Dictionary = {}
+
+func set_enemy_type_enabled(enemy_type: String, enabled: bool) -> void:
+	if enabled:
+		disabled_enemy_types.erase(enemy_type)
+	else:
+		disabled_enemy_types[enemy_type] = true
+	queue_redraw()
