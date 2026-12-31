@@ -82,6 +82,7 @@ var weapon_thrusting: bool = false
 var enemies_hit: Array = []
 
 var inventory_dict: Dictionary = {}
+var pictures: Array = []
 
 var equipped_weapon: String = ""
 var equipped_armor: String = ""
