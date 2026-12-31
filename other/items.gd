@@ -94,6 +94,11 @@ func equip(target: Node, item: String) -> void:
 	elif type == "Other":
 		attachment_node = target.get_node("Mesh/OtherAttachment")
 		
+	if attachment_node.get_child_count() > 0:
+		var prev_node = attachment_node.get_child(0)
+		if prev_node.camera_looping:
+			await prev_node.camera_loop_finished
+		
 	item_node.freeze = true
 	item_node.get_node("Collision").disabled = true
 	item_node.equipped = true
@@ -110,14 +115,15 @@ func unequip(target: Node, item: String) -> void:
 		pass
 	elif type == "Other":
 		item_node = target.get_node("Mesh/OtherAttachment").get_child(0)
-		
-	item_node.reparent(get_tree().root)
 	
-	item_node.visible = false
+	#item_node.visible = false
 	item_node.equipped = false
 	
 	if item_node.has_method("return_camera_loop"):
 		item_node.return_camera_loop()
 		await item_node.camera_loop_finished
+		print(item_node.name)
 	
 	item_node.queue_free()
+
+# TO-DO: disable all equip buttons until camera_loop_finished
