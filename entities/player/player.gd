@@ -42,7 +42,7 @@ var sprint_boost: Vector3 = Vector3.ZERO
 var last_direction: Vector3 = Vector3.ZERO
 var sprint_hit: bool = false
 
-@export var MAX_HEALTH: int = 100
+@export var MAX_HEALTH: int = 9999999
 var health: int = MAX_HEALTH
 var dead: bool = false
 
