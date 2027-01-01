@@ -49,89 +49,78 @@ const DEFAULT_CAMERA_ROT: float = deg_to_rad(-40.0)
 var opened: bool = false
 var page: int = 0
 
+signal camera_loop_finished
+var camera_looping: bool = false
+
 func _physics_process(delta: float) -> void:
-	if globals.player.equipped_other == name:
-		if Input.is_action_just_pressed("right_click"):
-			opened = not opened
-			page = 0
-			if opened:
-				camera_3d.global_position = globals.camera.global_position
-				camera_3d.global_rotation = globals.camera.global_rotation
-				camera_3d.fov = globals.camera.fov
-				camera_3d.top_level = false
-				globals.camera.current = false
-				camera_3d.current = true
-				generate_page_text(0)
-			else:
-				camera_3d.top_level = true
-	elif opened:
-		opened = false
-	
-	if opened:
+	if not camera_looping:
 		if globals.player.equipped_other == name:
-			if Input.is_action_just_pressed("left_click"):
-				var mouse_x: float = get_viewport().get_mouse_position().x
-				var screen_mid: float = get_viewport().get_visible_rect().size.x / 2.0
-				if mouse_x > screen_mid:
-					page = clamp(page + 1, 0, page_pivots.size())
+			if Input.is_action_just_pressed("right_click"):
+				opened = not opened
+				page = 0
+				if opened:
+					camera_3d.global_position = globals.camera.global_position
+					camera_3d.global_rotation = globals.camera.global_rotation
+					camera_3d.fov = globals.camera.fov
+					camera_3d.top_level = false
+					globals.camera.current = false
+					camera_3d.current = true
+					generate_page_text(0)
 				else:
-					page = clamp(page - 1, 0, page_pivots.size())
-					
-				if page == 0:
-					generate_page_text(page)
-				if page == page_pivots.size():
-					generate_page_text(page * 2 - 1)
-				else:
-					generate_page_text(page * 2 - 1)
-					generate_page_text(page * 2)
-					
-		for num in range(page_pivots.size()):
-			var target: float = CLOSE_ANGLE
-			if num < page:
-				target = OPEN_ANGLE
-			page_pivots[num].rotation.z = globals.lerpcap(page_pivots[num].rotation.z, target, PAPER_1_OPENING_SPEED, true)
+					camera_3d.top_level = true
+		elif opened:
+			opened = false
 		
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, OPEN_ANGLE, COVER_OPENING_SPEED, true)
+		if opened:
+			if globals.player.equipped_other == name:
+				if Input.is_action_just_pressed("left_click"):
+					var mouse_x: float = get_viewport().get_mouse_position().x
+					var screen_mid: float = get_viewport().get_visible_rect().size.x / 2.0
+					if mouse_x > screen_mid:
+						page = clamp(page + 1, 0, page_pivots.size())
+					else:
+						page = clamp(page - 1, 0, page_pivots.size())
+						
+					if page == 0:
+						generate_page_text(page)
+					if page == page_pivots.size():
+						generate_page_text(page * 2 - 1)
+					else:
+						generate_page_text(page * 2 - 1)
+						generate_page_text(page * 2)
+						
+			for num in range(page_pivots.size()):
+				var target: float = CLOSE_ANGLE
+				if num < page:
+					target = OPEN_ANGLE
+				page_pivots[num].rotation.z = globals.lerpcap(page_pivots[num].rotation.z, target, PAPER_1_OPENING_SPEED, true)
+			
+			pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, OPEN_ANGLE, COVER_OPENING_SPEED, true)
 
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, inspect_node.global_position, CAMERA_SPEED * delta)
-		camera_3d.global_rotation.x = globals.lerpcap(camera_3d.global_rotation.x, OPEN_CAMERA_ROT, CAMERA_SPEED * delta)
-		camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
-		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-	
-	elif not opened or globals.player.equipped_other != name:
-		pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
-		pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
-		pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
+			camera_3d.global_position = globals.lerpcap(camera_3d.global_position, inspect_node.global_position, CAMERA_SPEED * delta)
+			camera_3d.global_rotation.x = globals.lerpcap(camera_3d.global_rotation.x, OPEN_CAMERA_ROT, CAMERA_SPEED * delta)
+			camera_3d.global_rotation.y = globals.lerpcap(camera_3d.global_rotation.y, globals.player.other_attachment.global_rotation.y, CAMERA_SPEED * delta)
+			camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+		
+		elif not opened or globals.player.equipped_other != name:
+			return_camera(delta)
+		
+		for label in range(page_pivots.size() + 1):
+			var left_node = page_labels[label * 2 - 1] if label * 2 - 1 >= 0 else null
+			var right_node = page_labels[label * 2] if label * 2 < page_labels.size() else null
 
-		camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
-		camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
-		camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
-
-		if globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
-			camera_3d.global_position = globals.camera.global_position
-			camera_3d.global_rotation = globals.camera.global_rotation
-			camera_3d.fov = globals.camera.fov
-			if camera_3d.current:
-				globals.camera.current = true
-				camera_3d.current = false
-	
-	for label in range(page_pivots.size() + 1):
-		var left_node = page_labels[label * 2 - 1] if label * 2 - 1 >= 0 else null
-		var right_node = page_labels[label * 2] if label * 2 < page_labels.size() else null
-
-		if left_node != null:
-			left_node.visible = left_node.modulate.a > 0.02
-			if label == page:
-				left_node.modulate.a = move_toward(left_node.modulate.a, 1.0, 18.0 * delta)
-			elif left_node.visible:
-				left_node.modulate.a = move_toward(left_node.modulate.a, 0.0, 1.0 * delta)
-		if right_node != null:
-			right_node.visible = right_node.modulate.a > 0.02
-			if label == page:
-				right_node.modulate.a = move_toward(right_node.modulate.a, 1.0, 18.0 * delta)
-			elif right_node.visible:
-				right_node.modulate.a = move_toward(right_node.modulate.a, 0.0, 1.0 * delta)
+			if left_node != null:
+				left_node.visible = left_node.modulate.a > 0.02
+				if label == page:
+					left_node.modulate.a = move_toward(left_node.modulate.a, 1.0, 18.0 * delta)
+				elif left_node.visible:
+					left_node.modulate.a = move_toward(left_node.modulate.a, 0.0, 1.0 * delta)
+			if right_node != null:
+				right_node.visible = right_node.modulate.a > 0.02
+				if label == page:
+					right_node.modulate.a = move_toward(right_node.modulate.a, 1.0, 18.0 * delta)
+				elif right_node.visible:
+					right_node.modulate.a = move_toward(right_node.modulate.a, 0.0, 1.0 * delta)
 
 func generate_page_text(num: int) -> void:
 	if num >= NotebookEntries.enemies_list.size():
@@ -160,3 +149,47 @@ func generate_page_text(num: int) -> void:
 			
 	page_labels[num].text = entry_text
 	page_images[num].texture = globals.player.pictures[entry_name]
+
+func return_camera(delta: float) -> bool:
+	pivot_paper_1.rotation.z = globals.lerpcap(pivot_paper_1.rotation.z, CLOSE_ANGLE, PAPER_1_CLOSING_SPEED, true)
+	pivot_paper_2.rotation.z = globals.lerpcap(pivot_paper_2.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+	pivot_paper_3.rotation.z = globals.lerpcap(pivot_paper_3.rotation.z, CLOSE_ANGLE, PAPER_2_CLOSING_SPEED, true)
+	pivot_cover.rotation.z = globals.lerpcap(pivot_cover.rotation.z, CLOSE_ANGLE, COVER_CLOSING_SPEED, true)
+
+	camera_3d.global_position = globals.lerpcap(camera_3d.global_position, globals.camera.global_position, CAMERA_SPEED * delta)
+	camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_SPEED * delta)
+	camera_3d.fov = globals.lerpcap(camera_3d.fov, globals.camera.fov, CAMERA_SPEED * delta)
+	
+	if globals.is_equal_threshold(pivot_cover.rotation.z, CLOSE_ANGLE, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_position, globals.camera.global_position, CAMERA_THRESHOLD) and globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
+		snap_return_camera()
+		return true
+		
+	return false
+		
+func snap_return_camera() -> void:
+	if is_inside_tree():
+		camera_3d.global_position = globals.camera.global_position
+		camera_3d.global_rotation = globals.camera.global_rotation
+		camera_3d.fov = globals.camera.fov
+		print(globals.camera.is_current(), " ", name)
+		if globals.camera.is_current():
+			globals.camera.current = true
+			camera_3d.current = false
+	
+func return_camera_loop() -> void:
+	var returned := false
+	camera_3d.top_level = true
+	
+	camera_looping = true
+	while not returned:
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		returned = return_camera(delta)
+	camera_looping = false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if is_instance_valid(globals.camera):
+			globals.camera.current = true
+		snap_return_camera()
+		camera_loop_finished.emit()
