@@ -63,7 +63,7 @@ func _draw() -> void:
 		
 		var blip_scale := minf(half_extents.x, half_extents.y)
 		var blip_pos := center + normal * blip_scale
-		var blip_color := _get_enemy_blip_color(enemy)
+		var blip_color := get_enemy_blip_color(enemy)
 		blips_to_draw.append({"pos": blip_pos, "color": blip_color})
 	
 	var mesh_rot = -globals.player.mesh.global_rotation.y + PI*0.5
@@ -77,7 +77,7 @@ func _draw() -> void:
 	for blip in blips_to_draw:
 		draw_circle(blip.pos, 5.0, blip.color)
 
-func _get_enemy_blip_color(node: Node3D) -> Color:
+func get_enemy_blip_color(node: Node3D) -> Color:
 	if not ("enemy_type" in node):
 		return Color.RED
 	
