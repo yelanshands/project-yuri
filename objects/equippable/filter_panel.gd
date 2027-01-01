@@ -32,10 +32,15 @@ func _ready() -> void:
 		box.add_theme_font_size_override("font_size", 44)
 		box.add_theme_constant_override("h_separation", 14)
 		
+		var entry = entries.enemies[enemy_type]
+		var hover_color: Color = HOVER_TEXT
+		if entry is Dictionary and entry.has("Tracker Color"):
+			hover_color = entry["Tracker Color"]
+
 		box.add_theme_color_override("font_color", NORMAL_TEXT)
 		box.add_theme_color_override("font_pressed_color", NORMAL_TEXT)
-		box.add_theme_color_override("font_hover_color", HOVER_TEXT)
-		box.add_theme_color_override("font_hover_pressed_color", HOVER_TEXT)
+		box.add_theme_color_override("font_hover_color", hover_color)
+		box.add_theme_color_override("font_hover_pressed_color", hover_color)
 		box.add_theme_color_override("font_focus_color", NORMAL_TEXT)
 		
 		for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
