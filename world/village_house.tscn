@@ -1,5 +1,26 @@
 [gd_scene format=3 uid="uid://b3o8hw0rcyqlr"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_i40pk"]
+
 [node name="VillageHouse" type="StaticBody3D" unique_id=895396793]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0034784079, 0)
 collision_mask = 0
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1986301889]
+transform = Transform3D(-1.9670126e-09, 0, -2.84, 0, 2.8400002, 0, 0.045000006, 0, -1.2414034e-07, -0.028045535, 0.5028076, -1.4092445)
+mesh = SubResource("BoxMesh_i40pk")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=1863673439]
+transform = Transform3D(-1.5954653e-08, 1.2588882e-07, -2.865, 0.365, -1.258888e-07, -1.2523311e-07, -1.5954658e-08, -2.88, -1.2523313e-07, -0.028045535, -0.9193437, -0.014024913)
+mesh = SubResource("BoxMesh_i40pk")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=719537328]
+transform = Transform3D(-1.9670126e-09, 0, -2.84, 0, 2.8400002, 0, 0.045000006, 0, -1.2414034e-07, -0.028, 0.503, 1.3818917)
+mesh = SubResource("BoxMesh_i40pk")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=1842750199]
+transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, -2.220446e-16, 0, 2.84, -1.4230664, 0.5028076, -0.013766885)
+mesh = SubResource("BoxMesh_i40pk")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=212797825]
+transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, -2.220446e-16, 0, 2.84, 1.3673148, 0.503, -0.014)
+mesh = SubResource("BoxMesh_i40pk")

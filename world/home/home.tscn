@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bfkinsjut7tq0" path="res://objects/equippable/camera.tscn" id="7_671yt"]
 [ext_resource type="PackedScene" uid="uid://dqnhvafkjbb5p" path="res://objects/equippable/notebook.tscn" id="8_0arga"]
 [ext_resource type="PackedScene" uid="uid://csunrgpdwe07g" path="res://objects/equippable/tracker.tscn" id="9_5c0om"]
+[ext_resource type="PackedScene" uid="uid://b3o8hw0rcyqlr" path="res://world/village_house.tscn" id="10_0u74j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d1oiv"]
 sky_top_color = Color(0.36781433, 0.43539724, 0.66551584, 1)
@@ -142,3 +143,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00015383959, 0.89320004, -1
 
 [node name="Tracker" parent="." unique_id=562260621 instance=ExtResource("9_5c0om")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 1, -2)
+
+[node name="VillageHouse" parent="." unique_id=895396793 instance=ExtResource("10_0u74j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -6)
