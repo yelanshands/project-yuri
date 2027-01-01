@@ -1,28 +1,55 @@
 [gd_scene format=3 uid="uid://b3o8hw0rcyqlr"]
 
-[ext_resource type="Texture2D" path="res://assets/texture/stacked_brick_wall_4k.blend/textures/stacked_brick_wall_diff_4k.jpg" id="1_gg54d"]
+[ext_resource type="Texture2D" uid="uid://v4sdax2bgkss" path="res://assets/texture/PaintedPlasternewK-JPG/PaintedPlaster011_1K-JPG_Color.jpg" id="1_q2fxy"]
+[ext_resource type="Texture2D" uid="uid://cgxj10o7dxvm" path="res://assets/texture/PaintedPlasternewK-JPG/PaintedPlaster011_1K-JPG_AmbientOcclusion.jpg" id="2_k74bl"]
 [ext_resource type="Texture2D" uid="uid://cv4pvslgku6ju" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Color.jpg" id="2_wfsjf"]
 [ext_resource type="Texture2D" uid="uid://bi60cpgpuv6am" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_AmbientOcclusion.jpg" id="3_40wp5"]
+[ext_resource type="Texture2D" uid="uid://di2qiut0hwck5" path="res://assets/texture/PaintedPlasternewK-JPG/PaintedPlaster011_1K-JPG_Displacement.jpg" id="3_b32bi"]
+[ext_resource type="Texture2D" uid="uid://vy8y5bixmr2g" path="res://assets/texture/PaintedPlasternewK-JPG/PaintedPlaster011_1K-JPG_NormalGL.jpg" id="4_3t75u"]
 [ext_resource type="Texture2D" uid="uid://8eo217h5m21w" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Displacement.jpg" id="4_4x34a"]
+[ext_resource type="Texture2D" uid="uid://cckc181t3vjlv" path="res://assets/texture/PaintedPlasternewK-JPG/PaintedPlaster011_1K-JPG_Roughness.jpg" id="5_cei76"]
 [ext_resource type="Texture2D" uid="uid://bh7ji60o1v5p5" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_NormalGL.jpg" id="5_lhw4l"]
 [ext_resource type="Texture2D" uid="uid://pw6d1g47rxk6" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Roughness.jpg" id="6_lec1c"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_i40pk"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_vsn2i"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q2fxy"]
+albedo_texture = ExtResource("1_q2fxy")
+roughness_texture = ExtResource("5_cei76")
+normal_enabled = true
+normal_texture = ExtResource("4_3t75u")
+ao_enabled = true
+ao_texture = ExtResource("2_k74bl")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_b32bi")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lec1c"]
+albedo_texture = ExtResource("1_q2fxy")
+roughness_texture = ExtResource("5_cei76")
+normal_enabled = true
+normal_texture = ExtResource("4_3t75u")
+rim_enabled = true
+rim_tint = 0.74
+ao_enabled = true
+ao_texture = ExtResource("2_k74bl")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_b32bi")
+uv1_scale = Vector3(3.015, 3.015, 3.015)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1hybi"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
-
 [sub_resource type="PrismMesh" id="PrismMesh_x2p7s"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lec1c"]
+load_path = "res://.godot/imported/stacked_brick_wall_diff_4k.jpg-63dccd8dc7cd2f835adb937e58254035.s3tc.ctex"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i40pk"]
 albedo_color = Color(0.4182538, 0.113380335, 0.03842167, 1)
-albedo_texture = ExtResource("1_gg54d")
+albedo_texture = SubResource("CompressedTexture2D_lec1c")
 heightmap_enabled = true
 heightmap_scale = -16.0
-heightmap_texture = ExtResource("1_gg54d")
+heightmap_texture = SubResource("CompressedTexture2D_lec1c")
 uv1_scale = Vector3(1.13, 1.13, 1.13)
 
 [sub_resource type="PrismMesh" id="PrismMesh_i40pk"]
@@ -49,65 +76,77 @@ uv1_scale = Vector3(1.145, 1.145, 1.145)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8okij"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_gv2ri"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_qlt7r"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfsjf"]
-albedo_color = Color(0.6693318, 0.6689302, 0.6419291, 1)
+albedo_color = Color(0.40392157, 0.41960785, 0.3882353, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40wp5"]
-albedo_color = Color(0.67058825, 0.67058825, 0.6431373, 1)
+albedo_color = Color(0.40392157, 0.41960785, 0.3882353, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4x34a"]
-albedo_color = Color(0.67058825, 0.67058825, 0.6431373, 1)
+albedo_color = Color(0.40392157, 0.41960785, 0.3882353, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lhw4l"]
-albedo_color = Color(0.67058825, 0.67058825, 0.6431373, 1)
+albedo_color = Color(0.40392157, 0.41960785, 0.3882353, 1)
 
 [node name="VillageHouse" type="StaticBody3D" unique_id=895396793]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 collision_layer = 8
 
 [node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=1863673439]
-transform = Transform3D(-1.5954654e-08, 1.2588882e-07, -2.865, 0.36500004, -1.2588882e-07, -1.2523313e-07, -1.5954658e-08, -2.88, -1.2523316e-07, -0.028045537, -0.9193438, -0.014024851)
+transform = Transform3D(-1.5954653e-08, 1.2588882e-07, -0.225, 0.365, -1.258888e-07, -9.83506e-09, -1.5954658e-08, -2.88, -9.8350625e-09, 2.9331455, -0.9193438, -0.01402511)
 mesh = SubResource("BoxMesh_i40pk")
+material = SubResource("StandardMaterial3D_q2fxy")
 
 [node name="CSGMesh3D21" type="CSGMesh3D" parent="." unique_id=2107682307]
 transform = Transform3D(-1.0303645e-08, 1.210162e-07, -2.7519598, 0.23572008, -0.00048661482, -1.2029196e-07, -1.0403938e-08, -2.7680404, -1.2029199e-07, -0.02804554, -0.5602238, -0.014024851)
 mesh = SubResource("BoxMesh_i40pk")
 
-[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=719537328]
-transform = Transform3D(-1.9670123e-09, 0, -2.84, 0, 2.8400004, 0, 0.045000006, 0, -1.2414034e-07, -0.027999999, 0.503, 1.381892)
-mesh = SubResource("BoxMesh_i40pk")
-
-[node name="CSGMesh3D239" type="CSGMesh3D" parent="CSGMesh3D3" unique_id=2030459063]
-transform = Transform3D(-6.601698e-07, 0, 10.511998, 0, 0.097, 0, -0.23699999, 0, -2.9281438e-05, 1.1194801, 0.2597161, 0.28131002)
-operation = 2
-mesh = SubResource("BoxMesh_vsn2i")
-
-[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=1842750199]
+[node name="wall right" type="CSGMesh3D" parent="." unique_id=1842750199]
 transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, 4.440892e-16, 0, 2.84, -1.4230665, 0.5028076, -0.013766879)
 mesh = SubResource("BoxMesh_i40pk")
+material = SubResource("StandardMaterial3D_lec1c")
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGMesh3D4" unique_id=1748135071]
+[node name="CSGMesh3D" type="CSGMesh3D" parent="wall right" unique_id=1748135071]
 transform = Transform3D(6.7, 0, 1.1368684e-13, 0, 0.39500007, 0, -8.881784e-16, 0, 0.20500001, -0.47714615, 0.04082544, 0.0106046125)
 operation = 2
 mesh = SubResource("BoxMesh_1hybi")
 
-[node name="CSGMesh3D6" type="CSGMesh3D" parent="." unique_id=212797825]
-transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, 4.440892e-16, 0, 2.84, 1.3673147, 0.503, -0.013999939)
+[node name="wall left" type="CSGMesh3D" parent="." unique_id=516593903]
+transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, 4.440892e-16, 0, 2.84, 1.367, 0.503, -0.014)
 mesh = SubResource("BoxMesh_i40pk")
+material = SubResource("StandardMaterial3D_lec1c")
 
-[node name="CSGMesh3D22" type="CSGMesh3D" parent="CSGMesh3D6" unique_id=1299593308]
-transform = Transform3D(6.0109997, 0, 4.1958624e-17, 0, 0.40000027, 0, -8.8807487e-16, 0, 0.284, 0.8828869, 0.07752596, 0.20299438)
+[node name="CSGMesh3D" type="CSGMesh3D" parent="wall left" unique_id=1211728301]
+transform = Transform3D(6.9150004, 0, 2.2737368e-13, 0, 0.41000003, 0, -8.881784e-16, 0, 0.305, -2.7016487, 0.08589946, 0.20790347)
 operation = 2
-mesh = SubResource("BoxMesh_x2p7s")
+mesh = SubResource("BoxMesh_1hybi")
 
-[node name="CSGMesh3D23" type="CSGMesh3D" parent="CSGMesh3D6" unique_id=633029211]
-transform = Transform3D(2.031, 0, 1.447868e-17, 0, 0.13, 0, -3.0006325e-16, 0, 0.098, 0.8828831, 0.11990093, -0.20996611)
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="wall left" unique_id=1905581509]
+transform = Transform3D(6.9150004, 0, 2.2737368e-13, 0, 0.13500005, 0, -1.7763568e-15, 0, 0.12000002, -2.7016525, 0.12278129, -0.21194202)
 operation = 2
-mesh = SubResource("BoxMesh_x2p7s")
+mesh = SubResource("BoxMesh_1hybi")
+
+[node name="wall back" type="CSGMesh3D" parent="." unique_id=1752377123]
+transform = Transform3D(-1.9670128e-09, 0, -2.84, 0, 2.8400004, 0, 0.045000006, 0, -1.2414034e-07, -0.028, 0.503, 1.382)
+mesh = SubResource("BoxMesh_i40pk")
+material = SubResource("StandardMaterial3D_lec1c")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="wall back" unique_id=2117103107]
+transform = Transform3D(4.065, 0, 1.507609e-16, 0, 0.125, 0, -2.6645353e-15, 0, 0.23, -0.47714424, 0.26063916, 0.27700216)
+operation = 2
+mesh = SubResource("BoxMesh_1hybi")
+
+[node name="wall front" type="CSGMesh3D" parent="." unique_id=754835941]
+transform = Transform3D(-1.9670128e-09, 0, -2.84, 0, 2.8400004, 0, 0.045000006, 0, -1.2414034e-07, -0.028, 0.503, -1.409)
+mesh = SubResource("BoxMesh_i40pk")
+material = SubResource("StandardMaterial3D_lec1c")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="wall front" unique_id=1091472877]
+transform = Transform3D(4.51, 0, 4.0962513e-16, 0, 0.47, 0, -7.1054214e-15, 0, 0.26, -0.47714615, -0.11213843, -0.012049839)
+operation = 2
+mesh = SubResource("BoxMesh_1hybi")
 
 [node name="CSGMesh3D7" type="CSGMesh3D" parent="." unique_id=1850605596]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 1.4210855e-14, 0, 1, -1.8626451e-09, 3.0000002, 1.6283761e-16)
@@ -184,17 +223,8 @@ mesh = SubResource("BoxMesh_8okij")
 transform = Transform3D(0.99968, 0, 5.799613e-05, 0, 0.21016006, 0, -4.2532378e-10, 0, 0.32998505, -4.195954e-09, -0.99542403, -2.5834312)
 mesh = SubResource("BoxMesh_8okij")
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1986301889]
-transform = Transform3D(-1.9670128e-09, 0, -2.84, 0, 2.8400002, 0, 0.045000006, 0, -1.2414034e-07, -0.028045535, 0.5028076, -1.4092445)
-mesh = SubResource("BoxMesh_i40pk")
-
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGMesh3D" unique_id=255750641]
-transform = Transform3D(3.8799999, 0, 0, 0, 0.45000008, 0, 0, 0, 0.27, -0.42525864, -0.10563252, -0.007703023)
-operation = 2
-mesh = SubResource("BoxMesh_gv2ri")
-
 [node name="CSGMesh3D23" type="CSGMesh3D" parent="." unique_id=1003324242]
-transform = Transform3D(0.945, 0, 0, 0, 0.04, 0, 0, 0, 0.06, -0.0014835487, 0.84173834, -1.409)
+transform = Transform3D(0.945, 0, 0, 0, 0.05, 0, 0, 0, 0.06, -0.0014835487, 0.84173834, -1.409)
 mesh = SubResource("BoxMesh_qlt7r")
 material = SubResource("StandardMaterial3D_wfsjf")
 
@@ -210,6 +240,46 @@ material = SubResource("StandardMaterial3D_4x34a")
 
 [node name="CSGMesh3D26" type="CSGMesh3D" parent="." unique_id=87151115]
 transform = Transform3D(-4.9612417e-08, 0.06, 5.245367e-09, -1.135, -2.6226832e-09, 5.2453673e-09, 9.922488e-08, -5.2453664e-09, 0.06, 1.367, 0.72158116, 0.151)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D28" type="CSGMesh3D" parent="." unique_id=1720143429]
+transform = Transform3D(-4.908788e-08, 0.06, 5.245367e-09, -1.123, -2.6226832e-09, 5.2453673e-09, 9.81758e-08, -5.2453664e-09, 0.06, -1.423, 0.61694556, 0.3217391)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D38" type="CSGMesh3D" parent="." unique_id=1356873338]
+transform = Transform3D(-1.1933207e-08, 0.06, 5.245367e-09, -0.273, -2.6226832e-09, 5.2453673e-09, 2.3866424e-08, -5.2453664e-09, 0.06, -1.155154, 1.2394992, 1.382)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D39" type="CSGMesh3D" parent="." unique_id=1491211727]
+transform = Transform3D(-1.1933207e-08, 0.06, 5.245367e-09, -0.273, -2.6226832e-09, 5.2453673e-09, 2.3866424e-08, -5.2453664e-09, 0.06, -0.4618045, 1.2394992, 1.3819999)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D41" type="CSGMesh3D" parent="." unique_id=1467735258]
+transform = Transform3D(-0.773, -9.059748e-09, 1.0490733e-08, 1.16719754e-07, -0.06, -4.585644e-16, 1.3515562e-07, 1.1254923e-15, 0.06, -0.8083943, 1.4050298, 1.382)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D42" type="CSGMesh3D" parent="." unique_id=56916260]
+transform = Transform3D(-0.773, -9.059748e-09, 1.0490733e-08, 1.16719754e-07, -0.06, -4.585644e-16, 1.3515562e-07, 1.1254923e-15, 0.06, -0.8083943, 1.0805438, 1.382)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D35" type="CSGMesh3D" parent="." unique_id=1370572821]
+transform = Transform3D(-4.908788e-08, 0.06, 5.245367e-09, -1.123, -2.6226832e-09, 5.2453673e-09, 9.81758e-08, -5.2453664e-09, 0.06, -1.423, 0.61694556, -0.29977122)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D36" type="CSGMesh3D" parent="." unique_id=775803920]
+transform = Transform3D(-1.1697705e-07, 0.06, -2.6226832e-09, 0, -2.6226832e-09, -0.06, -0.718, -9.775241e-09, 4.2728937e-16, -1.423, 0.03295231, 0.009744724)
+mesh = SubResource("BoxMesh_qlt7r")
+material = SubResource("StandardMaterial3D_lhw4l")
+
+[node name="CSGMesh3D37" type="CSGMesh3D" parent="." unique_id=1207583062]
+transform = Transform3D(-1.1697705e-07, 0.06, -2.6226832e-09, 0, -2.6226832e-09, -0.06, -0.718, -9.775241e-09, 4.2728937e-16, -1.423, 1.1785516, 0.012546828)
 mesh = SubResource("BoxMesh_qlt7r")
 material = SubResource("StandardMaterial3D_lhw4l")
 
