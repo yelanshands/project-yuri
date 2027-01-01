@@ -122,6 +122,7 @@ mesh = SubResource("PrismMesh_8okij")
 
 [node name="CSGMesh3D16" type="CSGMesh3D" parent="CSGMesh3D" unique_id=1975677992]
 transform = Transform3D(0.3416565, 0.337068, 0, -0.1663452, 0.69230384, 0, 0, 0, 0.1599999, 0.40242568, -0.53899974, 0.4255788)
+visible = false
 operation = 2
 mesh = SubResource("PrismMesh_8okij")
 
