@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bhwei7evjnqkl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tqxwo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
+
+[node name="Village House Two (long)" type="StaticBody3D" unique_id=1391733199]
+collision_layer = 8
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1447423729]
+transform = Transform3D(3.475, 0, 0, 0, 0.27, 0, 0, 0, 1.81, 0, 0.13989606, 0)
+mesh = SubResource("BoxMesh_tqxwo")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=395572792]
+transform = Transform3D(1.738, 0, 0, 0, 0.27, 0, 0, 0, 1.81, 0.8691299, 0.13989606, 1.8089917)
+mesh = SubResource("BoxMesh_tqxwo")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=826415088]
+transform = Transform3D(0.036, 0, 0, 0, 1.385, 0, 0, 0, 1.82, -1.72, 0.941, 0)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=2132837915]
+transform = Transform3D(-1.5736099e-09, 0, -3.44, 0, 1.385, 0, 0.036, 0, -1.5036717e-07, 0.02, 0.941, -0.887)
+mesh = SubResource("BoxMesh_x2p7s")
