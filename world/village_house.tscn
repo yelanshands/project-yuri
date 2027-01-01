@@ -1,6 +1,41 @@
 [gd_scene format=3 uid="uid://b3o8hw0rcyqlr"]
 
+[ext_resource type="Texture2D" path="res://assets/texture/stacked_brick_wall_4k.blend/textures/stacked_brick_wall_diff_4k.jpg" id="1_gg54d"]
+[ext_resource type="Texture2D" uid="uid://cv4pvslgku6ju" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Color.jpg" id="2_wfsjf"]
+[ext_resource type="Texture2D" uid="uid://bi60cpgpuv6am" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_AmbientOcclusion.jpg" id="3_40wp5"]
+[ext_resource type="Texture2D" uid="uid://8eo217h5m21w" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Displacement.jpg" id="4_4x34a"]
+[ext_resource type="Texture2D" uid="uid://bh7ji60o1v5p5" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_NormalGL.jpg" id="5_lhw4l"]
+[ext_resource type="Texture2D" uid="uid://pw6d1g47rxk6" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Roughness.jpg" id="6_lec1c"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_i40pk"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_x2p7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i40pk"]
+albedo_color = Color(0.4182538, 0.113380335, 0.03842167, 1)
+albedo_texture = ExtResource("1_gg54d")
+heightmap_enabled = true
+heightmap_scale = -16.0
+heightmap_texture = ExtResource("1_gg54d")
+uv1_scale = Vector3(1.13, 1.13, 1.13)
+
+[sub_resource type="PrismMesh" id="PrismMesh_i40pk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8okij"]
+albedo_texture = ExtResource("2_wfsjf")
+roughness_texture = ExtResource("6_lec1c")
+normal_enabled = true
+normal_texture = ExtResource("5_lhw4l")
+rim_enabled = true
+rim = 0.55
+rim_tint = 0.81
+clearcoat_roughness = 1.0
+ao_enabled = true
+ao_texture = ExtResource("3_40wp5")
+heightmap_enabled = true
+heightmap_scale = 0.296
+heightmap_texture = ExtResource("4_4x34a")
+uv1_scale = Vector3(1.145, 1.145, 1.145)
 
 [node name="VillageHouse" type="StaticBody3D" unique_id=895396793]
 collision_mask = 0
@@ -24,3 +59,26 @@ mesh = SubResource("BoxMesh_i40pk")
 [node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=212797825]
 transform = Transform3D(0.045000006, 0, 0, 0, 2.8400004, 0, -2.220446e-16, 0, 2.84, 1.3673148, 0.503, -0.014)
 mesh = SubResource("BoxMesh_i40pk")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="." unique_id=1850605596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+visible = false
+mesh = SubResource("PrismMesh_x2p7s")
+material = SubResource("StandardMaterial3D_i40pk")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="." unique_id=741815591]
+transform = Transform3D(0.034923535, -1.5770344, -0.07360568, 0, 1.7151061, -0.0676876, 3.3348172, 0.016515333, 0.00077082805, 0.94851065, 2.535209, 0.005288124)
+visible = false
+mesh = SubResource("PrismMesh_i40pk")
+material = SubResource("StandardMaterial3D_8okij")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="." unique_id=856129730]
+transform = Transform3D(3.3626146, 0.07119159, -0.0017842603, -0.12620308, 1.7488412, -0.052224986, -0.010988508, 1.7000256, 0.05379933, 0.026394963, 2.5204282, -0.8313377)
+visible = false
+mesh = SubResource("PrismMesh_i40pk")
+material = SubResource("StandardMaterial3D_8okij")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="." unique_id=949694010]
+transform = Transform3D(3.715, 0, 0, 0, 2.695, 0, 0, 0, 0.082, 0, 3.6943355, 0)
+mesh = SubResource("PrismMesh_i40pk")
+material = SubResource("StandardMaterial3D_8okij")
