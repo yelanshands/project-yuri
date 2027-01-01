@@ -50,55 +50,55 @@ func is_equipped() -> bool:
 
 func _input(event: InputEvent) -> void:
 	if not camera_looping:
-    if not zoomed or not is_equipped():
-      clear_filter_hover()
-      return
-    if not (event is InputEventMouseButton or event is InputEventMouseMotion):
-      return
+		if not zoomed or not is_equipped():
+			clear_filter_hover()
+			return
+		if not (event is InputEventMouseButton or event is InputEventMouseMotion):
+			return
 
-    if event is InputEventMouseMotion and event.relative == Vector2.ZERO:
-      return
+		if event is InputEventMouseMotion and event.relative == Vector2.ZERO:
+			return
 
-    var active_camera := camera_3d if camera_3d.current else get_viewport().get_camera_3d()
-    if active_camera == null:
-      return
+		var active_camera := camera_3d if camera_3d.current else get_viewport().get_camera_3d()
+		if active_camera == null:
+			return
 
-    var ray_start := active_camera.project_ray_origin(event.position)
-    var ray_direction := active_camera.project_ray_normal(event.position)
-    var ray_query := PhysicsRayQueryParameters3D.create(ray_start, ray_start + ray_direction * 10.0)
-    ray_query.collide_with_areas = false
-    ray_query.collide_with_bodies = true
-    ray_query.collision_mask = 1 << 9 
+		var ray_start := active_camera.project_ray_origin(event.position)
+		var ray_direction := active_camera.project_ray_normal(event.position)
+		var ray_query := PhysicsRayQueryParameters3D.create(ray_start, ray_start + ray_direction * 10.0)
+		ray_query.collide_with_areas = false
+		ray_query.collide_with_bodies = true
+		ray_query.collision_mask = 1 << 9 
 
-    var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
-    if ray_hit.is_empty() or ray_hit.collider != filter_body:
-      clear_filter_hover()
-      return
+		var ray_hit := get_world_3d().direct_space_state.intersect_ray(ray_query)
+		if ray_hit.is_empty() or ray_hit.collider != filter_body:
+			clear_filter_hover()
+			return
 
-    var hit_on_mesh_local: Vector3 = filter_mesh.to_local(ray_hit.position)
-    var mesh_dimensions := Vector2(1.0, 1.0)
-    if filter_mesh.mesh is QuadMesh:
-      mesh_dimensions = (filter_mesh.mesh as QuadMesh).size
+		var hit_on_mesh_local: Vector3 = filter_mesh.to_local(ray_hit.position)
+		var mesh_dimensions := Vector2(1.0, 1.0)
+		if filter_mesh.mesh is QuadMesh:
+			mesh_dimensions = (filter_mesh.mesh as QuadMesh).size
 
-    var percent_x := (hit_on_mesh_local.x / mesh_dimensions.x) + 0.5
-    var percent_y := 0.5 - (hit_on_mesh_local.y / mesh_dimensions.y)
-    if percent_x < 0.0 or percent_x > 1.0 or percent_y < 0.0 or percent_y > 1.0:
-      clear_filter_hover()
-      return
+		var percent_x := (hit_on_mesh_local.x / mesh_dimensions.x) + 0.5
+		var percent_y := 0.5 - (hit_on_mesh_local.y / mesh_dimensions.y)
+		if percent_x < 0.0 or percent_x > 1.0 or percent_y < 0.0 or percent_y > 1.0:
+			clear_filter_hover()
+			return
 
-    var viewport_event := event.duplicate() as InputEventMouse
-    if viewport_event == null:
-      return
-    viewport_event.position = Vector2(
-      percent_x * filter_viewport.size.x,
-      percent_y * filter_viewport.size.y
-    )
+		var viewport_event := event.duplicate() as InputEventMouse
+		if viewport_event == null:
+			return
+		viewport_event.position = Vector2(
+		  percent_x * filter_viewport.size.x,
+		  percent_y * filter_viewport.size.y
+		)
 
-    viewport_event.global_position = viewport_event.position
-    if viewport_event is InputEventMouseButton:
-      viewport_event.canceled = false
-    was_over_filter = true
-    filter_viewport.push_input(viewport_event)
+		viewport_event.global_position = viewport_event.position
+		if viewport_event is InputEventMouseButton:
+			viewport_event.canceled = false
+		was_over_filter = true
+		filter_viewport.push_input(viewport_event)
 
 func clear_filter_hover() -> void:
 	filter_viewport.gui_release_focus()
