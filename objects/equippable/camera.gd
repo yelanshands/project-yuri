@@ -2,7 +2,15 @@ extends Pickuppable
 
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
 @onready var area_3d: Area3D = $CameraNode/Camera3D/Area3D
-@onready var vignette: CanvasLayer = $CameraNode/Camera3D/Vignette
+@onready var vignette: Node2D = $CameraNode/Camera3D/CanvasLayer/SubViewportContainer/SubViewport/Vignette
+
+@onready var top_left: Node3D = $CameraNode/Camera3D/Area3D/CollisionShape3D/top_left
+@onready var bot_right: Node3D = $CameraNode/Camera3D/Area3D/CollisionShape3D/bot_right
+
+@onready var left: ColorRect = vignette.get_node("Left")
+@onready var right: ColorRect = vignette.get_node("Right")
+@onready var top: ColorRect = vignette.get_node("Top")
+@onready var bottom: ColorRect = vignette.get_node("Bottom")
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
@@ -22,14 +30,12 @@ func _physics_process(delta: float) -> void:
 		if globals.player.equipped_other == name:
 			if Input.is_action_just_released("right_click"):
 				await take_picture()
-				vignette.visible = false
 				if mouse_pos != null:
 					get_viewport().warp_mouse(mouse_pos)
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 				target_rot = Vector3.ZERO
 			
 			if Input.is_action_just_pressed("right_click"):
-				vignette.visible = true
 				mouse_pos = get_viewport().get_mouse_position()
 				
 				var from := globals.camera.project_ray_origin(mouse_pos)
@@ -43,6 +49,17 @@ func _physics_process(delta: float) -> void:
 				camera_3d.current = true
 			
 			if Input.is_action_pressed("right_click") and target_rot:
+				var top_left_pos = camera_3d.unproject_position(top_left.global_position)
+				left.size.x = top_left_pos.x
+				right.size.x = top_left_pos.x
+				right.position.x = 1152 - top_left_pos.x
+				top.size.y = top_left_pos.y
+				bottom.size.y = top_left_pos.y
+				bottom.position.y = 648 - top_left_pos.y
+				
+				if not vignette.visible:
+					vignette.visible = true
+				
 				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 				camera_3d.global_position = globals.camera.global_position + globals.camera.project_ray_normal(mouse_pos) * 1.0
 				camera_3d.global_rotation = globals.lerpcap(camera_3d.global_rotation, target_rot, CAMERA_SPEED * delta)
@@ -53,21 +70,23 @@ func _physics_process(delta: float) -> void:
 		elif camera_3d.current:
 			return_camera(delta)
 				
+	if not Input.is_action_pressed("right_click") and vignette.visible:
+		vignette.visible = false
 
 func take_picture() -> ImageTexture:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	
 	var screen_size := get_viewport().get_visible_rect().size
-	var top_left := Vector2((screen_size.x - PICTURE_SIZE) / 2.0, (screen_size.y - PICTURE_SIZE) / 2.0)
-	var bot_right := top_left + Vector2(PICTURE_SIZE, PICTURE_SIZE)
+	var top_left_pos := camera_3d.unproject_position(top_left.global_position)
+	var bot_right_pos := camera_3d.unproject_position(bot_right.global_position)
 	
 	var image_size := image.get_size()
 	var scale_x := float(image_size.x) / maxf(screen_size.x, 1.0)
 	var scale_y := float(image_size.y) / maxf(screen_size.y, 1.0)
 	var crop_pos := Vector2i(
-		clampi(roundi(top_left.x * scale_x), 0, maxi(image_size.x, 0)),
-		clampi(roundi(top_left.y * scale_y), 0, maxi(image_size.y, 0))
+		clampi(roundi(top_left_pos.x * scale_x), 0, maxi(image_size.x, 0)),
+		clampi(roundi(top_left_pos.y * scale_y), 0, maxi(image_size.y, 0))
 	)
 	var crop_size := Vector2i(
 		mini(roundi(PICTURE_SIZE * scale_x), image_size.x - crop_pos.x),
@@ -88,18 +107,18 @@ func take_picture() -> ImageTexture:
 	
 	var detected_enemies := []
 	
-	for x in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
-		for y in range(0, PICTURE_SIZE, PICTURE_SIZE / 100.0):
-			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
+	for x in range(top_left_pos.x, bot_right_pos.x + 1, (bot_right_pos.x - top_left_pos.x) / 100.0):
+		for y in range(top_left_pos.y, bot_right_pos.y + 1, (bot_right_pos.y - top_left_pos.y) / 100.0):
+			query.to = from + camera_3d.project_ray_normal(Vector2(top_left_pos.x + x, top_left_pos.y + y)) * CAMERA_RANGE
 			var result := space_state.intersect_ray(query)
 			if result:
-				if "enemy_type" in result.collider and result.collider in area_3d.get_overlapping_bodies():
+				if "enemy_type" in result.collider:
 					var collided = result.collider.enemy_type
 					if collided not in detected_enemies and collided in NotebookEntries.enemies_list:
 						detected_enemies.append(collided)
 	
 	globals.player.develop_polaroid(texture, detected_enemies)
-	# to do darken outside of area3d
+	
 	return texture
 
 func return_camera(delta: float) -> bool:
