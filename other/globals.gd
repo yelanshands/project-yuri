@@ -2,6 +2,7 @@ extends Node
 
 var player: CharacterBody3D = null
 var camera: Camera3D = null
+var day: int = 1
 
 const MIN_LERP: float = 0.001
 const MAX_LERP: float = 0.999
