@@ -89,8 +89,9 @@ var weapon_stabbing: bool = false
 var weapon_thrusting: bool = false
 
 const POLAROID_SPEED: float = 5.0
-const POLAROID_DEVELOPING_SPEED: float = 5.0
+const POLAROID_DEVELOPING_SPEED: float = 1.0
 const POLAROID_DEVELOPED_POS: float = 395.0
+
 const POLAROID_HIDDEN_POS: float = 700.0
 const POLAROID_THRESHOLD: float = 0.01
 const POLAROID_SHOWN_DURATION: float = 2.0
@@ -137,7 +138,7 @@ func _process(delta: float) -> void:
 			inventory.visible = not inventory.visible
 		
 		if polaroid.position.y != POLAROID_HIDDEN_POS:
-			picture.modulate.a = globals.lerpcap(polaroid.modulate.a, 1.0, POLAROID_DEVELOPING_SPEED * delta)
+			picture.modulate.a = globals.lerpcap(picture.modulate.a, 1.0, POLAROID_DEVELOPING_SPEED * delta)
 		
 		if polaroid_developing:
 			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_SPEED * delta)
@@ -355,6 +356,7 @@ func _on_stab_freeze_timer() -> void:
 	#
 func develop_polaroid(texture: ImageTexture, detected_enemies: Array) -> void:
 	polaroid_developing = true
+	polaroid.get_node("Timer").stop()
 	picture.modulate.a = 0.0
 	polaroid.position.y = POLAROID_HIDDEN_POS
 	polaroid.visible = true

@@ -2,7 +2,7 @@ extends Pickuppable
 
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
 @onready var area_3d: Area3D = $CameraNode/Camera3D/Area3D
-@onready var vignette: CSGMesh3D = $CameraNode/Camera3D/Vignette
+@onready var vignette: CanvasLayer = $CameraNode/Camera3D/Vignette
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
