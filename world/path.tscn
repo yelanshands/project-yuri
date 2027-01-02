@@ -1,3 +1,41 @@
 [gd_scene format=3 uid="uid://ce7h8qxvbww1f"]
 
+[ext_resource type="Texture2D" uid="uid://dgihop3i5paeu" path="res://assets/texture/Ground037_1K-JPG/Ground037_1K-JPG_Color.jpg" id="1_igs6f"]
+[ext_resource type="Texture2D" uid="uid://dks6clrqk2wao" path="res://assets/texture/Ground037_1K-JPG/Ground037_1K-JPG_AmbientOcclusion.jpg" id="2_j3kya"]
+[ext_resource type="Texture2D" uid="uid://djot622e0y6xi" path="res://assets/texture/Concrete026_1K-JPG/Concrete026_1K-JPG_Displacement.jpg" id="3_4csr7"]
+[ext_resource type="Texture2D" uid="uid://depfbajly6ial" path="res://assets/texture/Ground037_1K-JPG/Ground037_1K-JPG_NormalGL.jpg" id="4_o3l1h"]
+[ext_resource type="Texture2D" uid="uid://dn1ll0q1sbj7d" path="res://assets/texture/Ground037_1K-JPG/Ground037_1K-JPG_Roughness.jpg" id="5_25pqh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nwx6"]
+albedo_texture = ExtResource("1_igs6f")
+roughness_texture = ExtResource("5_25pqh")
+normal_enabled = true
+normal_texture = ExtResource("4_o3l1h")
+rim_enabled = true
+rim = 0.25
+rim_tint = 0.42
+ao_enabled = true
+ao_texture = ExtResource("2_j3kya")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_4csr7")
+uv1_scale = Vector3(0.195, 0.195, 0.195)
+uv1_offset = Vector3(-1.26, 0.47, -0.86)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_igs6f"]
+data = PackedVector3Array(-0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5)
+
 [node name="Path" type="StaticBody3D" unique_id=1161598778]
+collision_layer = 8
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=664869526]
+transform = Transform3D(12.715, 0, 0, 0, 0.215, 0, 0, 0, 5.07, 0, 0, 0)
+mesh = SubResource("BoxMesh_x2p7s")
+material = SubResource("StandardMaterial3D_3nwx6")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=972017665]
+transform = Transform3D(12.715, 0, 0, 0, 0.215, 0, 0, 0, 5.07, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_igs6f")

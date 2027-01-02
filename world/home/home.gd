@@ -17,6 +17,9 @@ var current_task = {
 func _ready() -> void:
 	update_task_ui()
 	
+	#Dialogic.start("private_jet")
+	#await Dialogic.timeline_ended
+	#
 	#Dialogic.start("intro")
 	#await Dialogic.timeline_ended
 	
