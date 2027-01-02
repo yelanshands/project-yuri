@@ -1,8 +1,42 @@
 [gd_scene format=3 uid="uid://bhwei7evjnqkl"]
 
+[ext_resource type="Texture2D" uid="uid://cv4pvslgku6ju" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Color.jpg" id="1_l06un"]
+[ext_resource type="Texture2D" uid="uid://bi60cpgpuv6am" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_AmbientOcclusion.jpg" id="2_5164n"]
+[ext_resource type="Texture2D" uid="uid://8eo217h5m21w" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Displacement.jpg" id="3_h6ylk"]
+[ext_resource type="Texture2D" uid="uid://bh7ji60o1v5p5" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_NormalGL.jpg" id="4_brlr6"]
+[ext_resource type="Texture2D" uid="uid://pw6d1g47rxk6" path="res://assets/texture/RoofingTiles012C_1K-JPG/RoofingTiles012C_1K-JPG_Roughness.jpg" id="5_2mlu4"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_tqxwo"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_x2p7s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gv2ri"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8okij"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lictq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vsn2i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvd56"]
+albedo_texture = ExtResource("1_l06un")
+roughness_texture = ExtResource("5_2mlu4")
+normal_enabled = true
+normal_texture = ExtResource("4_brlr6")
+rim_enabled = true
+rim = 0.55
+rim_tint = 0.81
+ao_enabled = true
+ao_texture = ExtResource("2_5164n")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_h6ylk")
+uv1_scale = Vector3(0.68, 0.68, 0.68)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_8okij"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_pp22j"]
 
 [node name="Village House Two (long)" type="StaticBody3D" unique_id=1391733199]
 collision_layer = 8
@@ -16,9 +50,88 @@ transform = Transform3D(1.738, 0, 0, 0, 0.27, 0, 0, 0, 1.81, 0.8691299, 0.139896
 mesh = SubResource("BoxMesh_tqxwo")
 
 [node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=826415088]
-transform = Transform3D(0.036, 0, 0, 0, 1.385, 0, 0, 0, 1.82, -1.72, 0.941, 0)
+transform = Transform3D(0.036, 0, 0, 0, 1.385, 0, 0, 0, 1.819, -1.72, 0.941, -0.0010000467)
 mesh = SubResource("BoxMesh_x2p7s")
 
-[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=2132837915]
-transform = Transform3D(-1.5736099e-09, 0, -3.44, 0, 1.385, 0, 0.036, 0, -1.5036717e-07, 0.02, 0.941, -0.887)
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="." unique_id=843385547]
+transform = Transform3D(-1.5736099e-09, 0, 1.742, 0, 1.385, 0, -0.036, 0, -7.614524e-08, -0.868846, 0.941, 0.8875948)
 mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="." unique_id=1497923100]
+transform = Transform3D(0.036, 0, 0, 0, 1.385, 0, 0, 0, 1.822, 0.017488033, 0.941, 1.8080292)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D10" type="CSGMesh3D" parent="CSGMesh3D8" unique_id=1891334758]
+transform = Transform3D(11.805556, 0, 0, 0, 0.14801444, 0, 0, 0, 0.7354555, -0.4857787, 0.44920564, 0.24141389)
+operation = 2
+mesh = SubResource("BoxMesh_gv2ri")
+
+[node name="CSGMesh3D11" type="CSGMesh3D" parent="CSGMesh3D8" unique_id=1299319737]
+transform = Transform3D(-6.962542e-07, -5.694, -5.376501e-09, 0, -2.488926e-07, 0.123, -0.318, 1.246689e-05, 1.17717336e-14, 1.3120472, 0.32963657, 0.39104217)
+operation = 2
+mesh = SubResource("BoxMesh_gv2ri")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="CSGMesh3D8" unique_id=701640951]
+transform = Transform3D(12.916667, 0, 0, 0, 0.14645806, -0.3933675, 0, 0.029830944, 1.115957, -0.4857787, 0.381307, -0.0035097003)
+operation = 2
+mesh = SubResource("BoxMesh_8okij")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="." unique_id=822703]
+transform = Transform3D(-1.5736099e-09, 0, 1.747, 0, 1.385, 0, -0.036, 0, -7.63638e-08, 0.8695265, 0.941, 2.696377)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="CSGMesh3D7" unique_id=832894531]
+transform = Transform3D(-3.187289e-06, 0, -6.944445, 0, 0.4043322, 0, 1.5025759, 0, -6.255207e-09, -1.001648, 0.32746875, -0.036307245)
+operation = 2
+mesh = SubResource("BoxMesh_lictq")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=2132837915]
+transform = Transform3D(-1.5736099e-09, 0, -3.48, 0, 1.385, 0, 0.036, 0, -1.5211563e-07, 0.001, 0.941, -0.89)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=454424510]
+transform = Transform3D(-0.036, 0, -5.4781276e-07, 0, 1.385, 0, 5.4358487e-09, 0, -3.628, 1.721, 0.941, 0.9040452)
+mesh = SubResource("BoxMesh_x2p7s")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="CSGMesh3D5" unique_id=1942611122]
+transform = Transform3D(-12.916672, 2.2797005e-07, 8.528217e-06, 0, 0.14645806, -0.39336756, -1.9353113e-08, -0.014981252, -0.5604393, 1.5398865, 0.38130724, -0.28974497)
+operation = 2
+mesh = SubResource("BoxMesh_8okij")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="CSGMesh3D5" unique_id=1035165188]
+transform = Transform3D(-11.805557, 0, 5.6203994e-06, 0, 0.14801444, 0, -1.768832e-08, 0, -0.36934948, -0.7366638, 0.44920576, -0.37040794)
+operation = 2
+mesh = SubResource("BoxMesh_gv2ri")
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="CSGMesh3D5" unique_id=1023504438]
+transform = Transform3D(-1.7339228e-06, 5.694, 5.3765024e-09, 0, -2.488926e-07, 0.12300001, 0.15970121, -6.252404e-06, -5.903769e-15, -1.2321396, 0.3681004, -0.44555205)
+operation = 2
+mesh = SubResource("BoxMesh_gv2ri")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="." unique_id=1580625727]
+transform = Transform3D(1.89, 0, 0, 0, 0.52022636, 0.06278518, 0, -1.9415109, 0.01682324, 0.88382477, 1.3576726, 1.8445346)
+mesh = SubResource("BoxMesh_vsn2i")
+material = SubResource("StandardMaterial3D_uvd56")
+
+[node name="CSGMesh3D11" type="CSGMesh3D" parent="." unique_id=330625602]
+transform = Transform3D(-8.8891805e-10, 5.097016e-08, -3.703, 0.051102296, 0.4640322, 0, 0.020336075, -1.1660614, -1.6186327e-07, 0.018601239, 1.7820411, 0.51030326)
+mesh = SubResource("PrismMesh_8okij")
+material = SubResource("StandardMaterial3D_uvd56")
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="." unique_id=477797288]
+transform = Transform3D(-3.6945292e-07, 0.0012284644, -3.7029984, -0.050507896, 0.4809282, 0.0015047909, 0.021770423, 1.1157647, 0.0034284152, 0.019, 1.7724748, -0.6277506)
+mesh = SubResource("PrismMesh_8okij")
+material = SubResource("StandardMaterial3D_uvd56")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="." unique_id=676204736]
+transform = Transform3D(-8.523721e-08, 0, 0.036, 0, 0.505, 0, -1.95, 0, -1.5736099e-09, -1.72, 1.8799347, 0.016769782)
+visible = false
+mesh = SubResource("PrismMesh_pp22j")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="." unique_id=1595382515]
+transform = Transform3D(-8.2395964e-08, 0, 0.036, 0, 0.395, 0, -1.885, 0, -1.5736099e-09, 1.721, 1.8119856, -0.07392317)
+mesh = SubResource("PrismMesh_pp22j")
+
+[node name="CSGMesh3D15" type="CSGMesh3D" parent="." unique_id=1092824837]
+transform = Transform3D(-8.2395964e-08, 0, 0.036, 0, 0.395, 0, -1.885, 0, -1.5736099e-09, -1.72, 1.812, -0.074)
+mesh = SubResource("PrismMesh_pp22j")
