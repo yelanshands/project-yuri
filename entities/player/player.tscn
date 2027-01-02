@@ -148,14 +148,17 @@ script = ExtResource("4_bls4j")
 wait_time = 0.5
 autostart = true
 
-[node name="Picture" type="MarginContainer" parent="CanvasLayer" unique_id=1075162072]
+[node name="Polaroid" type="MarginContainer" parent="CanvasLayer" unique_id=1075162072]
+visible = false
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -40.0
+offset_left = -205.0
+offset_top = -253.0
+offset_right = -5.0
+offset_bottom = -3.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_constants/margin_left = 20
@@ -163,9 +166,32 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Picture" unique_id=1450468362]
+[node name="Frame" type="ColorRect" parent="CanvasLayer/Polaroid" unique_id=1212798599]
 layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="CanvasLayer/Polaroid/Frame" unique_id=1450468362]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 16.0
+offset_right = 143.0
+offset_bottom = 144.0
 texture = ExtResource("2_abrql")
+expand_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Polaroid/Frame" unique_id=95057103]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 15.0
+offset_top = 157.0
+offset_right = 144.0
+offset_bottom = 217.0
+text = "Name of Enemies
+00/00/0000
+"
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Polaroid" unique_id=34506872]
+one_shot = true
 
 [node name="StabFreeze" type="Timer" parent="." unique_id=977276907]
 one_shot = true
@@ -183,4 +209,5 @@ visible = false
 mesh = SubResource("CylinderMesh_ikmfe")
 
 [connection signal="timeout" from="CanvasLayer/HUD/VBox/StaminaBar/Regen" to="." method="_on_stamina_regen_timer"]
+[connection signal="timeout" from="CanvasLayer/Polaroid/Timer" to="." method="_on_polaroid_timer"]
 [connection signal="timeout" from="StabFreeze" to="." method="_on_stab_freeze_timer"]
