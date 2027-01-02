@@ -127,13 +127,14 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("inventory"):
 			inventory.visible = not inventory.visible
 		
+		if polaroid.position.y != POLAROID_HIDDEN_POS:
+			picture.modulate.a = globals.lerpcap(polaroid.modulate.a, 1.0, POLAROID_DEVELOPING_SPEED * delta)
+		
 		if polaroid_developing:
 			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_SPEED * delta)
 			if polaroid.position.y != POLAROID_DEVELOPED_POS and globals.is_equal_threshold(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_THRESHOLD):
 				polaroid.get_node("Timer").start()
-				print("dshhjsdhjsd")
 		elif polaroid.position.y != POLAROID_HIDDEN_POS:
-			
 			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_SPEED * delta)
 			if globals.is_equal_threshold(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_THRESHOLD):
 				polaroid.position.y = POLAROID_HIDDEN_POS
@@ -343,16 +344,39 @@ func _on_stab_freeze_timer() -> void:
 
 func develop_polaroid(texture: ImageTexture, detected_enemies: Array) -> void:
 	polaroid_developing = true
+	picture.modulate.a = 0.0
 	polaroid.position.y = POLAROID_HIDDEN_POS
 	polaroid.visible = true
 	polaroid.get_node("Frame/Image").texture = texture
 	
+	var polaroid_message := ""
+	var enemy_count := 0
+	
 	if not detected_enemies.is_empty():
 		for detected_enemy in detected_enemies:
+			if enemy_count < 2:
+				polaroid_message += detected_enemy + ", "
+			enemy_count += 1
+			if enemy_count == 2 and detected_enemies.size() > 2:
+				polaroid_message += "..."
+				
 			for enemy in pictures:
 				if detected_enemy == enemy:
 					pictures[enemy] = texture
-
+		polaroid_message = polaroid_message.trim_suffix(", ")
+	else:
+		polaroid_message = "No enemies detected..."
+	
+	if globals.day < 8:
+		polaroid_message += "\n" + "10/" + str(globals.day + 24) + "/2026"
+	else:
+		polaroid_message += "\n" + "11/" + str(globals.day - 7) + "/2026"
+		
+	#10/25, 10/26, 10/27, 10/28, 10/29, 10/30, 10/31, 
+	#11/01, 11/02, 11/03, 11/04, 11/05
+	
+	polaroid.get_node("Frame/Label").text = polaroid_message
+	
 func _on_polaroid_timer() -> void:
 	polaroid_developing = false
 	polaroid.position.y = POLAROID_DEVELOPED_POS

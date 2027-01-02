@@ -12,6 +12,27 @@ albedo_color = Color(1, 1, 1, 0.4745098)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_87le0"]
 data = PackedVector3Array(0, 25, 13.4, 13.4, 25, 0, 0, 15, 10.719999, 13.4, 25, 0, 10.719999, 15, 0, 0, 15, 10.719999, 13.4, 25, 0, 0, 25, -13.4, 10.719999, 15, 0, 0, 25, -13.4, 0, 15, -10.719999, 10.719999, 15, 0, 0, 25, -13.4, -13.4, 25, 0, 0, 15, -10.719999, -13.4, 25, 0, -10.719999, 15, 0, 0, 15, -10.719999, -13.4, 25, 0, 0, 25, 13.4, -10.719999, 15, 0, 0, 25, 13.4, 0, 15, 10.719999, -10.719999, 15, 0, 0, 15, 10.719999, 10.719999, 15, 0, 0, 5, 8.04, 10.719999, 15, 0, 8.04, 5, 0, 0, 5, 8.04, 10.719999, 15, 0, 0, 15, -10.719999, 8.04, 5, 0, 0, 15, -10.719999, 0, 5, -8.04, 8.04, 5, 0, 0, 15, -10.719999, -10.719999, 15, 0, 0, 5, -8.04, -10.719999, 15, 0, -8.04, 5, 0, 0, 5, -8.04, -10.719999, 15, 0, 0, 15, 10.719999, -8.04, 5, 0, 0, 15, 10.719999, 0, 5, 8.04, -8.04, 5, 0, 0, 5, 8.04, 8.04, 5, 0, 0, -5, 5.3599997, 8.04, 5, 0, 5.3599997, -5, 0, 0, -5, 5.3599997, 8.04, 5, 0, 0, 5, -8.04, 5.3599997, -5, 0, 0, 5, -8.04, 0, -5, -5.3599997, 5.3599997, -5, 0, 0, 5, -8.04, -8.04, 5, 0, 0, -5, -5.3599997, -8.04, 5, 0, -5.3599997, -5, 0, 0, -5, -5.3599997, -8.04, 5, 0, 0, 5, 8.04, -5.3599997, -5, 0, 0, 5, 8.04, 0, -5, 5.3599997, -5.3599997, -5, 0, 0, -5, 5.3599997, 5.3599997, -5, 0, 0, -15, 2.6799998, 5.3599997, -5, 0, 2.6799998, -15, 0, 0, -15, 2.6799998, 5.3599997, -5, 0, 0, -5, -5.3599997, 2.6799998, -15, 0, 0, -5, -5.3599997, 0, -15, -2.6799998, 2.6799998, -15, 0, 0, -5, -5.3599997, -5.3599997, -5, 0, 0, -15, -2.6799998, -5.3599997, -5, 0, -2.6799998, -15, 0, 0, -15, -2.6799998, -5.3599997, -5, 0, 0, -5, 5.3599997, -2.6799998, -15, 0, 0, -5, 5.3599997, 0, -15, 2.6799998, -2.6799998, -15, 0, 0, -15, 2.6799998, 2.6799998, -15, 0, 0, -25, 0, 2.6799998, -15, 0, 0, -25, 0, 0, -25, 0, 2.6799998, -15, 0, 0, -15, -2.6799998, 0, -25, 0, 0, -15, -2.6799998, 0, -25, 0, 0, -25, 0, 0, -15, -2.6799998, -2.6799998, -15, 0, 0, -25, 0, -2.6799998, -15, 0, 0, -25, 0, 0, -25, 0, -2.6799998, -15, 0, 0, -15, 2.6799998, 0, -25, 0, 0, -15, 2.6799998, 0, -25, 0, 0, -25, 0, 0, 25, 0, 13.4, 25, 0, 0, 25, 13.4, 0, 25, 0, 0, 25, -13.4, 13.4, 25, 0, 0, 25, 0, -13.4, 25, 0, 0, 25, -13.4, 0, 25, 0, 0, 25, 13.4, -13.4, 25, 0)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3046"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.67)
+
+[sub_resource type="BoxMesh" id="BoxMesh_niml6"]
+material = SubResource("StandardMaterial3D_h3046")
+size = Vector3(50, 50, 50)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_87le0"]
+material = SubResource("StandardMaterial3D_h3046")
+top_radius = 13.4
+bottom_radius = 0.0
+height = 50.75
+radial_segments = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_niml6"]
+top_radius = 13.4
+bottom_radius = 0.0
+height = 50.0
+radial_segments = 4
+
 [node name="Camera" type="RigidBody3D" unique_id=1991049758]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 collision_layer = 8
@@ -105,6 +126,8 @@ material = SubResource("StandardMaterial3D_niml6")
 [node name="Camera3D" type="Camera3D" parent="CameraNode" unique_id=740076836]
 
 [node name="Area3D" type="Area3D" parent="CameraNode/Camera3D" unique_id=518843677]
+collision_layer = 0
+collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CameraNode/Camera3D/Area3D" unique_id=1603929427]
@@ -116,3 +139,18 @@ transform = Transform3D(1, 0, 0, 0, 1, -1.0658141e-14, 0, 0, 1, -13.4, 25, 0)
 
 [node name="bot_right" type="Node3D" parent="CameraNode/Camera3D/Area3D/CollisionShape3D" unique_id=1260737134]
 transform = Transform3D(1, 0, 0, 0, 1, -7.1054274e-15, 0, 0, 1, 13.4, 25, 0)
+
+[node name="Vignette" type="CSGMesh3D" parent="CameraNode/Camera3D" unique_id=1694960861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+visible = false
+mesh = SubResource("BoxMesh_niml6")
+
+[node name="CSGCylinder3D" type="CSGMesh3D" parent="CameraNode/Camera3D/Vignette" unique_id=2029651465]
+transform = Transform3D(0.70710677, -3.090862e-08, 0.70710677, -0.70710677, -3.090862e-08, 0.70710677, 0, -1, -4.371139e-08, 0, 0, 0)
+operation = 2
+mesh = SubResource("CylinderMesh_87le0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraNode/Camera3D" unique_id=1670507406]
+transform = Transform3D(0.70710677, -3.090862e-08, 0.70710677, -0.70710677, -3.090862e-08, 0.70710677, 0, -1, -4.371139e-08, 0, 0, -25)
+visible = false
+mesh = SubResource("CylinderMesh_niml6")

@@ -169,7 +169,16 @@ theme_override_constants/margin_bottom = 20
 [node name="Frame" type="ColorRect" parent="CanvasLayer/Polaroid" unique_id=1212798599]
 layout_mode = 2
 
+[node name="Background" type="ColorRect" parent="CanvasLayer/Polaroid/Frame" unique_id=273327664]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 16.0
+offset_right = 143.0
+offset_bottom = 144.0
+color = Color(0, 0, 0, 1)
+
 [node name="Image" type="TextureRect" parent="CanvasLayer/Polaroid/Frame" unique_id=1450468362]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 15.0
 offset_top = 16.0
