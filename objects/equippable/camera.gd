@@ -77,8 +77,6 @@ func take_picture() -> ImageTexture:
 	
 	var texture := ImageTexture.create_from_image(cropped)
 	
-	#globals.player.picture.texture = texture
-	
 	var space_state := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.new()
 	
@@ -98,11 +96,7 @@ func take_picture() -> ImageTexture:
 					if collided not in detected_enemies and collided in NotebookEntries.enemies_list:
 						detected_enemies.append(collided)
 	
-	if not detected_enemies.is_empty():
-		for detected_enemy in detected_enemies:
-			for enemy in globals.player.pictures:
-				if detected_enemy == enemy:
-					globals.player.pictures[enemy] = texture
+	globals.player.develop_polaroid(texture, detected_enemies)
 
 	return texture
 

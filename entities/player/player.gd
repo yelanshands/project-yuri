@@ -4,8 +4,6 @@ extends CharacterBody3D
 @onready var mesh: MeshInstance3D = $Mesh
 @onready var task_pointer: Node3D = $TaskPointer
 
-@onready var picture: TextureRect = $CanvasLayer/Picture/TextureRect
-
 @onready var inventory: PanelContainer = $CanvasLayer/Inventory
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
 
@@ -19,6 +17,9 @@ extends CharacterBody3D
 
 @onready var enemy_pierce_area: Area3D = $Mesh/EnemyDetection
 @onready var enemy_pierce_collision: CollisionShape3D = enemy_pierce_area.get_node("Collision")
+
+@onready var polaroid: MarginContainer = $CanvasLayer/Polaroid
+@onready var picture: TextureRect = $CanvasLayer/Polaroid/Frame/Image
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -79,6 +80,15 @@ var weapon_returning: bool = false
 var weapon_stabbing: bool = false
 var weapon_thrusting: bool = false
 
+const POLAROID_SPEED: float = 5.0
+const POLAROID_DEVELOPING_SPEED: float = 5.0
+const POLAROID_DEVELOPED_POS: float = 395.0
+const POLAROID_HIDDEN_POS: float = 700.0
+const POLAROID_THRESHOLD: float = 0.01
+const POLAROID_SHOWN_DURATION: float = 2.0
+
+var polaroid_developing: bool = false
+
 var enemies_hit: Array = []
 
 var inventory_dict: Dictionary = {}
@@ -104,6 +114,7 @@ func _ready() -> void:
 	for enemy in NotebookEntries.enemies_list:
 		pictures[enemy] = null
 	
+	polaroid.get_node("Timer").wait_time = POLAROID_SHOWN_DURATION
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	stab_freeze.wait_time = WEAPON_STAB_FREEZE_DURATION
 	
@@ -115,6 +126,18 @@ func _process(delta: float) -> void:
 	if not dead:
 		if Input.is_action_just_pressed("inventory"):
 			inventory.visible = not inventory.visible
+		
+		if polaroid_developing:
+			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_SPEED * delta)
+			if polaroid.position.y != POLAROID_DEVELOPED_POS and globals.is_equal_threshold(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_THRESHOLD):
+				polaroid.get_node("Timer").start()
+				print("dshhjsdhjsd")
+		elif polaroid.position.y != POLAROID_HIDDEN_POS:
+			
+			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_SPEED * delta)
+			if globals.is_equal_threshold(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_THRESHOLD):
+				polaroid.position.y = POLAROID_HIDDEN_POS
+				polaroid.visible = false
 		
 		if weapon_attacking and ((weapon_stabbing and weapon_thrusting) or (not weapon_stabbing and not weapon_returning)) and weapon_attachment.get_child_count() > 0:
 			for target in weapon_attachment.get_child(0).get_node("EnemyArea").get_overlapping_bodies():
@@ -317,3 +340,19 @@ func _on_stamina_regen_timer() -> void:
 func _on_stab_freeze_timer() -> void:
 	weapon_returning = true
 	weapon_thrusting = false
+
+func develop_polaroid(texture: ImageTexture, detected_enemies: Array) -> void:
+	polaroid_developing = true
+	polaroid.position.y = POLAROID_HIDDEN_POS
+	polaroid.visible = true
+	polaroid.get_node("Frame/Image").texture = texture
+	
+	if not detected_enemies.is_empty():
+		for detected_enemy in detected_enemies:
+			for enemy in pictures:
+				if detected_enemy == enemy:
+					pictures[enemy] = texture
+
+func _on_polaroid_timer() -> void:
+	polaroid_developing = false
+	polaroid.position.y = POLAROID_DEVELOPED_POS
