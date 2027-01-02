@@ -4,8 +4,6 @@ extends CharacterBody3D
 @onready var mesh: MeshInstance3D = $Mesh
 @onready var task_pointer: Node3D = $TaskPointer
 
-@onready var picture: TextureRect = $CanvasLayer/Picture/TextureRect
-
 @onready var inventory: PanelContainer = $CanvasLayer/Inventory
 @onready var inventory_list: VBoxContainer = inventory.get_node("Margins/Scroll/List")
 
@@ -22,6 +20,9 @@ extends CharacterBody3D
 
 @onready var enemy_pierce_area: Area3D = $Mesh/EnemyDetection
 @onready var enemy_pierce_collision: CollisionShape3D = enemy_pierce_area.get_node("Collision")
+
+@onready var polaroid: MarginContainer = $CanvasLayer/Polaroid
+@onready var picture: TextureRect = $CanvasLayer/Polaroid/Frame/Image
 
 const ITEM_SCENE: PackedScene = preload("uid://b43l75dsi5kk0")
 
@@ -87,6 +88,15 @@ var weapon_returning: bool = false
 var weapon_stabbing: bool = false
 var weapon_thrusting: bool = false
 
+const POLAROID_SPEED: float = 5.0
+const POLAROID_DEVELOPING_SPEED: float = 5.0
+const POLAROID_DEVELOPED_POS: float = 395.0
+const POLAROID_HIDDEN_POS: float = 700.0
+const POLAROID_THRESHOLD: float = 0.01
+const POLAROID_SHOWN_DURATION: float = 2.0
+
+var polaroid_developing: bool = false
+
 var enemies_hit: Array = []
 
 var inventory_dict: Dictionary = {}
@@ -112,6 +122,7 @@ func _ready() -> void:
 	for enemy in NotebookEntries.enemies_list:
 		pictures[enemy] = null
 	
+	polaroid.get_node("Timer").wait_time = POLAROID_SHOWN_DURATION
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
 	hunger_decay_timer.wait_time = HUNGER_DECAY_INTERVAL
 	stab_freeze.wait_time = WEAPON_STAB_FREEZE_DURATION
@@ -124,6 +135,19 @@ func _process(delta: float) -> void:
 	if not dead:
 		if Input.is_action_just_pressed("inventory"):
 			inventory.visible = not inventory.visible
+		
+		if polaroid.position.y != POLAROID_HIDDEN_POS:
+			picture.modulate.a = globals.lerpcap(polaroid.modulate.a, 1.0, POLAROID_DEVELOPING_SPEED * delta)
+		
+		if polaroid_developing:
+			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_SPEED * delta)
+			if polaroid.position.y != POLAROID_DEVELOPED_POS and globals.is_equal_threshold(polaroid.position.y, POLAROID_DEVELOPED_POS, POLAROID_THRESHOLD):
+				polaroid.get_node("Timer").start()
+		elif polaroid.position.y != POLAROID_HIDDEN_POS:
+			polaroid.position.y = globals.lerpcap(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_SPEED * delta)
+			if globals.is_equal_threshold(polaroid.position.y, POLAROID_HIDDEN_POS, POLAROID_THRESHOLD):
+				polaroid.position.y = POLAROID_HIDDEN_POS
+				polaroid.visible = false
 		
 		if weapon_attacking and ((weapon_stabbing and weapon_thrusting) or (not weapon_stabbing and not weapon_returning)) and weapon_attachment.get_child_count() > 0:
 			for target in weapon_attachment.get_child(0).get_node("EnemyArea").get_overlapping_bodies():
@@ -329,3 +353,41 @@ func _on_stab_freeze_timer() -> void:
 
 #func _on_hunger_decay_timer() -> void:
 	#
+func develop_polaroid(texture: ImageTexture, detected_enemies: Array) -> void:
+	polaroid_developing = true
+	picture.modulate.a = 0.0
+	polaroid.position.y = POLAROID_HIDDEN_POS
+	polaroid.visible = true
+	polaroid.get_node("Frame/Image").texture = texture
+	
+	var polaroid_message := ""
+	var enemy_count := 0
+	
+	if not detected_enemies.is_empty():
+		for detected_enemy in detected_enemies:
+			if enemy_count < 2:
+				polaroid_message += detected_enemy + ", "
+			enemy_count += 1
+			if enemy_count == 2 and detected_enemies.size() > 2:
+				polaroid_message += "..."
+				
+			for enemy in pictures:
+				if detected_enemy == enemy:
+					pictures[enemy] = texture
+		polaroid_message = polaroid_message.trim_suffix(", ")
+	else:
+		polaroid_message = "No enemies detected..."
+	
+	if globals.day < 8:
+		polaroid_message += "\n" + "10/" + str(globals.day + 24) + "/2026"
+	else:
+		polaroid_message += "\n" + "11/" + str(globals.day - 7) + "/2026"
+		
+	#10/25, 10/26, 10/27, 10/28, 10/29, 10/30, 10/31, 
+	#11/01, 11/02, 11/03, 11/04, 11/05
+	
+	polaroid.get_node("Frame/Label").text = polaroid_message
+	
+func _on_polaroid_timer() -> void:
+	polaroid_developing = false
+	polaroid.position.y = POLAROID_DEVELOPED_POS

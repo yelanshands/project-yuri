@@ -2,8 +2,7 @@ extends Pickuppable
 
 @onready var camera_3d: Camera3D = $CameraNode/Camera3D
 @onready var area_3d: Area3D = $CameraNode/Camera3D/Area3D
-@onready var top_left_node: Node3D = area_3d.get_node("CollisionShape3D/top_left")
-@onready var bot_right_node: Node3D = area_3d.get_node("CollisionShape3D/bot_right")
+@onready var vignette: CSGMesh3D = $CameraNode/Camera3D/Vignette
 
 const CAMERA_SPEED: float = 5.0
 const CAMERA_THRESHOLD: float = 0.005
@@ -23,13 +22,16 @@ func _physics_process(delta: float) -> void:
 		if globals.player.equipped_other == name:
 			if Input.is_action_just_released("right_click"):
 				await take_picture()
+				vignette.visible = false
 				if mouse_pos != null:
 					get_viewport().warp_mouse(mouse_pos)
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 				target_rot = Vector3.ZERO
 			
 			if Input.is_action_just_pressed("right_click"):
+				vignette.visible = true
 				mouse_pos = get_viewport().get_mouse_position()
+				
 				var from := globals.camera.project_ray_origin(mouse_pos)
 				var target_pos = from + globals.camera.project_ray_normal(mouse_pos) * 1.0
 				target_rot = globals.camera.global_transform.looking_at(target_pos).basis.get_euler()
@@ -77,8 +79,6 @@ func take_picture() -> ImageTexture:
 	
 	var texture := ImageTexture.create_from_image(cropped)
 	
-	#globals.player.picture.texture = texture
-	
 	var space_state := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.new()
 	
@@ -93,17 +93,13 @@ func take_picture() -> ImageTexture:
 			query.to = from + camera_3d.project_ray_normal(Vector2(top_left.x + x, top_left.y + y)) * CAMERA_RANGE
 			var result := space_state.intersect_ray(query)
 			if result:
-				if "enemy_type" in result.collider:
+				if "enemy_type" in result.collider and result.collider in area_3d.get_overlapping_bodies():
 					var collided = result.collider.enemy_type
 					if collided not in detected_enemies and collided in NotebookEntries.enemies_list:
 						detected_enemies.append(collided)
 	
-	if not detected_enemies.is_empty():
-		for detected_enemy in detected_enemies:
-			for enemy in globals.player.pictures:
-				if detected_enemy == enemy:
-					globals.player.pictures[enemy] = texture
-
+	globals.player.develop_polaroid(texture, detected_enemies)
+	# to do darken outside of area3d
 	return texture
 
 func return_camera(delta: float) -> bool:
@@ -113,31 +109,35 @@ func return_camera(delta: float) -> bool:
 	
 	if globals.is_equal_threshold_vector(camera_3d.global_rotation, globals.camera.global_rotation, CAMERA_THRESHOLD):
 		snap_return_camera()
-		return true
+		return false
 		
-	return false
+	return true
 		
 func snap_return_camera() -> void:
-	if is_inside_tree():
+	if is_inside_tree() and (camera_3d.is_current()):
 		camera_3d.global_rotation = globals.camera.global_rotation
 		camera_3d.fov = globals.camera.fov
-		if globals.camera.is_current():
-			globals.camera.current = true
-			camera_3d.current = false
-	
+		globals.camera.make_current()
+		camera_looping = false
+		camera_loop_finished.emit()
+		
 func return_camera_loop() -> void:
-	var returned := false
+	camera_3d.top_level = true
 	
 	camera_looping = true
-	while not returned:
+	while camera_3d.is_current() and camera_looping:
 		await get_tree().physics_frame
 		var delta := get_physics_process_delta_time()
-		returned = return_camera(delta)
+		camera_looping = return_camera(delta)
 	camera_looping = false
 	
+	camera_loop_finished.emit()
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		if is_instance_valid(globals.camera):
-			globals.camera.current = true
-		snap_return_camera()
+		if is_instance_valid(camera_3d) and camera_3d.is_current():
+			if is_instance_valid(globals.camera):
+				globals.camera.make_current()
+			
+		camera_looping = false
 		camera_loop_finished.emit()
