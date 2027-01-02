@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bvsl53tsnl7c6" path="res://world/home/home.gd" id="1_x76xs"]
 [ext_resource type="PackedScene" uid="uid://bhwei7evjnqkl" path="res://world/village_house_two_(long).tscn" id="2_hyc62"]
 [ext_resource type="PackedScene" uid="uid://h7wlr4jcqxbi" path="res://entities/camera3d/camera3d.tscn" id="2_nssi5"]
+[ext_resource type="PackedScene" uid="uid://ce7h8qxvbww1f" path="res://world/path.tscn" id="3_eai3q"]
 [ext_resource type="PackedScene" uid="uid://cva6dgoy85uuf" path="res://objects/consumable/consumable.tscn" id="3_jgdge"]
 [ext_resource type="PackedScene" uid="uid://bi21rrcj058g3" path="res://entities/enemy/enemy.tscn" id="4_2qdiu"]
 [ext_resource type="PackedScene" uid="uid://ner0urano6xx" path="res://objects/equippable/weapon.tscn" id="5_mwfe2"]
@@ -63,6 +64,9 @@ mesh = SubResource("BoxMesh_niml6")
 
 [node name="Village House Two (long)" parent="Floor/Mesh" unique_id=1391733199 instance=ExtResource("2_hyc62")]
 transform = Transform3D(1.925, 0, 0, 0, 1.925, 0, 0, 0, 1.925, 13.316877, 0.4849813, -5.711944)
+
+[node name="Path" parent="Floor/Mesh" unique_id=1161598778 instance=ExtResource("3_eai3q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.420192, -18.155678)
 
 [node name="Collision" type="CollisionShape3D" parent="Floor" unique_id=1953314486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)

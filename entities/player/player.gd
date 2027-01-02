@@ -12,6 +12,9 @@ extends CharacterBody3D
 @onready var health_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/HealthUI/HealthBar
 @onready var stamina_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/StaminaBar
 @onready var stamina_regen_timer: Timer = $CanvasLayer/HUD/VBox/StaminaBar/Regen
+@onready var hunger_bar: TextureProgressBar = $CanvasLayer/HUD/VBox/HungerBar
+@onready var hunger_decay_timer: Timer = $CanvasLayer/HUD/VBox/HungerBar/Decay
+
 
 @onready var weapon_attachment: Node3D = mesh.get_node("WeaponAttachment")
 @onready var other_attachment: Node3D = mesh.get_node("OtherAttachment")
@@ -50,6 +53,11 @@ var MAX_STAMINA: float = 100.0
 var stamina: float = MAX_STAMINA
 var STAMINA_REGEN: float = 3.0
 var STAMINA_REGEN_INTERVAL: float = 0.5
+
+var MAX_HUNGER: float = 100.0
+var hunger: float = MAX_HUNGER
+var HUNGER_DECAY: float = 3.0
+var HUNGER_DECAY_INTERVAL: float = 2.0
 
 var SPRINT_COST: float = 15.0
 
@@ -105,6 +113,7 @@ func _ready() -> void:
 		pictures[enemy] = null
 	
 	stamina_regen_timer.wait_time = STAMINA_REGEN_INTERVAL
+	hunger_decay_timer.wait_time = HUNGER_DECAY_INTERVAL
 	stab_freeze.wait_time = WEAPON_STAB_FREEZE_DURATION
 	
 	if not equipped_weapon.is_empty() and weapon_attachment.get_child_count() < 1:
@@ -317,3 +326,6 @@ func _on_stamina_regen_timer() -> void:
 func _on_stab_freeze_timer() -> void:
 	weapon_returning = true
 	weapon_thrusting = false
+
+#func _on_hunger_decay_timer() -> void:
+	#

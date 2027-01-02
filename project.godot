@@ -34,7 +34,8 @@ directories/dch_directory={
 "toddynho": "res://story/characters/toddynho.dch"
 }
 directories/dtl_directory={
-"intro": "res://story/timelines/intro.dtl"
+"intro": "res://story/timelines/intro.dtl",
+"private_jet": "res://story/timelines/private_jet.dtl"
 }
 layout/style_directory={
 "poop_style": "res://assets/style/poop_style.tres"

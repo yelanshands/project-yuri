@@ -76,8 +76,8 @@ roughness_texture = ExtResource("5_2mlu4")
 normal_enabled = true
 normal_texture = ExtResource("4_brlr6")
 rim_enabled = true
-rim = 0.86
-rim_tint = 0.7
+rim = 0.26
+rim_tint = 0.55
 ao_enabled = true
 ao_texture = ExtResource("2_5164n")
 heightmap_enabled = true
@@ -560,4 +560,5 @@ material = SubResource("StandardMaterial3D_iwibq")
 
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="." unique_id=883466254]
 transform = Transform3D(3.388, 0, 0, 0, 0.39, 0, 0, 0, 1.754, 0, 0.20579037, 0)
+visible = false
 shape = SubResource("ConcavePolygonShape3D_xcycg")
